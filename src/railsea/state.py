@@ -7,13 +7,17 @@ from __future__ import annotations
 
 import numpy as np
 
+from .core import option_by_key
+
 EPS = 1e-9
 
 
 class State:
-    def __init__(self, inst, now: int = 0, extra=None):
-        """now: nothing can be moved before this period. extra: optional {(g, option key, bay): cost}
-        style callable used by re-planning to price changes to the published plan."""
+    def __init__(self, inst, now: int = 0, extra=None, fixed_bay=None, fixed_opt=None, done=None):
+        """The last arguments are for re-planning. now: nothing can be moved before this period.
+        extra(g, option, bay): price of changing the published plan. fixed_bay / fixed_opt: shipments
+        that are already in the yard / partly loaded. done: boxes already moved, {g: {period: boxes}}."""
+        fixed_bay, fixed_opt, done = fixed_bay or {}, fixed_opt or {}, done or {}
         self.inst, self.now = inst, now
         G, P, B, T = len(inst.shipments), len(inst.bays), len(inst.blocks), inst.periods
         self.G, self.P, self.B, self.T = G, P, B, T
@@ -25,12 +29,15 @@ class State:
         self.n = np.array([g.n for g in inst.shipments])
         self.rel = np.array([g.release for g in inst.shipments])
         self.reh = np.array([inst.rehandle_cost(g) for g in inst.shipments])
-        self.opts = [inst.options(g, now) for g in inst.shipments]
+        self.opts = [[option_by_key(inst, g, fixed_opt[g.id])] if g.id in fixed_opt else inst.options(g, now)
+                     for g in inst.shipments]
         self.cost = []
         for g in inst.shipments:
             c = np.array([[inst.static_cost(g, o, p) for p in inst.bays] for o in self.opts[g.id]])
             if extra is not None:
                 c = c + np.array([[extra(g, o, p) for p in inst.bays] for o in self.opts[g.id]])
+            if g.id in fixed_bay:
+                c[:, [p.id != fixed_bay[g.id] for p in inst.bays]] = np.inf
             self.cost.append(c)
         self.occ = np.zeros((P, T + 1), dtype=np.int64)
         self.wag = np.array([2 * k.wagons for k in inst.trains], dtype=np.int64)
@@ -48,8 +55,9 @@ class State:
         self.out = np.zeros(G, dtype=np.int64)
         self.under = np.zeros(G, dtype=np.int64)      # how many shipments below g leave before g
         self.moves = [None] * G
-        self.done = [dict() for _ in range(G)]        # boxes already moved before `now`
+        self.done = [dict(done.get(g, {})) for g in range(G)]      # boxes already moved before `now`
         self.locked = np.zeros(G, dtype=bool)
+        self.fill = 0
 
     # ---- helpers -----------------------------------------------------------------
     def _inbound(self, g: int, b: int, sign: int) -> None:
@@ -60,7 +68,8 @@ class State:
             self.truck[r] -= sign * (self.n[g] * self.min_in[b] - self.keep[g])
 
     def plan_moves(self, g: int, o, b: int):
-        """Earliest-first loading of what is left of shipment g; None if it does not fit."""
+        """Loading of what is left of shipment g, period by period; None if it does not fit.
+        self.fill picks the order of the periods: 0 earliest first, 1 latest first, 2 quietest first."""
         left = int(self.n[g]) - sum(self.done[g].values())
         if o.kind == "hold" or left == 0:
             return {}
@@ -68,7 +77,10 @@ class State:
             return {o.pickup: left} if self.lifts[b, o.pickup] >= left else None
         k = self.inst.trains[o.train]
         res = {}
-        for t in range(max(k.open, int(self.rel[g]) + 1, self.now), k.close):
+        span = range(max(k.open, int(self.rel[g]) + 1, self.now), k.close)
+        if self.fill:
+            span = reversed(span) if self.fill == 1 else sorted(span, key=lambda t: (-self.lifts[b, t], t))
+        for t in span:
             q = min(left, int(self.lifts[b, t]), int(self.rail[t]), int((self.truck[t] + EPS) // self.min_out[b]))
             if q > 0:
                 res[t] = q
