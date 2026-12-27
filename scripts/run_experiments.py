@@ -47,6 +47,7 @@ CONFIG = {
     "replan_iterations": {"small": 500, "medium": 1500, "large": 1500},
 }
 TIMES = {}
+ONLY = []          # sizes or instance names; empty means all
 
 
 def dump(path: Path, obj) -> None:
@@ -69,7 +70,8 @@ def task(name: str, fn):
 
 
 def names(size: str) -> list:
-    return [f"{size}_s{i}" for i in range(1, CONFIG["instances_per_size"] + 1)]
+    return [n for n in (f"{size}_s{i}" for i in range(1, CONFIG["instances_per_size"] + 1))
+            if not ONLY or size in ONLY or n in ONLY]
 
 
 def write_instances() -> None:
@@ -156,7 +158,7 @@ def static() -> None:
                 co = task(f"copt_{name}", lambda: copt_value(name))
                 row["copt"] = co
             rows.append(row)
-    dump(RES / "static.json", {"config": CONFIG, "rows": rows, "summary": summarise(rows)})
+    dump(RES / "static.json", {"config": CONFIG, "rows": rows, "summary": {} if ONLY else summarise(rows)})
 
 
 def copt_value(name: str) -> dict:
@@ -189,6 +191,8 @@ def summarise(rows: list) -> dict:
             "search_saving_range_pct": [round(f(100 * (1 - stat.mean(r["search_costs"]) / r["methods"]["field"]["cost"])
                                                 for r in rs), 1) for f in (min, max)],
             "search_from_greedy_total": round(sum(r["search_from_greedy_cost"] for r in rs)),
+            "two_step_start_better": sum(r["search_costs"][0] < r["search_from_greedy_cost"] - 1 for r in rs),
+            "two_step_start_worse": sum(r["search_costs"][0] > r["search_from_greedy_cost"] + 1 for r in rs),
             "search_seed0_total": round(sum(r["search_costs"][0] for r in rs)),
             "search_gap_to_proven_pct": round(stat.mean(
                 pct(stat.mean(r["search_costs"]), r["methods"]["exact"]["cost"]) for r in proven), 2) if proven else None,
@@ -210,8 +214,11 @@ def summarise(rows: list) -> dict:
         out[size] = s
     ks = [r["methods"][m] for r in rows for m in ("field", "greedy", "search", "exact")]
     seen = [k["replay_level"] for k in ks]
+    ks2 = [r["methods"][m] for r in rows if r["size"] != "large" for m in ("field", "greedy", "search", "exact")]
     out["rehandle_rank_correlation"] = {
         "plans": len(ks), "model_vs_level_replay": round(spearman([k["rehandles"] for k in ks], seen), 2),
+        "small_and_medium_plans": len(ks2),
+        "small_and_medium_only": round(spearman([k["rehandles"] for k in ks2], [k["replay_level"] for k in ks2]), 2),
         "with_loading_times": round(spearman([k["rehandles_by_loading_time"] for k in ks], seen), 2)}
     small = [r for r in rows if r["size"] == "small"]
     out["cross_check"] = {
@@ -314,7 +321,7 @@ def replan() -> None:
                             priced(new, base, plans["search_1"], ev.now, 1) - x["objective"], 2)
                     rows.append(row)
     dump(RES / "replan.json", {"rows": rows, "controls": controls,
-                                "summary": summarise_replan(rows, controls)})
+                                "summary": {} if ONLY else summarise_replan(rows, controls)})
 
 
 PAGE_INSTANCE = "medium_s1"
@@ -386,11 +393,15 @@ def summarise_replan(rows: list, controls: list) -> dict:
 
 
 def main(argv: list) -> int:
-    global RES, CACHE
+    global RES, CACHE, ONLY
     if "--out" in argv:                 # used by rerun_check.py: same work, other folder
         i = argv.index("--out")
         RES = Path(argv[i + 1]).resolve()
         CACHE = RES / "_cache"
+        argv = argv[:i] + argv[i + 2:]
+    if "--only" in argv:                # e.g. --only small,medium,large_s1
+        i = argv.index("--only")
+        ONLY = argv[i + 1].split(",")
         argv = argv[:i] + argv[i + 2:]
     if "--fresh" in argv and CACHE.exists():
         shutil.rmtree(CACHE)

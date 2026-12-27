@@ -46,7 +46,9 @@ def test_repair_keeps_everything_when_nothing_is_in_the_way():
     after = repair_state(new, PLAN, ev).plan()
     assert changes(new, PLAN, after, ev.now) == {"boxes_changed_way": 0, "boxes_changed_bay": 0}
     assert check(as_dict(new), after, ev.now, PLAN)["errors"] == []
-    assert after[1]["moves"] == {"10": 3}
+    # still 3 boxes in the first hour of loading and 2 in the next, two periods later than planned;
+    # shipment 3 lies on top, so it goes first
+    assert after[3]["moves"] == {"10": 2} and after[1]["moves"] == {"10": 1, "11": 2}
 
 
 def test_repair_takes_next_train_when_the_first_is_missed():
@@ -126,12 +128,36 @@ def test_random_events_are_in_range_and_repeatable():
                 assert ev.now == inst.trains[ev.target].open
 
 
-def test_no_event_changes_nothing_but_the_horizon():
-    inst = generate("small", 1)
-    base = search(inst, 0, 100)["state"].plan()
+@pytest.mark.parametrize("size, seed", [("small", 1), ("small", 4), ("medium", 1), ("medium", 5), ("large", 2)])
+def test_no_event_no_change(size, seed):
+    """The push-back repair must return the published plan untouched when nothing happened."""
+    inst = generate(size, seed)
+    base = search(inst, 0, 30)["state"].plan()
     ev = Event("none", -1, 0, 0)
     new = apply_event(inst, base, ev)
     assert (new.shipments, new.trains, new.truck_min[:inst.periods]) == (inst.shipments, inst.trains, inst.truck_min)
-    after = repair_state(new, base, ev).plan()
-    assert all((after[g]["bay"], after[g]["option"]) == (base[g]["bay"], base[g]["option"]) for g in base)
+    assert repair_state(new, base, ev).plan() == base
     assert kpis(new, base)["cost"] == kpis(inst, base)["cost"]
+
+
+def test_repair_leaves_unaffected_shipments_alone():
+    """Only shipments of the late ship, or those pushed aside by them, may change."""
+    inst = generate("medium", 1)
+    base = search(inst, 0, 60)["state"].plan()
+    last = len(inst.ships) - 1
+    ev = Event("ship", last, inst.ships[last]["eta"] - 2, 1)
+    new = apply_event(inst, base, ev)
+    after = repair_state(new, base, ev).plan()
+    for g in inst.shipments:
+        if g.ship != last:
+            assert (after[g.id]["bay"], after[g.id]["option"]) == (base[g.id]["bay"], base[g.id]["option"])
+
+
+def test_published_road_pickup_stays_on_offer():
+    inst = tiny()
+    plan = {**PLAN, 3: {"bay": 1, "option": "road:7", "moves": {"7": 2}}}
+    ev = Event("train", 1, 6, 2)
+    new = apply_event(inst, plan, ev)
+    after = repair_state(new, plan, ev).plan()
+    assert after[3] == plan[3]
+    assert check(as_dict(new), after, ev.now, plan)["errors"] == []

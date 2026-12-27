@@ -12,11 +12,22 @@ from .core import option_by_key, top_first
 EPS = 1e-9
 
 
+def offered(inst, g, now: int, fixed_opt: dict, also: dict) -> list:
+    """The ways of leaving a shipment may choose from at period `now`."""
+    if g.id in fixed_opt:
+        return [option_by_key(inst, g, fixed_opt[g.id])]
+    opts = inst.options(g, now)
+    if g.id in also and also[g.id] not in [o.key for o in opts]:
+        opts.append(option_by_key(inst, g, also[g.id]))
+    return opts
+
+
 class State:
-    def __init__(self, inst, now: int = 0, extra=None, fixed_bay=None, fixed_opt=None, done=None):
+    def __init__(self, inst, now: int = 0, extra=None, fixed_bay=None, fixed_opt=None, done=None, also=None):
         """The last arguments are for re-planning. now: nothing can be moved before this period.
         extra(g, option, bay): price of changing the published plan. fixed_bay / fixed_opt: shipments
-        that are already in the yard / partly loaded. done: boxes already moved, {g: {period: boxes}}."""
+        that are already in the yard / partly loaded. done: boxes already moved, {g: {period: boxes}}.
+        also: one more option to offer to a shipment, {g: option key} (the published road pickup)."""
         fixed_bay, fixed_opt, done = fixed_bay or {}, fixed_opt or {}, done or {}
         self.inst, self.now = inst, now
         G, P, B, T = len(inst.shipments), len(inst.bays), len(inst.blocks), inst.periods
@@ -29,8 +40,7 @@ class State:
         self.n = np.array([g.n for g in inst.shipments])
         self.rel = np.array([g.release for g in inst.shipments])
         self.reh = np.array([inst.rehandle_cost(g) for g in inst.shipments])
-        self.opts = [[option_by_key(inst, g, fixed_opt[g.id])] if g.id in fixed_opt else inst.options(g, now)
-                     for g in inst.shipments]
+        self.opts = [offered(inst, g, now, fixed_opt, also or {}) for g in inst.shipments]
         self.cost = []
         for g in inst.shipments:
             c = np.array([[inst.static_cost(g, o, p) for p in inst.bays] for o in self.opts[g.id]])
@@ -181,6 +191,20 @@ class State:
                 return float(v), i, p
             bad.add((i, b))
         return None
+
+    def can_do(self, g: int, i: int, b: int, moves: dict) -> bool:
+        """Can shipment g be moved out of block b exactly in these periods?"""
+        o = self.opts[g][i]
+        self._inbound(g, b, 1)
+        ok = all(t >= max(self.now, self.rel[g] + 1) and self.lifts[b, t] >= q for t, q in moves.items())
+        if ok and o.kind == "train":
+            k = self.inst.trains[o.train]
+            ok = all(k.open <= t < k.close and self.rail[t] >= q and self.truck[t] + EPS >= q * self.min_out[b]
+                     for t, q in moves.items())
+        elif ok and o.kind == "road":
+            ok = set(moves) == {o.pickup}
+        self._inbound(g, b, -1)
+        return ok
 
     def fits(self, g: int, i: int, b: int) -> bool:
         self._inbound(g, b, 1)

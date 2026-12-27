@@ -47,7 +47,7 @@ def verdicts(S: dict, R: dict) -> list:
         ("搜索法比已证明的最优值平均不差过 3%", max(gap) <= 3, "平均差 " + "、".join(f"{g}%" for g in gap)),
         ("大档上搜索法比逐票挑便宜至少省 3%", big >= 3, f"省 {big}%"),
         ("重新优化平均比只往后推便宜，改动不超过它的 3 倍", cheaper and calm, "三档分别看，见上表"),
-        ("翻箱估计和逐箱模拟的等级相关不低于 0.6", rho >= 0.6, f"相关系数 {rho}"),
+        ("翻箱估计和逐箱模拟的等级相关不低于 0.6", rho >= 0.6, f"相关系数 {rho}，只看小档和中档是 {s['rehandle_rank_correlation']['small_and_medium_only']}"),
     ]
 
 
@@ -107,11 +107,14 @@ def render() -> str:
     v = verdicts(S, R)
     t_v = table(["事先定的标准", "结果", "数字"], [[a, "达到" if ok else "没达到", c] for a, ok, c in v])
     failed = [a for a, ok, _ in v if not ok]
-    fail_text = ("六条都达到了。" if not failed else "没达到的：" + "；".join(failed) + "。")
+    fail_text = ("六条按字面都达到了，但最后一条是勉强的，见上面翻箱那一段。" if not failed else "没达到的：" + "；".join(failed) + "。")
     sm = r["small_all"]
     neg = min(R["rows"], key=lambda x: x["answers"]["search_1"]["extra_cost"])
     worst = max(R["rows"], key=lambda x: x["answers"]["search_1"]["extra_cost"] - x["answers"]["repair"]["extra_cost"])
     worst_d = worst["answers"]["search_1"]["extra_cost"] - worst["answers"]["repair"]["extra_cost"]
+
+    worst_text = (f"- 重新优化也有不如只往后推的时候：最差一次贵 {n0(worst_d)} 元（不含改动费）。它优化的是“成本加改动费”，会为了少改动而多花一点。"
+                  if worst_d > 1 else f"- {len(R['rows'])} 次异常里，重新优化没有一次比只往后推更贵；但平均值受少数几次大的影响，看中位数更稳。")
 
     return f"""# 铁水联运调度：船到堆场到班列
 
@@ -173,15 +176,18 @@ def render() -> str:
 
 - “证明最优”是指求解器给出的计划和理论下界差不到 0.1%（小档差不到百万分之一）。
 - 小档和中档用完整的精确模型。大档的翻箱限制太多，模型太重，所以去掉翻箱限制再解：下界仍然成立，但它自己给出的计划不好（最差比下界高 {big['exact_gap_to_bound_worst_pct']}%），大档应当用搜索法。
-- 第一步定车次值多少：同样的搜索次数、同一个随机种子，大档从“逐票挑便宜”出发合计 {n0(big['search_from_greedy_total'])}，从两步法出发合计 {n0(big['search_seed0_total'])}；中档分别是 {n0(mid['search_from_greedy_total'])} 和 {n0(mid['search_seed0_total'])}。
-- 搜索的主要作用在贝位：两步法不搜索时，大档已经比现场做法少 {big['saving_vs_field_pct']['two_step']}%。
+- 先定车次再搜索，和直接从“逐票挑便宜”出发搜索比（同样的次数、同一个随机种子）：大档 {big['instances']} 个算例里前者好 {big['two_step_start_better']} 个、差 {big['two_step_start_worse']} 个，合计 {n0(big['search_seed0_total'])} 对 {n0(big['search_from_greedy_total'])}；中档好 {mid['two_step_start_better']} 个、差 {mid['two_step_start_worse']} 个，合计 {n0(mid['search_seed0_total'])} 对 {n0(mid['search_from_greedy_total'])}。{"也就是说，第一步主要是避免偶尔陷在差的车次里，并不是每次都更好。" if big['two_step_start_worse'] + mid['two_step_start_worse'] else ""}
+- 只做两步法、不搜索，大档已经比现场做法少 {big['saving_vs_field_pct']['two_step']}%，加上搜索是 {big['saving_vs_field_pct']['search']}%。
+- 搜索也有失手的时候：大档最差的一个算例比理论下界高 {big['search_gap_to_bound_worst_pct']}%，其中一个随机种子明显比另外四个差。小档有一个算例几乎没有可省的（省 {small['search_saving_range_pct'][0]}%）：车够用的时候，先到先走就挺好。
 - 交叉核对：小档 {s['cross_check']['instances']} 个算例，另一套模型（CP-SAT）的最优值 {s['cross_check']['cpsat_equal']} 个一致，同一个模型交给 COPT 有 {s['cross_check']['copt_equal']} 个一致。
 
 钱省在哪里：
 
 {t_what}
 
-**翻箱这一项{"不能当成果说" if rho < 0.6 else "的估计基本可信"}。** {s['rehandle_rank_correlation']['plans']} 个计划里，模型估的翻箱和逐箱模拟的翻箱，等级相关是 {rho}{"，没有达到事先定的 0.6" if rho < 0.6 else ""}。主要原因是模型假设一票货一直压到开车才离开，其实常常提前几个小时就装走了。事后把同一个估法改成按实际装车时间算，相关升到 {s['rehandle_rank_correlation']['with_loading_times']}，说明下一步应当把装车时间放进这条限制里。模型里“压在上面的货有 {K['used_share']} 的箱子要挪一次”，随机贝位的逐箱模拟是 {K['fit']['share']}（司机按“哪摞矮放哪摞”堆）。如果司机放箱时会看每箱几点走，这个比例只有 {K['careful_stacking']['share']}：在模拟里，让司机看得到发车时间，比靠排计划减少翻箱管用得多。
+**翻箱这一项不拿来当成果。** 逐箱模拟里，大档从 {n0(big['field']['replay_level'])} 次降到 {n0(big['search']['replay_level'])} 次，但“逐票挑便宜”也只有 {n0(big['greedy']['replay_level'])} 次：好处来自不再一味往岸边堆，不是搜索带来的。模型的估计也不够准：{s['rehandle_rank_correlation']['plans']} 个计划里，它和逐箱模拟的等级相关是 {rho}，{"刚过" if rho >= 0.6 else "没到"}事先定的 0.6；只看小档和中档的 {s['rehandle_rank_correlation']['small_and_medium_plans']} 个计划，只有 {s['rehandle_rank_correlation']['small_and_medium_only']}。主要原因是模型假设一票货一直压到开车才离开，其实常常提前几个小时就装走了。事后把同一个估法改成按实际装车时间算，相关升到 {s['rehandle_rank_correlation']['with_loading_times']}，说明下一步应当把装车时间放进这条限制里。
+
+另外，模型里“压在上面的货有 {K['used_share']} 的箱子要挪一次”，随机贝位的逐箱模拟是 {K['fit']['share']:.2f}，司机按“哪摞矮放哪摞”堆。如果司机放箱时会看每箱几点走，这个比例只有 {K['careful_stacking']['share']:.2f}：在模拟里，让司机看得到发车时间，比靠排计划减少翻箱管用得多。
 
 ### 时效和成本怎么取舍
 
@@ -214,7 +220,7 @@ def render() -> str:
 - 小档 {sm['events']} 次异常同时用精确模型重排：{sm['exact_proven']} 次证明最优，搜索法有 {sm['search_equals_exact']} 次和它一样，最差一次多 {n0(sm['search_minus_exact_worst'])} 元。
 - 对照：什么都没发生，只是再搜索一遍，平均多花 {n0(r['small_nothing_happened'])}（小档）、{n0(r['medium_nothing_happened'])}（中档）、{n0(r['large_nothing_happened'])}（大档）元，负数是省钱。这部分是因为公布的计划本来就不是最优，不能算成重排的功劳。
 - “多花”可以是负数：最低的一次是 {n0(neg['answers']['search_1']['extra_cost'])} 元（{neg['instance']}，{KIND[neg['kind']]}）。列车晚开时，后到的货有时反而赶得上。
-- 重新优化也有不如只往后推的时候：最差一次贵 {n0(max(worst_d, 0))} 元（不含改动费）。它优化的是“成本加改动费”，会为了少改动而多花一点。
+{worst_text}
 
 ### 事先定的失败标准
 
@@ -224,7 +230,7 @@ def render() -> str:
 
 ### 测试
 
-`python -m pytest`，不联网。故意改坏 {M['planted']} 处关键代码，测试抓住 {M['caught']} 处（`results/mutation.json`）。整套结果从头重算过一次：{E['text_cn']}
+`python -m pytest`，不联网。故意改坏 {M['planted']} 处关键代码，测试抓住 {M['caught']} 处（`results/mutation.json`）。重算核对：{E['text_cn']}
 
 ## 假设和没做到的
 

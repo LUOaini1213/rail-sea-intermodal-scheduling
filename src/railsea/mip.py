@@ -12,7 +12,8 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .core import option_by_key, top_first
+from .core import top_first
+from .state import offered
 
 
 @dataclass
@@ -47,9 +48,9 @@ class Built:
     done: dict      # shipment -> {period: boxes} already moved
 
 
-def build(inst, now: int = 0, extra=None, fixed_bay=None, fixed_opt=None, done=None,
+def build(inst, now: int = 0, extra=None, fixed_bay=None, fixed_opt=None, done=None, also=None,
           rehandle_rows: bool = True) -> Built:
-    """now, extra, fixed_*, done are only used for re-planning (see replan.py).
+    """now, extra, fixed_*, done, also are only used for re-planning (see replan.py).
 
     rehandle_rows=False leaves the rehandling rule out. The optimum can then only get lower, so the
     bound stays valid; plans must be priced again with the full cost. Used for the large instances,
@@ -58,7 +59,7 @@ def build(inst, now: int = 0, extra=None, fixed_bay=None, fixed_opt=None, done=N
     fixed_bay, fixed_opt, done = fixed_bay or {}, fixed_opt or {}, done or {}
     m = Model()
     G, B, T = inst.shipments, inst.blocks, inst.periods
-    opts = [[option_by_key(inst, g, fixed_opt[g.id])] if g.id in fixed_opt else inst.options(g, now) for g in G]
+    opts = [offered(inst, g, now, fixed_opt, also or {}) for g in G]
     x, y, z = {}, {}, {}
     for g in G:
         for i, o in enumerate(opts[g.id]):

@@ -1,5 +1,8 @@
-"""Compute everything a second time in another folder and compare: python scripts/rerun_check.py FOLDER
+"""Compute the results a second time in another folder and compare.
 
+python scripts/rerun_check.py FOLDER [small,medium,large_s1]
+
+The second argument limits the second run to some sizes or instances; leave it out to repeat all.
 Writes results/rerun_check.json. Run times are not compared. The folder is kept, so an interrupted
 run can be continued.
 """
@@ -12,7 +15,6 @@ from pathlib import Path
 import run_experiments
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ("static.json", "tradeoff.json", "replan.json", "page.json")
 
 
 def differences(a, b, where="") -> list:
@@ -29,25 +31,35 @@ def leaves(a) -> int:
     return sum(leaves(v) for v in a) if isinstance(a, list) else 1
 
 
-def main(folder: str) -> int:
+def content(folder: Path, name: str, instances: set):
+    """The part of a result file that belongs to the instances that were run twice."""
+    d = json.loads((folder / name).read_text(encoding="utf-8"))
+    if "rows" not in d:
+        return d
+    return {k: [r for r in d[k] if r["instance"] in instances] for k in ("rows", "controls") if k in d}
+
+
+def main(folder: str, only: str = "") -> int:
     out = Path(folder)
-    run_experiments.main(["--out", str(out)])
+    limit = ["--only", only] if only else []
+    run_experiments.main(["--out", str(out), *limit])
+    instances = {r["instance"] for r in json.loads((out / "static.json").read_text(encoding="utf-8"))["rows"]}
     files, total, diffs = {}, 0, []
-    for f in FILES:
-        a, b = (json.loads((d / f).read_text(encoding="utf-8")) for d in (ROOT / "results", out))
+    for f in ("static.json", "tradeoff.json", "replan.json", "page.json"):
+        a, b = content(ROOT / "results", f, instances), content(out, f, instances)
         d = differences(a, b)
-        n = leaves(a)
-        files[f] = {"values": n, "different": len(d)}
-        total += n
+        files[f] = {"values": leaves(a), "different": len(d)}
+        total += leaves(a)
         diffs += [f"{f}{x}" for x in d]
-    text = (f"四个结果文件共 {total} 个值，全部相同。" if not diffs else
-            f"四个结果文件共 {total} 个值，有 {len(diffs)} 个不同（见 `results/rerun_check.json`）。")
+    text = (f"{len(instances)} 个算例从头重算一遍，对照 {total} 个值，"
+            + ("全部相同。" if not diffs else f"有 {len(diffs)} 个不同（见 `results/rerun_check.json`）。"))
     (ROOT / "results" / "rerun_check.json").write_text(json.dumps(
-        {"values": total, "different": len(diffs), "files": files, "examples": diffs[:20], "text_cn": text},
-        ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+        {"instances": sorted(instances), "instance_count": len(instances), "values": total, "different": len(diffs),
+         "files": files, "examples": diffs[:20], "text_cn": text}, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8", newline="\n")
     print(text)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(*sys.argv[1:]))

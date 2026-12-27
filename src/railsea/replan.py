@@ -74,7 +74,7 @@ def apply_event(inst, plan: dict, ev: Event):
 
 def frozen(inst, plan: dict, now: int) -> dict:
     """What can no longer be changed at `now`."""
-    bay, opt, done = {}, {}, {}
+    bay, opt, done, also = {}, {}, {}, {}
     for g in inst.shipments:
         rec = plan[g.id]
         if g.release < now:
@@ -82,7 +82,10 @@ def frozen(inst, plan: dict, now: int) -> dict:
             past = {int(t): q for t, q in rec["moves"].items() if int(t) < now}
             if past:
                 done[g.id], opt[g.id] = past, rec["option"]
-    return {"fixed_bay": bay, "fixed_opt": opt, "done": done}
+        if g.id not in done and rec["option"].startswith("road"):
+            if int(rec["option"].split(":")[1]) >= max(now, g.release + 1):
+                also[g.id] = rec["option"]              # the published pickup time stays on offer
+    return {"fixed_bay": bay, "fixed_opt": opt, "done": done, "also": also}
 
 
 def change_price(plan: dict, now: int, factor: float):
@@ -106,31 +109,46 @@ def repair_state(new, plan: dict, ev: Event, factor: float = 0.0) -> State:
             raise RuntimeError(f"{new.name}: shipment {g} cannot be finished")
         st.locked[g] = True
     todo = [g.id for g in new.shipments if g.id not in fz["fixed_opt"]]
-    here = [g for g in todo if g in fz["fixed_bay"]]
-    coming = [g for g in todo if g not in fz["fixed_bay"]]
-    # Boxes in the yard are settled first (their bay is fixed). Room on trains that is booked for
-    # boxes still to come is kept for them meanwhile.
-    booked = [(int(plan[g]["option"].split(":")[1]), g) for g in coming if plan[g]["option"].startswith("train")]
-    for sign, group in ((-1, here), (1, coming)):
-        for k, g in booked:
-            st.wag[k] += sign * st.teu[g]
-            st.pay[k] += sign * new.shipments[g].gross_t * st.n[g]
-        for g in keep_what_works(st, plan, group):
+    first = {g: min([int(t) for t in plan[g]["moves"]], default=st.T) for g in todo}
+    here = sorted((g for g in todo if g in fz["fixed_bay"]), key=lambda g: (first[g], g))
+    coming = sorted((g for g in todo if g not in fz["fixed_bay"]), key=lambda g: (first[g], g))
+    # 1. Everything that can go on exactly as published does.
+    stuck = [g for g in here if not as_published(st, plan, ev, g)]
+    waiting = [g for g in coming if not as_published(st, plan, ev, g)]
+    # 2. Boxes in the yard cannot change bay. If they stay longer, boxes still to come make room.
+    for g in stuck:
+        for h in coming:
+            if st.bay[h] == plan[g]["bay"]:
+                st.remove(h)
+                waiting.append(h)
+    for g in stuck:
+        if not same_way(st, plan, g):
+            next_best(st, plan, g)
+    # 3. The rest in order of arrival: as published if that works after all, or as close as possible.
+    for g in sorted(waiting, key=lambda g: (st.rel[g], g)):
+        if not as_published(st, plan, ev, g) and not same_way(st, plan, g):
             next_best(st, plan, g)
     return st
 
 
-def keep_what_works(st: State, plan: dict, group: list) -> list:
-    """Same way of leaving, same bay, where that is still possible. Returns the others."""
-    first_move = {g: min([int(t) for t in plan[g]["moves"]], default=st.T) for g in group}
-    waiting = []
-    for g in sorted(group, key=lambda g: (first_move[g], g)):
-        want, p = label(plan[g]["option"]), plan[g]["bay"]
-        c = st.delta(g)
-        if not any(label(o.key) == want and np.isfinite(c[i, p]) and st.place(g, i, p)
-                   for i, o in enumerate(st.opts[g])):
-            waiting.append(g)
-    return sorted(waiting, key=lambda g: (st.rel[g], g))
+def as_published(st: State, plan: dict, ev: Event, g: int) -> bool:
+    """Same way, same bay, same periods. For a late train everything moves with the train."""
+    key, p = plan[g]["option"], plan[g]["bay"]
+    late = ev.length if ev.kind == "train" and key == f"train:{ev.target}" else 0
+    moves = {int(t) + late: q for t, q in plan[g]["moves"].items()}
+    c = st.delta(g)
+    for i, o in enumerate(st.opts[g]):
+        if o.key == key and np.isfinite(c[i, p]) and st.can_do(g, i, int(st.block[p]), moves):
+            return st.place(g, i, p, moves)
+    return False
+
+
+def same_way(st: State, plan: dict, g: int) -> bool:
+    """Same way of leaving and same bay, but loaded at other hours."""
+    want, p = label(plan[g]["option"]), plan[g]["bay"]
+    c = st.delta(g)
+    return any(label(o.key) == want and np.isfinite(c[i, p]) and st.place(g, i, p)
+               for i, o in enumerate(st.opts[g]))
 
 
 def next_best(st: State, plan: dict, g: int) -> None:
