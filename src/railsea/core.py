@@ -232,6 +232,38 @@ def option_by_key(inst: Instance, g: Shipment, key: str, now: int = 0) -> Option
     return Option("road", -1, t, t + 1, (t + 1) * inst.period_h + inst.dests[g.dest].road_h)
 
 
+def top_first(inst: Instance, plan: dict, now: int = 0) -> dict:
+    """Say which shipment's boxes are loaded when, without changing how many boxes a train gets from
+    a block in each period: whatever came into the yard last (and lies on top) goes first.
+
+    Costs and limits stay exactly the same; only avoidable digging disappears. Moves before `now`
+    are left alone.
+    """
+    new, groups = {}, {}
+    for g in inst.shipments:
+        rec = plan[g.id]
+        new[g.id] = {**rec, "moves": dict(rec["moves"])}
+        if rec["option"].startswith("train"):
+            groups.setdefault((rec["option"], inst.bays[rec["bay"]].block), []).append(g)
+    for items in groups.values():
+        load, need = {}, {}
+        for g in items:
+            moves = {int(t): q for t, q in plan[g.id]["moves"].items()}
+            new[g.id]["moves"] = {str(t): q for t, q in sorted(moves.items()) if t < now}
+            need[g.id] = g.n - sum(q for t, q in moves.items() if t < now)
+            for t, q in moves.items():
+                if t >= now:
+                    load[t] = load.get(t, 0) + q
+        for t in sorted(load):
+            for g in sorted(items, key=lambda g: (-g.release, -g.id)):
+                k = min(load[t], need[g.id]) if g.release < t else 0
+                if k:
+                    new[g.id]["moves"][str(t)] = k
+                    need[g.id] -= k
+                    load[t] -= k
+    return new
+
+
 def buried(inst: Instance, placed: dict) -> list:
     """Ids of shipments that sit on top of boxes that must leave earlier.
 
@@ -249,6 +281,14 @@ def buried(inst: Instance, placed: dict) -> list:
             if any(rg < rh < og < oh for rg, og, _ in items):
                 res.append(h)
     return sorted(res)
+
+
+def rehandles_by_loading_time(inst: Instance, plan: dict) -> float:
+    """The same rough count, but a shipment is gone once its last box is loaded, not when the train
+    leaves. Not used by the models; it shows how much that simplification matters."""
+    gone = {i: (r["bay"], 1 + max((int(t) for t in r["moves"]), default=inst.periods - 1)) for i, r in plan.items()}
+    under = set(buried(inst, gone))
+    return sum(inst.rehandle_moves(g) for g in inst.shipments if g.id in under)
 
 
 def kpis(inst: Instance, plan: dict) -> dict:

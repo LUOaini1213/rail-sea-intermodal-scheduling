@@ -58,22 +58,24 @@ class BayStacks:
             return
         self.stacks[i].append([out, size, sid])
 
-    def take(self, sid: int, slots: int) -> int:
-        """Remove `slots` slots of shipment sid; return rehandled slots."""
-        before = self.moves
-        for _ in range(slots):
+    def take(self, wanted: dict) -> int:
+        """Remove slots, wanted = {shipment id: slots}, all within one period. The operator always
+        takes the wanted slot with the fewest boxes on top. Returns the number of rehandled slots."""
+        before, wanted = self.moves, dict(wanted)
+        while any(wanted.values()):
             best = None
             for i, s in enumerate(self.stacks):
                 for depth, e in enumerate(reversed(s)):
-                    if e[2] == sid:
+                    if wanted.get(e[2]):
                         if best is None or depth < best[0]:
-                            best = (depth, i)
+                            best = (depth, i, e[2])
                         break
             if best is None:
-                return self.moves - before
-            depth, i = best
+                break
+            depth, i, sid = best
             blockers = [self.stacks[i].pop() for _ in range(depth)]
             self.stacks[i].pop()
+            wanted[sid] -= 1
             for e in blockers:
                 j = self._choose(e[0], e[1], avoid=i)
                 self.stacks[i if j < 0 else j].append(e)
@@ -84,14 +86,17 @@ class BayStacks:
 def replay_bay(events: list, rule: str = "level") -> tuple:
     """events: (period, 0=out/1=in, sid, slots, size, out). Returns (rehandled slots, overflow)."""
     bay = BayStacks(rule)
-    # within a period: boxes leave first, then boxes arrive, latest departure first (goes underneath)
-    order = sorted(events, key=lambda e: (e[0], e[1], e[5] if e[1] == 0 else -e[5], e[2]))
-    for _, kind, sid, slots, size, out in order:
-        if kind == 1:
+    for t in sorted({e[0] for e in events}):
+        # within a period: boxes leave first, then boxes arrive, latest departure first (underneath)
+        wanted = {}
+        for e in events:
+            if e[0] == t and e[1] == 0:
+                wanted[e[2]] = wanted.get(e[2], 0) + e[3]
+        bay.take(wanted)
+        for _, _, sid, slots, size, out in sorted((e for e in events if e[0] == t and e[1] == 1),
+                                                  key=lambda e: (-e[5], e[2])):
             for _ in range(slots):
                 bay.put(out, size, sid)
-        else:
-            bay.take(sid, slots)
     return bay.moves, bay.overflow
 
 

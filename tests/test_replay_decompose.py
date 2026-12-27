@@ -3,7 +3,7 @@ import pytest
 from helpers import as_dict, tiny
 
 from railsea.check import check
-from railsea.core import buried, kpis
+from railsea.core import buried, kpis, top_first
 from railsea.decompose import choose_trains, two_step_start
 from railsea.generator import MAX_WAGONS, SIZES, generate
 from railsea.mip import build, solve_highs
@@ -15,7 +15,7 @@ def test_one_box_on_top_must_be_moved():
     b.put(5, 2, 1)
     b.put(5, 2, 1)
     b.put(9, 2, 2)                              # lands on top of shipment 1
-    assert b.take(1, 2) == 1
+    assert b.take({1: 2}) == 1
     assert sum(len(s) for s in b.stacks) == 1
 
 
@@ -36,6 +36,23 @@ def test_replay_of_a_plan():
     plan = {0: {"bay": 0, "option": "train:0", "moves": {"3": 2}}, 1: {"bay": 0, "option": "train:1", "moves": {"8": 3}},
             2: {"bay": 1, "option": "train:0", "moves": {"4": 2}}, 3: {"bay": 1, "option": "train:1", "moves": {"9": 2}}}
     assert replay(tiny(), plan)["rehandled_slots"] == 0
+
+
+def test_boxes_leaving_in_the_same_period_do_not_block_each_other():
+    ev = [(0, 1, 1, 6, 2, 9), (1, 1, 2, 6, 2, 9), (5, 0, 1, 6, 2, 9), (5, 0, 2, 6, 2, 9)]
+    assert replay_bay(ev, "level") == (0, 0)
+
+
+def test_top_first():
+    """Shipments 1 (in from period 0) and 3 (from period 2) share a train and a block: 3 lies on top."""
+    plan = {0: {"bay": 0, "option": "train:0", "moves": {"3": 2}}, 1: {"bay": 0, "option": "train:1", "moves": {"8": 3}},
+            2: {"bay": 1, "option": "train:0", "moves": {"4": 2}}, 3: {"bay": 0, "option": "train:1", "moves": {"9": 2}}}
+    new = top_first(tiny(), plan)
+    assert new[3]["moves"] == {"8": 2} and new[1]["moves"] == {"8": 1, "9": 2}
+    assert new[2]["moves"] == {"3": 2} and new[0]["moves"] == {"4": 2}
+    assert top_first(tiny(), plan, now=9)[1]["moves"] == {"8": 3}         # the past stays as it was
+    waits = {**plan, 3: {"bay": 0, "option": "train:1", "moves": {"8": 2}}, 1: {"bay": 0, "option": "train:1", "moves": {"9": 3}}}
+    assert top_first(tiny(), waits) == {**waits, 0: new[0], 2: new[2]}    # already in that order
 
 
 def test_buried_by_hand():

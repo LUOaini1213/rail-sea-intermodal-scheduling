@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .core import option_by_key
+from .core import option_by_key, top_first
 
 EPS = 1e-9
 
@@ -201,7 +201,7 @@ class State:
                 moves[t] = moves.get(t, 0) + q
             res[g] = {"bay": int(self.bay[g]), "option": self.opts[g][self.oi[g]].key,
                       "moves": {str(t): int(q) for t, q in sorted(moves.items())}}
-        return res
+        return top_first(self.inst, res, self.now)
 
     def snapshot(self):
         return [(int(self.oi[g]), int(self.bay[g]), self.moves[g]) for g in range(self.G)]

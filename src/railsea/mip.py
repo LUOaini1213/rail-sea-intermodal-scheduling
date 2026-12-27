@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .core import option_by_key
+from .core import option_by_key, top_first
 
 
 @dataclass
@@ -286,7 +286,7 @@ def solve_copt(b: Built, time_limit: float = 60.0, threads: int = 1) -> dict:
 # ---- reading a solution --------------------------------------------------------------
 
 def to_plan(b: Built, sol: np.ndarray) -> dict:
-    """Assignment plus a first-in-first-out split of the loading quantities over the shipments."""
+    """Assignment plus a split of the loading quantities over the shipments."""
     inst, plan, groups = b.inst, {}, {}
     for (g, i, p), c in b.x.items():
         if sol[c] > 0.5:
@@ -310,5 +310,5 @@ def to_plan(b: Built, sol: np.ndarray) -> dict:
                     plan[g]["moves"][t] = plan[g]["moves"].get(t, 0) + take
                     need[g] -= take
                     q -= take
-    return {g: {**plan[g], "moves": {str(t): q for t, q in sorted(plan[g]["moves"].items())}}
-            for g in sorted(plan)}
+    return top_first(inst, {g: {**plan[g], "moves": {str(t): q for t, q in sorted(plan[g]["moves"].items())}}
+                            for g in sorted(plan)}, b.now)

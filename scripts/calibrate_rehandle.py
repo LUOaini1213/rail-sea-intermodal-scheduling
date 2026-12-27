@@ -1,8 +1,10 @@
-"""Choose `rehandle_share` before any planning result is looked at.
+"""Where `rehandle_share` comes from.
 
 Random bays (not the evaluation instances) are filled and emptied box by box with the stacking rule
 in replay.py. The share is the number of rehandled slots divided by the slots of shipments that sit
 on boxes leaving earlier. One seed is used to choose the share, another to see how well it carries over.
+The models use 0.8. That was chosen from the first version of replay.py (0.84), before any planning
+result was looked at; see the change list in docs/design.md for what was corrected later.
 Writes results/rehandle_calibration.json.
 """
 from __future__ import annotations
@@ -11,6 +13,7 @@ import json
 import random
 from pathlib import Path
 
+from railsea.core import PARAMS
 from railsea.replay import ROWS, TIERS, replay_bay
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,7 +60,7 @@ def measure(seed: int, bays: int, rule: str) -> dict:
 if __name__ == "__main__":
     fit, check = measure(1, 4000, "level"), measure(2, 4000, "level")
     out = {"fit": fit, "check": check, "careful_stacking": measure(2, 4000, "careful"),
-           "chosen_share": round(fit["share"], 1)}
+           "used_share": PARAMS["rehandle_share"]}
     (ROOT / "results" / "rehandle_calibration.json").write_text(
         json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(out, indent=1))

@@ -58,6 +58,8 @@ def render() -> str:
     cfg_hold = json.loads((ROOT / "data" / "instances" / "small_s1.json").read_text(encoding="utf-8"))["params"]["hold_per_box"]
     mid, big, small = s["medium"], s["large"], s["small"]
 
+    rho = s["rehandle_rank_correlation"]["model_vs_level_replay"]
+
     t_cost = table(
         ["档", "箱数", *METHOD.values(), "理论下界"],
         [[CN[z], n0(s[z]["boxes"]), *(n0(s[z]["total_cost"][m]) for m in METHOD), n0(s[z]["total_bound"])] for z in SIZES])
@@ -179,7 +181,7 @@ def render() -> str:
 
 {t_what}
 
-翻箱要看前提。模型假设压在别人上面的货有 {K['chosen_share']} 的箱子要挪一次，这个比例来自随机贝位的逐箱模拟（司机按“哪摞矮放哪摞”堆，模拟值 {K['fit']['share']}）。{s['rehandle_rank_correlation']['plans']} 个计划里，模型估的和逐箱模拟的等级相关是 {s['rehandle_rank_correlation']['model_vs_level_replay']}。如果司机放箱时会看每箱几点走，同样的随机贝位里这个比例只有 {K['careful_stacking']['share']}，翻箱本来就很少，靠排计划能省的也就很少。
+**翻箱这一项{"不能当成果说" if rho < 0.6 else "的估计基本可信"}。** {s['rehandle_rank_correlation']['plans']} 个计划里，模型估的翻箱和逐箱模拟的翻箱，等级相关是 {rho}{"，没有达到事先定的 0.6" if rho < 0.6 else ""}。主要原因是模型假设一票货一直压到开车才离开，其实常常提前几个小时就装走了。事后把同一个估法改成按实际装车时间算，相关升到 {s['rehandle_rank_correlation']['with_loading_times']}，说明下一步应当把装车时间放进这条限制里。模型里“压在上面的货有 {K['used_share']} 的箱子要挪一次”，随机贝位的逐箱模拟是 {K['fit']['share']}（司机按“哪摞矮放哪摞”堆）。如果司机放箱时会看每箱几点走，这个比例只有 {K['careful_stacking']['share']}：在模拟里，让司机看得到发车时间，比靠排计划减少翻箱管用得多。
 
 ### 时效和成本怎么取舍
 

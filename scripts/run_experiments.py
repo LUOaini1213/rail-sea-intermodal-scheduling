@@ -17,7 +17,7 @@ from pathlib import Path
 
 from railsea.alns import search
 from railsea.check import check
-from railsea.core import kpis, load
+from railsea.core import kpis, load, rehandles_by_loading_time
 from railsea.cpsat import solve_cpsat
 from railsea.decompose import choose_trains, two_step_start
 from railsea.generator import SIZES, generate, sha256_text
@@ -34,7 +34,7 @@ CACHE = RES / "_cache"
 CONFIG = {
     "instances_per_size": 5,
     "search_seeds": [0, 1, 2, 3, 4],
-    "search_iterations": {"small": 500, "medium": 1500, "large": 3000},
+    "search_iterations": {"small": 500, "medium": 1500, "large": 1500},
     "highs_threads": 2,
     "rehandle_rows": {"small": True, "medium": True, "large": False},
     "highs_gap": {"small": 1e-6, "medium": 1e-3, "large": 1e-3},
@@ -44,7 +44,7 @@ CONFIG = {
     "energy_multipliers": [1, 5, 20, 50],
     "replan_factors": [0, 1, 4],
     "replan_events_per_kind": {"small": 2, "medium": 2, "large": 1},
-    "replan_iterations": {"small": 500, "medium": 1500, "large": 2000},
+    "replan_iterations": {"small": 500, "medium": 1500, "large": 1500},
 }
 TIMES = {}
 
@@ -90,6 +90,7 @@ def judged(inst, plan, now: int = 0, before=None) -> dict:
     if abs(r["cost"] - k["cost"]) > 1e-2:
         r["errors"].append("checker and planner disagree on the cost")
     k["violations"] = len(r["errors"])
+    k["rehandles_by_loading_time"] = round(rehandles_by_loading_time(inst, plan), 3)
     k["replay_level"] = replay(inst, plan, "level")["rehandled_slots"]
     k["replay_careful"] = replay(inst, plan, "careful")["rehandled_slots"]
     return k
@@ -207,10 +208,11 @@ def summarise(rows: list) -> dict:
                     ("late_box_h", "late_boxes", "road_boxes", "hold_boxes", "road_premium", "yard_km", "rehandles",
                      "kwh", "replay_level", "replay_careful")}
         out[size] = s
-    pts = [(r["methods"][m]["rehandles"], r["methods"][m]["replay_level"]) for r in rows
-           for m in ("field", "greedy", "search", "exact")]
+    ks = [r["methods"][m] for r in rows for m in ("field", "greedy", "search", "exact")]
+    seen = [k["replay_level"] for k in ks]
     out["rehandle_rank_correlation"] = {
-        "plans": len(pts), "model_vs_level_replay": round(spearman([a for a, _ in pts], [b for _, b in pts]), 3)}
+        "plans": len(ks), "model_vs_level_replay": round(spearman([k["rehandles"] for k in ks], seen), 2),
+        "with_loading_times": round(spearman([k["rehandles_by_loading_time"] for k in ks], seen), 2)}
     small = [r for r in rows if r["size"] == "small"]
     out["cross_check"] = {
         "cpsat_equal": sum(abs(r["cpsat"]["objective"] - r["methods"]["exact"]["cost"]) < 0.2 for r in small),
