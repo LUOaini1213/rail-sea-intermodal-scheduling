@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 C, S, M, A, R, K, P, G, D, Y = (f"src/railsea/{f}.py" for f in (
     "core", "state", "mip", "alns", "rules", "check", "replan", "generator", "decompose", "replay"))
+X = "scripts/run_experiments.py"
 
 MUTANTS = [
     (C, "return max(0.0, opt.arrive_h - g.due_h)", "return max(0.0, opt.arrive_h - g.due_h - 2)", "两小时以内的迟到不算"),
@@ -46,8 +47,15 @@ MUTANTS = [
     (C, "if g.release < t else 0", "if True else 0", "定装车先后时不看箱子到没到"),
     (A, "if new < best - 1e-6:", "if new > best + 1e-6:", "搜索把更差的当成最好"),
     (A, "back_to(st, best_snap, free)\n", "pass\n", "搜索结束时不回到最好的计划"),
-    (R, 'rank = {"train": 0, "road": 1, "hold": 2}', 'rank = {"train": 1, "road": 0, "hold": 2}', "现场做法变成先走公路"),
-    (R, "dq = np.array([p.d_quay for p in inst.bays])", "dq = -np.array([p.d_quay for p in inst.bays])", "现场做法放到最远的贝位"),
+    (R, 'rank = {"train": 0, "road": 1, "hold": 2}', 'rank = {"train": 1, "road": 0, "hold": 2}', "先到先走变成先走公路"),
+    (R, "np.argsort(np.array([p.d_quay for p in st.inst.bays])", "np.argsort(-np.array([p.d_quay for p in st.inst.bays])", "先到先走放到最远的贝位"),
+    (R, '"due": lambda g: (g.due_h, g.release, g.id)', '"due": lambda g: (g.release, g.due_h, g.id)', "急的先排，其实还是先到先排"),
+    (R, '"due_in_ship": lambda g: (g.ship, g.due_h, g.id)', '"due_in_ship": lambda g: (g.ship, g.id)', "同一条船里不看谁更急"),
+    (R, '"urgent_cheap": ("due", "first_cheap")', '"urgent_cheap": ("due", "first_near")', "最强的规则没有挑便宜的贝位"),
+    (R, "for p in np.argsort(c[i], kind=\"stable\") if cheap_bay", "for p in np.argsort(-c[i], kind=\"stable\") if cheap_bay", "便宜贝位挑成了最贵的"),
+    (P, "new.shipments[g].due_h if urgent else st.rel[g]", "st.rel[g]", "聪明版往后推没有让急的先挑"),
+    (X, "round(stat.mean(r[k] for r in runs), 4)", "runs[0][k]", "搜索法只报第一个种子"),
+    (X, 'if ONLY and RES == ROOT / "results":', "if False:", "只算一部分也能盖掉完整结果"),
     (K, 'if not k["open"] <= t < k["close"]:', 'if not k["open"] <= t <= k["close"]:', "检查程序允许开车后还装"),
     (K, "if used > b[\"teu\"]:", "if used > b[\"teu\"] + 4:", "检查程序放宽贝位"),
     (K, 'if t >= now and q > inst["rail_lifts"][t]:', 'if False:', "检查程序不看装车线"),
@@ -69,7 +77,7 @@ MUTANTS = [
     (Y, "blockers = [self.stacks[i].pop() for _ in range(depth)]", "blockers = [self.stacks[i].pop() for _ in range(max(0, depth - 1))]", "逐箱模拟少搬一个"),
 ]
 # quick files first, so that a noticed bug costs seconds rather than a full run
-ORDER = [f"tests/test_{n}.py" for n in ("check", "replay_decompose", "repo", "replan", "models")]
+ORDER = [f"tests/test_{n}.py" for n in ("check", "rules", "replay_decompose", "repo", "replan", "models")]
 CONTROL = (C, '"cost": round(cost, 4),', '"cost": -1.0,', "对照：成本永远是 -1")
 
 

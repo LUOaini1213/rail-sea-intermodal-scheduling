@@ -26,7 +26,8 @@
    "road_boxes": 28,
    "yard_km": 2198.5,
    "rehandles": 0.0,
-   "cost_at_base_weights": 131687.9
+   "cost_at_base_weights": 131687.9,
+   "paid_per_late_hour_saved": 0.0
   },
   {
    "size": "small",
@@ -40,7 +41,8 @@
    "road_boxes": 28,
    "yard_km": 2198.5,
    "rehandles": 0.0,
-   "cost_at_base_weights": 131687.9
+   "cost_at_base_weights": 131687.9,
+   "paid_per_late_hour_saved": null
   },
   {
    "size": "small",
@@ -54,7 +56,8 @@
    "road_boxes": 31,
    "yard_km": 2189.4,
    "rehandles": 0.0,
-   "cost_at_base_weights": 129134.9
+   "cost_at_base_weights": 129134.9,
+   "paid_per_late_hour_saved": 27.8
   },
   {
    "size": "small",
@@ -68,7 +71,8 @@
    "road_boxes": 31,
    "yard_km": 2189.4,
    "rehandles": 0.0,
-   "cost_at_base_weights": 129134.9
+   "cost_at_base_weights": 129134.9,
+   "paid_per_late_hour_saved": null
   },
   {
    "size": "small",
@@ -82,7 +86,8 @@
    "road_boxes": 59,
    "yard_km": 2101.4,
    "rehandles": 0.0,
-   "cost_at_base_weights": 168901.1
+   "cost_at_base_weights": 168901.1,
+   "paid_per_late_hour_saved": 126.6
   },
   {
    "size": "small",
@@ -96,7 +101,8 @@
    "road_boxes": 65,
    "yard_km": 2085.4,
    "rehandles": 0.0,
-   "cost_at_base_weights": 180418.2
+   "cost_at_base_weights": 180418.2,
+   "paid_per_late_hour_saved": 191.5
   },
   {
    "size": "medium",
@@ -124,7 +130,8 @@
    "road_boxes": 40,
    "yard_km": 9064.7,
    "rehandles": 0.0,
-   "cost_at_base_weights": 267024.1
+   "cost_at_base_weights": 267024.1,
+   "paid_per_late_hour_saved": 0.2
   },
   {
    "size": "medium",
@@ -138,7 +145,8 @@
    "road_boxes": 40,
    "yard_km": 9077.2,
    "rehandles": 0.0,
-   "cost_at_base_weights": 267164.3
+   "cost_at_base_weights": 267164.3,
+   "paid_per_late_hour_saved": null
   },
   {
    "size": "medium",
@@ -152,7 +160,8 @@
    "road_boxes": 44,
    "yard_km": 9026.5,
    "rehandles": 0.0,
-   "cost_at_base_weights": 264766.6
+   "cost_at_base_weights": 264766.6,
+   "paid_per_late_hour_saved": 24.8
   },
   {
    "size": "medium",
@@ -166,7 +175,8 @@
    "road_boxes": 45,
    "yard_km": 9060.9,
    "rehandles": 0.0,
-   "cost_at_base_weights": 265965.5
+   "cost_at_base_weights": 265965.5,
+   "paid_per_late_hour_saved": 70.0
   },
   {
    "size": "medium",
@@ -180,7 +190,8 @@
    "road_boxes": 81,
    "yard_km": 8889.8,
    "rehandles": 0.0,
-   "cost_at_base_weights": 308927.2
+   "cost_at_base_weights": 308927.2,
+   "paid_per_late_hour_saved": 145.3
   },
   {
    "size": "medium",
@@ -194,7 +205,8 @@
    "road_boxes": 149,
    "yard_km": 8573.4,
    "rehandles": 0.0,
-   "cost_at_base_weights": 410153.9
+   "cost_at_base_weights": 410153.9,
+   "paid_per_late_hour_saved": 241.6
   }
  ],
  "energy": [

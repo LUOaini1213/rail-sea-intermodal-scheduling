@@ -13,19 +13,19 @@
   "small_s5"
  ],
  "instance_count": 11,
- "values": 8109,
+ "values": 9209,
  "different": 0,
  "files": {
   "static.json": {
-   "values": 1048,
+   "values": 1631,
    "different": 0
   },
   "tradeoff.json": {
-   "values": 264,
+   "values": 276,
    "different": 0
   },
   "replan.json": {
-   "values": 2684,
+   "values": 3189,
    "different": 0
   },
   "page.json": {
@@ -34,5 +34,5 @@
   }
  },
  "examples": [],
- "text_cn": "11 个算例从头重算一遍，对照 8109 个值，全部相同。"
+ "text_cn": "11 个算例从头重算一遍，对照 9209 个值，全部相同。"
 }

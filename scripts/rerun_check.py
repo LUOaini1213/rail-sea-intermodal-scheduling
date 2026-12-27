@@ -12,6 +12,8 @@ import json
 import sys
 from pathlib import Path
 
+import _path  # noqa: F401  (must come before railsea)
+
 import run_experiments
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -18,6 +18,7 @@ import numpy as np
 from .alns import search
 from .core import kpis
 from .mip import build, solve_highs, to_plan
+from .rules import place_cheapest
 from .state import State
 
 EXTRA_PERIODS = 8           # room at the end of the horizon for things that slip
@@ -99,8 +100,12 @@ def change_price(plan: dict, now: int, factor: float):
     return extra
 
 
-def repair_state(new, plan: dict, ev: Event, factor: float = 0.0) -> State:
-    """Push back only what has to move."""
+def repair_state(new, plan: dict, ev: Event, factor: float = 0.0, urgent: bool = False) -> State:
+    """Push back only what has to move.
+
+    urgent=True is a smarter version, used as a second comparison: those that have to move choose in
+    order of their wanted time, and each takes the cheapest way out instead of the next train.
+    """
     fz = frozen(new, plan, ev.now)
     st = State(new, ev.now, change_price(plan, ev.now, factor), **fz)
     for g in fz["fixed_opt"]:                       # partly loaded: carry on exactly as planned
@@ -121,13 +126,16 @@ def repair_state(new, plan: dict, ev: Event, factor: float = 0.0) -> State:
             if st.bay[h] == plan[g]["bay"]:
                 st.remove(h)
                 waiting.append(h)
+    move_on = (lambda g: place_cheapest(st, g)) if urgent else (lambda g: next_best(st, plan, g))
+    if urgent:
+        stuck.sort(key=lambda g: (new.shipments[g].due_h, g))
     for g in stuck:
         if not same_way(st, plan, g):
-            next_best(st, plan, g)
+            move_on(g)
     # 3. The rest in order of arrival: as published if that works after all, or as close as possible.
-    for g in sorted(waiting, key=lambda g: (st.rel[g], g)):
+    for g in sorted(waiting, key=lambda g: (new.shipments[g].due_h if urgent else st.rel[g], g)):
         if not as_published(st, plan, ev, g) and not same_way(st, plan, g):
-            next_best(st, plan, g)
+            move_on(g)
     return st
 
 

@@ -6,7 +6,7 @@
 |---|---|---|
 | 时速 120 公里中欧班列最大编组 55 辆、牵引质量 3000 吨 | https://www.gov.cn/yaowen/liebiao/202506/content_7027138.htm （新华社，2025-06-10） | 打开原文核对过。这是最大值，不是每列都这么长；这里拿来当所有列车的上限 |
 | 电动正面吊每小时约用电 33 千瓦时 | https://eeca.govt.nz/insights/case-studies-and-articles/electric-machines-stack-up-for-reliance-transport | 新西兰一家堆场的案例，打开原文核对过。每小时 12 次是假设，折成每次 2.75 千瓦时 |
-| 电动场内集卡平均每小时用电 15.2 千瓦时 | SAE 论文 2022-01-0699（长滩港示范）https://saemobilus.sae.org/ | 数字来自搜索结果里的摘要，原文页面没能打开核对。每小时 10 公里是假设，折成每公里 1.52 千瓦时 |
+| 电动场内集卡平均每小时用电 15.2 千瓦时 | SAE 论文 2022-01-0699（长滩港示范）https://ncst.ucdavis.edu/research-product/performance-and-activity-characteristics-zero-emission-battery-electric-cargo | 只见到搜索结果里的摘要，原文打不开，没有核对。每小时 10 公里是假设，折成每公里 1.52 千瓦时 |
 
 ## 找过但没有用的
 

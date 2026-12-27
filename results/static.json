@@ -72,7 +72,7 @@
    "boxes": 100,
    "teu": 160,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 48985.584,
      "late_box_h": 558.0,
      "late_boxes": 51,
@@ -106,6 +106,40 @@
      "replay_level": 0,
      "replay_careful": 0
     },
+    "urgent_near": {
+     "cost": 49621.7536,
+     "late_box_h": 558.0,
+     "late_boxes": 51,
+     "road_boxes": 11,
+     "hold_boxes": 0,
+     "road_premium": 21835.0,
+     "yard_km": 394.6,
+     "rehandles": 9.6,
+     "kwh": 1420.942,
+     "operating_cost": 27301.7536,
+     "boxes": 100,
+     "violations": 0,
+     "rehandles_by_loading_time": 9.6,
+     "replay_level": 14,
+     "replay_careful": 0
+    },
+    "urgent_cheap": {
+     "cost": 48677.3683,
+     "late_box_h": 558.0,
+     "late_boxes": 51,
+     "road_boxes": 11,
+     "hold_boxes": 0,
+     "road_premium": 21835.0,
+     "yard_km": 346.52,
+     "rehandles": 0,
+     "kwh": 1321.46,
+     "operating_cost": 26357.3683,
+     "boxes": 100,
+     "violations": 0,
+     "rehandles_by_loading_time": 0,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
     "two_step": {
      "cost": 43839.5309,
      "late_box_h": 388.0,
@@ -124,20 +158,20 @@
      "replay_careful": 0
     },
     "search": {
-     "cost": 43733.2032,
+     "cost": 43735.6259,
      "late_box_h": 388.0,
      "late_boxes": 39,
      "road_boxes": 12,
      "hold_boxes": 0,
      "road_premium": 23820.0,
-     "yard_km": 335.2,
+     "yard_km": 335.416,
      "rehandles": 0,
-     "kwh": 1301.504,
-     "operating_cost": 28213.2032,
+     "kwh": 1301.8324,
+     "operating_cost": 28215.6259,
      "boxes": 100,
      "violations": 0,
      "rehandles_by_loading_time": 0,
-     "replay_level": 1,
+     "replay_level": 1.6,
      "replay_careful": 0
     },
     "exact": {
@@ -158,6 +192,17 @@
      "replay_careful": 0
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 48985.58,
+    "arrival/first_cheap": 48674.0,
+    "arrival/cheapest": 48674.0,
+    "due/first_near": 49621.75,
+    "due/first_cheap": 48677.37,
+    "due/cheapest": 48677.37,
+    "due_in_ship/first_near": 49621.75,
+    "due_in_ship/first_cheap": 48677.37,
+    "due_in_ship/cheapest": 48677.37
+   },
    "search_costs": [
     43733.2032,
     43739.9328,
@@ -167,7 +212,23 @@
    ],
    "two_step_bound": 43617.4541,
    "search_from_greedy_cost": 43733.2032,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 43733.2032,
+    "late_box_h": 388.0,
+    "late_boxes": 39,
+    "road_boxes": 12,
+    "hold_boxes": 0,
+    "road_premium": 23820.0,
+    "yard_km": 335.2,
+    "rehandles": 0,
+    "kwh": 1301.504,
+    "operating_cost": 28213.2032,
+    "boxes": 100,
+    "violations": 0,
+    "rehandles_by_loading_time": 0,
+    "replay_level": 1,
+    "replay_careful": 0
+   },
    "exact": {
     "status": "optimal",
     "nodes": 1,
@@ -192,7 +253,7 @@
    "boxes": 103,
    "teu": 173,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 59260.6077,
      "late_box_h": 385.0,
      "late_boxes": 40,
@@ -220,6 +281,40 @@
      "rehandles": 0,
      "kwh": 1582.26,
      "operating_cost": 43860.6077,
+     "boxes": 103,
+     "violations": 0,
+     "rehandles_by_loading_time": 0,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
+    "urgent_near": {
+     "cost": 55261.8435,
+     "late_box_h": 231.0,
+     "late_boxes": 40,
+     "road_boxes": 19,
+     "hold_boxes": 0,
+     "road_premium": 39650.0,
+     "yard_km": 511.22,
+     "rehandles": 0,
+     "kwh": 1574.554,
+     "operating_cost": 46021.8435,
+     "boxes": 103,
+     "violations": 0,
+     "rehandles_by_loading_time": 0,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
+    "urgent_cheap": {
+     "cost": 55261.8435,
+     "late_box_h": 231.0,
+     "late_boxes": 40,
+     "road_boxes": 19,
+     "hold_boxes": 0,
+     "road_premium": 39650.0,
+     "yard_km": 511.22,
+     "rehandles": 0,
+     "kwh": 1574.554,
+     "operating_cost": 46021.8435,
      "boxes": 103,
      "violations": 0,
      "rehandles_by_loading_time": 0,
@@ -257,8 +352,8 @@
      "boxes": 103,
      "violations": 0,
      "rehandles_by_loading_time": 0,
-     "replay_level": 0,
-     "replay_careful": 0
+     "replay_level": 1,
+     "replay_careful": 0.4
     },
     "exact": {
      "cost": 38682.3197,
@@ -278,6 +373,17 @@
      "replay_careful": 0
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 59260.61,
+    "arrival/first_cheap": 59260.61,
+    "arrival/cheapest": 59260.61,
+    "due/first_near": 55261.84,
+    "due/first_cheap": 55261.84,
+    "due/cheapest": 55261.84,
+    "due_in_ship/first_near": 55261.84,
+    "due_in_ship/first_cheap": 55261.84,
+    "due_in_ship/cheapest": 55261.84
+   },
    "search_costs": [
     38682.3197,
     38682.3197,
@@ -287,7 +393,23 @@
    ],
    "two_step_bound": 38426.5949,
    "search_from_greedy_cost": 38682.3197,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 38682.3197,
+    "late_box_h": 209.0,
+    "late_boxes": 28,
+    "road_boxes": 12,
+    "hold_boxes": 0,
+    "road_premium": 23820.0,
+    "yard_km": 521.48,
+    "rehandles": 0,
+    "kwh": 1609.4,
+    "operating_cost": 30322.3197,
+    "boxes": 103,
+    "violations": 0,
+    "rehandles_by_loading_time": 0,
+    "replay_level": 0,
+    "replay_careful": 0
+   },
    "exact": {
     "status": "optimal",
     "nodes": 1,
@@ -312,7 +434,7 @@
    "boxes": 99,
    "teu": 176,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 13259.9792,
      "late_box_h": 155.0,
      "late_boxes": 26,
@@ -346,6 +468,40 @@
      "replay_level": 0,
      "replay_careful": 0
     },
+    "urgent_near": {
+     "cost": 13262.2224,
+     "late_box_h": 155.0,
+     "late_boxes": 26,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "road_premium": 0.0,
+     "yard_km": 571.4,
+     "rehandles": 0,
+     "kwh": 1685.278,
+     "operating_cost": 7062.2224,
+     "boxes": 99,
+     "violations": 0,
+     "rehandles_by_loading_time": 0,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
+    "urgent_cheap": {
+     "cost": 13262.2224,
+     "late_box_h": 155.0,
+     "late_boxes": 26,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "road_premium": 0.0,
+     "yard_km": 571.4,
+     "rehandles": 0,
+     "kwh": 1685.278,
+     "operating_cost": 7062.2224,
+     "boxes": 99,
+     "violations": 0,
+     "rehandles_by_loading_time": 0,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
     "two_step": {
      "cost": 13259.9792,
      "late_box_h": 155.0,
@@ -364,20 +520,20 @@
      "replay_careful": 0
     },
     "search": {
-     "cost": 13259.5306,
+     "cost": 13257.3771,
      "late_box_h": 155.0,
      "late_boxes": 26,
      "road_boxes": 0,
      "hold_boxes": 0,
      "road_premium": 0.0,
-     "yard_km": 571.16,
+     "yard_km": 570.968,
      "rehandles": 0,
-     "kwh": 1684.913,
-     "operating_cost": 7059.5306,
+     "kwh": 1684.621,
+     "operating_cost": 7057.3771,
      "boxes": 99,
      "violations": 0,
      "rehandles_by_loading_time": 0,
-     "replay_level": 0,
+     "replay_level": 2.4,
      "replay_careful": 0
     },
     "exact": {
@@ -398,6 +554,17 @@
      "replay_careful": 0
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 13259.98,
+    "arrival/first_cheap": 13259.98,
+    "arrival/cheapest": 13259.98,
+    "due/first_near": 13262.22,
+    "due/first_cheap": 13262.22,
+    "due/cheapest": 13262.22,
+    "due_in_ship/first_near": 13262.22,
+    "due_in_ship/first_cheap": 13262.22,
+    "due_in_ship/cheapest": 13262.22
+   },
    "search_costs": [
     13259.5306,
     13256.8387,
@@ -407,7 +574,23 @@
    ],
    "two_step_bound": 13071.5504,
    "search_from_greedy_cost": 13259.5306,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 13259.5306,
+    "late_box_h": 155.0,
+    "late_boxes": 26,
+    "road_boxes": 0,
+    "hold_boxes": 0,
+    "road_premium": 0.0,
+    "yard_km": 571.16,
+    "rehandles": 0,
+    "kwh": 1684.913,
+    "operating_cost": 7059.5306,
+    "boxes": 99,
+    "violations": 0,
+    "rehandles_by_loading_time": 0,
+    "replay_level": 0,
+    "replay_careful": 0
+   },
    "exact": {
     "status": "optimal",
     "nodes": 1,
@@ -432,7 +615,7 @@
    "boxes": 103,
    "teu": 166,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 6332.1482,
      "late_box_h": 18.0,
      "late_boxes": 14,
@@ -466,6 +649,40 @@
      "replay_level": 0,
      "replay_careful": 0
     },
+    "urgent_near": {
+     "cost": 6420.5302,
+     "late_box_h": 18.0,
+     "late_boxes": 14,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "road_premium": 0.0,
+     "yard_km": 447.64,
+     "rehandles": 0,
+     "kwh": 1530.163,
+     "operating_cost": 5700.5302,
+     "boxes": 103,
+     "violations": 0,
+     "rehandles_by_loading_time": 0,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
+    "urgent_cheap": {
+     "cost": 6420.5302,
+     "late_box_h": 18.0,
+     "late_boxes": 14,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "road_premium": 0.0,
+     "yard_km": 447.64,
+     "rehandles": 0,
+     "kwh": 1530.163,
+     "operating_cost": 5700.5302,
+     "boxes": 103,
+     "violations": 0,
+     "rehandles_by_loading_time": 0,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
     "two_step": {
      "cost": 6332.1482,
      "late_box_h": 18.0,
@@ -484,16 +701,16 @@
      "replay_careful": 0
     },
     "search": {
-     "cost": 6225.8205,
+     "cost": 6239.0105,
      "late_box_h": 18.0,
      "late_boxes": 14,
      "road_boxes": 0,
      "hold_boxes": 0,
      "road_premium": 0.0,
-     "yard_km": 430.28,
+     "yard_km": 431.456,
      "rehandles": 0,
-     "kwh": 1503.776,
-     "operating_cost": 5505.8205,
+     "kwh": 1505.5632,
+     "operating_cost": 5519.0105,
      "boxes": 103,
      "violations": 0,
      "rehandles_by_loading_time": 0,
@@ -518,6 +735,17 @@
      "replay_careful": 0
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 6332.15,
+    "arrival/first_cheap": 6332.15,
+    "arrival/cheapest": 6332.15,
+    "due/first_near": 6420.53,
+    "due/first_cheap": 6420.53,
+    "due/cheapest": 6420.53,
+    "due_in_ship/first_near": 6420.53,
+    "due_in_ship/first_cheap": 6420.53,
+    "due_in_ship/cheapest": 6420.53
+   },
    "search_costs": [
     6225.8205,
     6247.3552,
@@ -527,7 +755,23 @@
    ],
    "two_step_bound": 5789.7424,
    "search_from_greedy_cost": 6225.8205,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 6225.8205,
+    "late_box_h": 18.0,
+    "late_boxes": 14,
+    "road_boxes": 0,
+    "hold_boxes": 0,
+    "road_premium": 0.0,
+    "yard_km": 430.28,
+    "rehandles": 0,
+    "kwh": 1503.776,
+    "operating_cost": 5505.8205,
+    "boxes": 103,
+    "violations": 0,
+    "rehandles_by_loading_time": 0,
+    "replay_level": 0,
+    "replay_careful": 0
+   },
    "exact": {
     "status": "optimal",
     "nodes": 1,
@@ -552,7 +796,7 @@
    "boxes": 96,
    "teu": 147,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 38321.0723,
      "late_box_h": 240.0,
      "late_boxes": 33,
@@ -586,6 +830,40 @@
      "replay_level": 0,
      "replay_careful": 0
     },
+    "urgent_near": {
+     "cost": 27883.465,
+     "late_box_h": 240.0,
+     "late_boxes": 33,
+     "road_boxes": 7,
+     "hold_boxes": 0,
+     "road_premium": 13300.0,
+     "yard_km": 347.06,
+     "rehandles": 11.2,
+     "kwh": 1331.081,
+     "operating_cost": 18283.465,
+     "boxes": 96,
+     "violations": 0,
+     "rehandles_by_loading_time": 0,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
+    "urgent_cheap": {
+     "cost": 27374.4851,
+     "late_box_h": 240.0,
+     "late_boxes": 33,
+     "road_boxes": 7,
+     "hold_boxes": 0,
+     "road_premium": 13300.0,
+     "yard_km": 343.82,
+     "rehandles": 0,
+     "kwh": 1295.356,
+     "operating_cost": 17774.4851,
+     "boxes": 96,
+     "violations": 0,
+     "rehandles_by_loading_time": 3.2,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
     "two_step": {
      "cost": 27354.9693,
      "late_box_h": 240.0,
@@ -604,20 +882,20 @@
      "replay_careful": 0
     },
     "search": {
-     "cost": 27237.2013,
+     "cost": 27269.0996,
      "late_box_h": 240.0,
      "late_boxes": 33,
      "road_boxes": 7,
      "hold_boxes": 0,
      "road_premium": 13300.0,
-     "yard_km": 331.58,
+     "yard_km": 334.424,
      "rehandles": 0,
-     "kwh": 1276.752,
-     "operating_cost": 17637.2013,
+     "kwh": 1281.0744,
+     "operating_cost": 17669.0996,
      "boxes": 96,
      "violations": 0,
-     "rehandles_by_loading_time": 0,
-     "replay_level": 0,
+     "rehandles_by_loading_time": 0.64,
+     "replay_level": 1.2,
      "replay_careful": 0
     },
     "exact": {
@@ -638,6 +916,17 @@
      "replay_careful": 0
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 38321.07,
+    "arrival/first_cheap": 37852.92,
+    "arrival/cheapest": 37852.92,
+    "due/first_near": 27883.47,
+    "due/first_cheap": 27374.49,
+    "due/cheapest": 27374.49,
+    "due_in_ship/first_near": 27445.15,
+    "due_in_ship/first_cheap": 27377.18,
+    "due_in_ship/cheapest": 27377.18
+   },
    "search_costs": [
     27237.2013,
     27291.0381,
@@ -647,7 +936,23 @@
    ],
    "two_step_bound": 27126.1629,
    "search_from_greedy_cost": 27291.0381,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 27237.2013,
+    "late_box_h": 240.0,
+    "late_boxes": 33,
+    "road_boxes": 7,
+    "hold_boxes": 0,
+    "road_premium": 13300.0,
+    "yard_km": 331.58,
+    "rehandles": 0,
+    "kwh": 1276.752,
+    "operating_cost": 17637.2013,
+    "boxes": 96,
+    "violations": 0,
+    "rehandles_by_loading_time": 0,
+    "replay_level": 0,
+    "replay_careful": 0
+   },
    "exact": {
     "status": "optimal",
     "nodes": 1,
@@ -672,7 +977,7 @@
    "boxes": 334,
    "teu": 579,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 115546.6272,
      "late_box_h": 911.0,
      "late_boxes": 104,
@@ -706,6 +1011,40 @@
      "replay_level": 12,
      "replay_careful": 0
     },
+    "urgent_near": {
+     "cost": 83914.3744,
+     "late_box_h": 490.0,
+     "late_boxes": 103,
+     "road_boxes": 21,
+     "hold_boxes": 0,
+     "road_premium": 37815.0,
+     "yard_km": 1923.4,
+     "rehandles": 65.6,
+     "kwh": 5801.718,
+     "operating_cost": 64314.3744,
+     "boxes": 334,
+     "violations": 0,
+     "rehandles_by_loading_time": 25.6,
+     "replay_level": 8,
+     "replay_careful": 0
+    },
+    "urgent_cheap": {
+     "cost": 80813.6122,
+     "late_box_h": 490.0,
+     "late_boxes": 103,
+     "road_boxes": 21,
+     "hold_boxes": 0,
+     "road_premium": 37815.0,
+     "yard_km": 1893.76,
+     "rehandles": 0,
+     "kwh": 5576.265,
+     "operating_cost": 61213.6122,
+     "boxes": 334,
+     "violations": 0,
+     "rehandles_by_loading_time": 8.8,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
     "two_step": {
      "cost": 71342.3974,
      "late_box_h": 336.0,
@@ -724,21 +1063,21 @@
      "replay_careful": 0
     },
     "search": {
-     "cost": 69937.8218,
+     "cost": 69929.3873,
      "late_box_h": 336.0,
      "late_boxes": 94,
      "road_boxes": 19,
      "hold_boxes": 0,
      "road_premium": 35135.0,
-     "yard_km": 1711.86,
+     "yard_km": 1711.108,
      "rehandles": 0,
-     "kwh": 5305.277,
-     "operating_cost": 56497.8218,
+     "kwh": 5304.1342,
+     "operating_cost": 56489.3873,
      "boxes": 334,
      "violations": 0,
-     "rehandles_by_loading_time": 8.8,
-     "replay_level": 5,
-     "replay_careful": 0
+     "rehandles_by_loading_time": 5.44,
+     "replay_level": 5.2,
+     "replay_careful": 1.6
     },
     "exact": {
      "cost": 69551.9914,
@@ -758,6 +1097,17 @@
      "replay_careful": 0
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 115546.63,
+    "arrival/first_cheap": 115122.66,
+    "arrival/cheapest": 115122.66,
+    "due/first_near": 83914.37,
+    "due/first_cheap": 80813.61,
+    "due/cheapest": 93232.69,
+    "due_in_ship/first_near": 90915.85,
+    "due_in_ship/first_cheap": 91093.74,
+    "due_in_ship/cheapest": 91093.74
+   },
    "search_costs": [
     69937.8218,
     69842.7101,
@@ -767,7 +1117,23 @@
    ],
    "two_step_bound": 66516.7174,
    "search_from_greedy_cost": 70019.0256,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 69937.8218,
+    "late_box_h": 336.0,
+    "late_boxes": 94,
+    "road_boxes": 19,
+    "hold_boxes": 0,
+    "road_premium": 35135.0,
+    "yard_km": 1711.86,
+    "rehandles": 0,
+    "kwh": 5305.277,
+    "operating_cost": 56497.8218,
+    "boxes": 334,
+    "violations": 0,
+    "rehandles_by_loading_time": 8.8,
+    "replay_level": 5,
+    "replay_careful": 0
+   },
    "exact": {
     "status": "optimal",
     "nodes": 1,
@@ -783,7 +1149,7 @@
    "boxes": 333,
    "teu": 538,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 69473.9184,
      "late_box_h": 603.0,
      "late_boxes": 80,
@@ -817,6 +1183,40 @@
      "replay_level": 0,
      "replay_careful": 0
     },
+    "urgent_near": {
+     "cost": 39020.4704,
+     "late_box_h": 374.0,
+     "late_boxes": 91,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "road_premium": 0.0,
+     "yard_km": 1846.9,
+     "rehandles": 27.2,
+     "kwh": 5629.338,
+     "operating_cost": 24060.4704,
+     "boxes": 333,
+     "violations": 0,
+     "rehandles_by_loading_time": 18.4,
+     "replay_level": 14,
+     "replay_careful": 0
+    },
+    "urgent_cheap": {
+     "cost": 35976.9021,
+     "late_box_h": 374.0,
+     "late_boxes": 91,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "road_premium": 0.0,
+     "yard_km": 1677.88,
+     "rehandles": 0,
+     "kwh": 5297.628,
+     "operating_cost": 21016.9021,
+     "boxes": 333,
+     "violations": 0,
+     "rehandles_by_loading_time": 0,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
     "two_step": {
      "cost": 36218.9434,
      "late_box_h": 374.0,
@@ -835,21 +1235,21 @@
      "replay_careful": 0
     },
     "search": {
-     "cost": 35532.5242,
+     "cost": 35536.2479,
      "late_box_h": 374.0,
      "late_boxes": 91,
      "road_boxes": 0,
      "hold_boxes": 0,
      "road_premium": 0.0,
-     "yard_km": 1638.26,
+     "yard_km": 1638.592,
      "rehandles": 0,
-     "kwh": 5237.405,
-     "operating_cost": 20572.5242,
+     "kwh": 5237.9098,
+     "operating_cost": 20576.2479,
      "boxes": 333,
      "violations": 0,
      "rehandles_by_loading_time": 0,
-     "replay_level": 0,
-     "replay_careful": 0
+     "replay_level": 1.4,
+     "replay_careful": 0.4
     },
     "exact": {
      "cost": 35453.1149,
@@ -869,6 +1269,17 @@
      "replay_careful": 2
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 69473.92,
+    "arrival/first_cheap": 66084.79,
+    "arrival/cheapest": 66084.79,
+    "due/first_near": 39020.47,
+    "due/first_cheap": 35976.9,
+    "due/cheapest": 35976.9,
+    "due_in_ship/first_near": 62467.35,
+    "due_in_ship/first_cheap": 59559.16,
+    "due_in_ship/cheapest": 59559.16
+   },
    "search_costs": [
     35532.5242,
     35500.895,
@@ -878,7 +1289,23 @@
    ],
    "two_step_bound": 33068.5933,
    "search_from_greedy_cost": 35467.0227,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 35532.5242,
+    "late_box_h": 374.0,
+    "late_boxes": 91,
+    "road_boxes": 0,
+    "hold_boxes": 0,
+    "road_premium": 0.0,
+    "yard_km": 1638.26,
+    "rehandles": 0,
+    "kwh": 5237.405,
+    "operating_cost": 20572.5242,
+    "boxes": 333,
+    "violations": 0,
+    "rehandles_by_loading_time": 0,
+    "replay_level": 0,
+    "replay_careful": 0
+   },
    "exact": {
     "status": "optimal",
     "nodes": 2511,
@@ -894,7 +1321,7 @@
    "boxes": 323,
    "teu": 514,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 94623.8848,
      "late_box_h": 663.0,
      "late_boxes": 95,
@@ -928,6 +1355,40 @@
      "replay_level": 0,
      "replay_careful": 0
     },
+    "urgent_near": {
+     "cost": 93552.5645,
+     "late_box_h": 578.0,
+     "late_boxes": 102,
+     "road_boxes": 19,
+     "hold_boxes": 0,
+     "road_premium": 45885.0,
+     "yard_km": 1851.78,
+     "rehandles": 40.0,
+     "kwh": 5537.206,
+     "operating_cost": 70432.5645,
+     "boxes": 323,
+     "violations": 0,
+     "rehandles_by_loading_time": 22.4,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
+    "urgent_cheap": {
+     "cost": 91222.112,
+     "late_box_h": 578.0,
+     "late_boxes": 102,
+     "road_boxes": 19,
+     "hold_boxes": 0,
+     "road_premium": 45885.0,
+     "yard_km": 1794.5,
+     "rehandles": 0,
+     "kwh": 5340.14,
+     "operating_cost": 68102.112,
+     "boxes": 323,
+     "violations": 0,
+     "rehandles_by_loading_time": 8.0,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
     "two_step": {
      "cost": 76961.9197,
      "late_box_h": 493.0,
@@ -946,21 +1407,21 @@
      "replay_careful": 0
     },
     "search": {
-     "cost": 73614.6202,
+     "cost": 73649.6141,
      "late_box_h": 493.0,
      "late_boxes": 93,
      "road_boxes": 16,
      "hold_boxes": 0,
      "road_premium": 32655.0,
-     "yard_km": 1706.76,
+     "yard_km": 1709.88,
      "rehandles": 0,
-     "kwh": 5215.025,
-     "operating_cost": 53894.6202,
+     "kwh": 5219.7676,
+     "operating_cost": 53929.6141,
      "boxes": 323,
      "violations": 0,
      "rehandles_by_loading_time": 6.4,
-     "replay_level": 2,
-     "replay_careful": 2
+     "replay_level": 4.6,
+     "replay_careful": 1.2
     },
     "exact": {
      "cost": 73373.4762,
@@ -980,6 +1441,17 @@
      "replay_careful": 0
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 94623.88,
+    "arrival/first_cheap": 92572.93,
+    "arrival/cheapest": 92572.93,
+    "due/first_near": 93552.56,
+    "due/first_cheap": 91222.11,
+    "due/cheapest": 91222.11,
+    "due_in_ship/first_near": 93225.06,
+    "due_in_ship/first_cheap": 91218.75,
+    "due_in_ship/cheapest": 91218.75
+   },
    "search_costs": [
     73614.6202,
     73657.0166,
@@ -989,7 +1461,23 @@
    ],
    "two_step_bound": 69437.3331,
    "search_from_greedy_cost": 73596.0016,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 73614.6202,
+    "late_box_h": 493.0,
+    "late_boxes": 93,
+    "road_boxes": 16,
+    "hold_boxes": 0,
+    "road_premium": 32655.0,
+    "yard_km": 1706.76,
+    "rehandles": 0,
+    "kwh": 5215.025,
+    "operating_cost": 53894.6202,
+    "boxes": 323,
+    "violations": 0,
+    "rehandles_by_loading_time": 6.4,
+    "replay_level": 2,
+    "replay_careful": 2
+   },
    "exact": {
     "status": "optimal",
     "nodes": 2839,
@@ -1005,7 +1493,7 @@
    "boxes": 358,
    "teu": 530,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 79185.7578,
      "late_box_h": 608.0,
      "late_boxes": 100,
@@ -1039,6 +1527,40 @@
      "replay_level": 10,
      "replay_careful": 0
     },
+    "urgent_near": {
+     "cost": 57489.2669,
+     "late_box_h": 339.0,
+     "late_boxes": 67,
+     "road_boxes": 11,
+     "hold_boxes": 0,
+     "road_premium": 15950.0,
+     "yard_km": 2165.68,
+     "rehandles": 32.0,
+     "kwh": 6303.084,
+     "operating_cost": 43929.2669,
+     "boxes": 358,
+     "violations": 0,
+     "rehandles_by_loading_time": 15.2,
+     "replay_level": 6,
+     "replay_careful": 0
+    },
+    "urgent_cheap": {
+     "cost": 55455.5866,
+     "late_box_h": 339.0,
+     "late_boxes": 67,
+     "road_boxes": 11,
+     "hold_boxes": 0,
+     "road_premium": 15950.0,
+     "yard_km": 2074.66,
+     "rehandles": 8.0,
+     "kwh": 6098.733,
+     "operating_cost": 41895.5866,
+     "boxes": 358,
+     "violations": 0,
+     "rehandles_by_loading_time": 8.0,
+     "replay_level": 1,
+     "replay_careful": 0
+    },
     "two_step": {
      "cost": 40731.2461,
      "late_box_h": 339.0,
@@ -1057,21 +1579,21 @@
      "replay_careful": 0
     },
     "search": {
-     "cost": 39465.857,
+     "cost": 39470.2536,
      "late_box_h": 339.0,
      "late_boxes": 67,
      "road_boxes": 0,
      "hold_boxes": 0,
      "road_premium": 0.0,
-     "yard_km": 2099.06,
+     "yard_km": 2099.452,
      "rehandles": 0,
-     "kwh": 6144.071,
-     "operating_cost": 25905.857,
+     "kwh": 6144.667,
+     "operating_cost": 25910.2536,
      "boxes": 358,
      "violations": 0,
-     "rehandles_by_loading_time": 14.4,
-     "replay_level": 12,
-     "replay_careful": 0
+     "rehandles_by_loading_time": 7.2,
+     "replay_level": 7.6,
+     "replay_careful": 1.8
     },
     "exact": {
      "cost": 39416.5066,
@@ -1091,6 +1613,17 @@
      "replay_careful": 3
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 79185.76,
+    "arrival/first_cheap": 78038.03,
+    "arrival/cheapest": 78038.03,
+    "due/first_near": 57489.27,
+    "due/first_cheap": 55455.59,
+    "due/cheapest": 56820.13,
+    "due_in_ship/first_near": 60731.45,
+    "due_in_ship/first_cheap": 58999.79,
+    "due_in_ship/cheapest": 58999.79
+   },
    "search_costs": [
     39465.857,
     39479.3162,
@@ -1100,7 +1633,23 @@
    ],
    "two_step_bound": 38167.7171,
    "search_from_greedy_cost": 39471.465,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 39465.857,
+    "late_box_h": 339.0,
+    "late_boxes": 67,
+    "road_boxes": 0,
+    "hold_boxes": 0,
+    "road_premium": 0.0,
+    "yard_km": 2099.06,
+    "rehandles": 0,
+    "kwh": 6144.071,
+    "operating_cost": 25905.857,
+    "boxes": 358,
+    "violations": 0,
+    "rehandles_by_loading_time": 14.4,
+    "replay_level": 12,
+    "replay_careful": 0
+   },
    "exact": {
     "status": "node_limit",
     "nodes": 3003,
@@ -1116,7 +1665,7 @@
    "boxes": 319,
    "teu": 525,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 63991.0445,
      "late_box_h": 762.0,
      "late_boxes": 122,
@@ -1150,6 +1699,40 @@
      "replay_level": 0,
      "replay_careful": 0
     },
+    "urgent_near": {
+     "cost": 49673.2771,
+     "late_box_h": 437.0,
+     "late_boxes": 81,
+     "road_boxes": 7,
+     "hold_boxes": 0,
+     "road_premium": 6370.0,
+     "yard_km": 2055.82,
+     "rehandles": 16.0,
+     "kwh": 5781.346,
+     "operating_cost": 32193.2771,
+     "boxes": 319,
+     "violations": 0,
+     "rehandles_by_loading_time": 12.0,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
+    "urgent_cheap": {
+     "cost": 47642.5114,
+     "late_box_h": 437.0,
+     "late_boxes": 81,
+     "road_boxes": 7,
+     "hold_boxes": 0,
+     "road_premium": 6370.0,
+     "yard_km": 1934.96,
+     "rehandles": 0,
+     "kwh": 5553.639,
+     "operating_cost": 30162.5114,
+     "boxes": 319,
+     "violations": 0,
+     "rehandles_by_loading_time": 4.0,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
     "two_step": {
      "cost": 48023.3715,
      "late_box_h": 374.0,
@@ -1168,20 +1751,20 @@
      "replay_careful": 0
     },
     "search": {
-     "cost": 46215.801,
+     "cost": 46180.6276,
      "late_box_h": 374.0,
      "late_boxes": 72,
      "road_boxes": 9,
      "hold_boxes": 0,
      "road_premium": 8190.0,
-     "yard_km": 1870.56,
+     "yard_km": 1867.424,
      "rehandles": 0,
-     "kwh": 5450.251,
-     "operating_cost": 31255.801,
+     "kwh": 5445.4846,
+     "operating_cost": 31220.6276,
      "boxes": 319,
      "violations": 0,
-     "rehandles_by_loading_time": 12.8,
-     "replay_level": 0,
+     "rehandles_by_loading_time": 4.96,
+     "replay_level": 1.8,
      "replay_careful": 0
     },
     "exact": {
@@ -1202,6 +1785,17 @@
      "replay_careful": 0
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 63991.04,
+    "arrival/first_cheap": 62021.18,
+    "arrival/cheapest": 62021.18,
+    "due/first_near": 49673.28,
+    "due/first_cheap": 47642.51,
+    "due/cheapest": 47642.51,
+    "due_in_ship/first_near": 60740.7,
+    "due_in_ship/first_cheap": 58829.61,
+    "due_in_ship/cheapest": 58829.61
+   },
    "search_costs": [
     46215.801,
     46244.9626,
@@ -1211,7 +1805,23 @@
    ],
    "two_step_bound": 44207.0154,
    "search_from_greedy_cost": 46231.279,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 46215.801,
+    "late_box_h": 374.0,
+    "late_boxes": 72,
+    "road_boxes": 9,
+    "hold_boxes": 0,
+    "road_premium": 8190.0,
+    "yard_km": 1870.56,
+    "rehandles": 0,
+    "kwh": 5450.251,
+    "operating_cost": 31255.801,
+    "boxes": 319,
+    "violations": 0,
+    "rehandles_by_loading_time": 12.8,
+    "replay_level": 0,
+    "replay_careful": 0
+   },
    "exact": {
     "status": "optimal",
     "nodes": 1,
@@ -1227,7 +1837,7 @@
    "boxes": 954,
    "teu": 1519,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 330581.8608,
      "late_box_h": 2017.0,
      "late_boxes": 279,
@@ -1261,6 +1871,40 @@
      "replay_level": 11,
      "replay_careful": 0
     },
+    "urgent_near": {
+     "cost": 301670.7315,
+     "late_box_h": 1596.0,
+     "late_boxes": 271,
+     "road_boxes": 61,
+     "hold_boxes": 0,
+     "road_premium": 164515.0,
+     "yard_km": 5511.72,
+     "rehandles": 126.4,
+     "kwh": 16428.164,
+     "operating_cost": 237830.7315,
+     "boxes": 954,
+     "violations": 0,
+     "rehandles_by_loading_time": 104.0,
+     "replay_level": 47,
+     "replay_careful": 2
+    },
+    "urgent_cheap": {
+     "cost": 293659.168,
+     "late_box_h": 1596.0,
+     "late_boxes": 271,
+     "road_boxes": 61,
+     "hold_boxes": 0,
+     "road_premium": 164515.0,
+     "yard_km": 5273.0,
+     "rehandles": 0,
+     "kwh": 15717.71,
+     "operating_cost": 229819.168,
+     "boxes": 954,
+     "violations": 0,
+     "rehandles_by_loading_time": 54.4,
+     "replay_level": 19,
+     "replay_careful": 6
+    },
     "two_step": {
      "cost": 260534.2045,
      "late_box_h": 1252.0,
@@ -1279,21 +1923,21 @@
      "replay_careful": 0
     },
     "search": {
-     "cost": 259190.5277,
+     "cost": 259282.1848,
      "late_box_h": 1252.0,
      "late_boxes": 228,
      "road_boxes": 59,
      "hold_boxes": 0,
      "road_premium": 144935.0,
-     "yard_km": 5171.98,
+     "yard_km": 5180.152,
      "rehandles": 0,
-     "kwh": 15569.66,
-     "operating_cost": 209110.5277,
+     "kwh": 15582.0812,
+     "operating_cost": 209202.1848,
      "boxes": 954,
      "violations": 0,
-     "rehandles_by_loading_time": 11.2,
-     "replay_level": 20,
-     "replay_careful": 7
+     "rehandles_by_loading_time": 13.92,
+     "replay_level": 22.2,
+     "replay_careful": 4.4
     },
     "exact": {
      "cost": 300382.4851,
@@ -1313,6 +1957,17 @@
      "replay_careful": 2
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 330581.86,
+    "arrival/first_cheap": 323685.62,
+    "arrival/cheapest": 323133.12,
+    "due/first_near": 301670.73,
+    "due/first_cheap": 293659.17,
+    "due/cheapest": 293659.17,
+    "due_in_ship/first_near": 315824.32,
+    "due_in_ship/first_cheap": 307562.64,
+    "due_in_ship/cheapest": 307562.64
+   },
    "search_costs": [
     259190.5277,
     259257.375,
@@ -1322,7 +1977,23 @@
    ],
    "two_step_bound": 251342.2438,
    "search_from_greedy_cost": 259082.4054,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 259190.5277,
+    "late_box_h": 1252.0,
+    "late_boxes": 228,
+    "road_boxes": 59,
+    "hold_boxes": 0,
+    "road_premium": 144935.0,
+    "yard_km": 5171.98,
+    "rehandles": 0,
+    "kwh": 15569.66,
+    "operating_cost": 209110.5277,
+    "boxes": 954,
+    "violations": 0,
+    "rehandles_by_loading_time": 11.2,
+    "replay_level": 20,
+    "replay_careful": 7
+   },
    "exact": {
     "status": "node_limit",
     "nodes": 279,
@@ -1338,7 +2009,7 @@
    "boxes": 935,
    "teu": 1453,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 181402.3613,
      "late_box_h": 2381.0,
      "late_boxes": 358,
@@ -1372,6 +2043,40 @@
      "replay_level": 2,
      "replay_careful": 0
     },
+    "urgent_near": {
+     "cost": 167670.3798,
+     "late_box_h": 2065.0,
+     "late_boxes": 356,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "road_premium": 0.0,
+     "yard_km": 6643.24,
+     "rehandles": 104.0,
+     "kwh": 18097.475,
+     "operating_cost": 85070.3798,
+     "boxes": 935,
+     "violations": 0,
+     "rehandles_by_loading_time": 36.8,
+     "replay_level": 28,
+     "replay_careful": 0
+    },
+    "urgent_cheap": {
+     "cost": 153697.2835,
+     "late_box_h": 2065.0,
+     "late_boxes": 356,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "road_premium": 0.0,
+     "yard_km": 5788.72,
+     "rehandles": 0,
+     "kwh": 16512.604,
+     "operating_cost": 71097.2835,
+     "boxes": 935,
+     "violations": 0,
+     "rehandles_by_loading_time": 0,
+     "replay_level": 6,
+     "replay_careful": 1
+    },
     "two_step": {
      "cost": 153654.6589,
      "late_box_h": 2046.0,
@@ -1390,21 +2095,21 @@
      "replay_careful": 0
     },
     "search": {
-     "cost": 151964.1834,
+     "cost": 151906.578,
      "late_box_h": 2046.0,
      "late_boxes": 346,
      "road_boxes": 0,
      "hold_boxes": 0,
      "road_premium": 0.0,
-     "yard_km": 5701.96,
+     "yard_km": 5696.824,
      "rehandles": 0,
-     "kwh": 16380.729,
-     "operating_cost": 70124.1834,
+     "kwh": 16372.9222,
+     "operating_cost": 70066.578,
      "boxes": 935,
      "violations": 0,
-     "rehandles_by_loading_time": 20.0,
-     "replay_level": 11,
-     "replay_careful": 1
+     "rehandles_by_loading_time": 21.6,
+     "replay_level": 17.8,
+     "replay_careful": 4
     },
     "exact": {
      "cost": 160365.2746,
@@ -1424,6 +2129,17 @@
      "replay_careful": 1
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 181402.36,
+    "arrival/first_cheap": 167066.77,
+    "arrival/cheapest": 167066.77,
+    "due/first_near": 167670.38,
+    "due/first_cheap": 153697.28,
+    "due/cheapest": 153697.28,
+    "due_in_ship/first_near": 169399.46,
+    "due_in_ship/first_cheap": 154677.47,
+    "due_in_ship/cheapest": 154677.47
+   },
    "search_costs": [
     151964.1834,
     151739.4147,
@@ -1433,7 +2149,23 @@
    ],
    "two_step_bound": 146737.976,
    "search_from_greedy_cost": 151782.4842,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 151964.1834,
+    "late_box_h": 2046.0,
+    "late_boxes": 346,
+    "road_boxes": 0,
+    "hold_boxes": 0,
+    "road_premium": 0.0,
+    "yard_km": 5701.96,
+    "rehandles": 0,
+    "kwh": 16380.729,
+    "operating_cost": 70124.1834,
+    "boxes": 935,
+    "violations": 0,
+    "rehandles_by_loading_time": 20.0,
+    "replay_level": 11,
+    "replay_careful": 1
+   },
    "exact": {
     "status": "node_limit",
     "nodes": 251,
@@ -1449,7 +2181,7 @@
    "boxes": 948,
    "teu": 1499,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 199020.9968,
      "late_box_h": 2204.0,
      "late_boxes": 299,
@@ -1483,6 +2215,40 @@
      "replay_level": 6,
      "replay_careful": 0
     },
+    "urgent_near": {
+     "cost": 180149.9389,
+     "late_box_h": 1759.0,
+     "late_boxes": 294,
+     "road_boxes": 20,
+     "hold_boxes": 0,
+     "road_premium": 28625.0,
+     "yard_km": 6402.68,
+     "rehandles": 74.4,
+     "kwh": 17702.674,
+     "operating_cost": 109789.9389,
+     "boxes": 948,
+     "violations": 0,
+     "rehandles_by_loading_time": 72.8,
+     "replay_level": 23,
+     "replay_careful": 0
+    },
+    "urgent_cheap": {
+     "cost": 172561.769,
+     "late_box_h": 1759.0,
+     "late_boxes": 294,
+     "road_boxes": 20,
+     "hold_boxes": 0,
+     "road_premium": 28625.0,
+     "yard_km": 6006.06,
+     "rehandles": 0,
+     "kwh": 16895.211,
+     "operating_cost": 102201.769,
+     "boxes": 948,
+     "violations": 0,
+     "rehandles_by_loading_time": 27.2,
+     "replay_level": 0,
+     "replay_careful": 0
+    },
     "two_step": {
      "cost": 153088.6106,
      "late_box_h": 1739.0,
@@ -1501,21 +2267,21 @@
      "replay_careful": 0
     },
     "search": {
-     "cost": 151593.7421,
+     "cost": 151585.7563,
      "late_box_h": 1739.0,
      "late_boxes": 290,
      "road_boxes": 8,
      "hold_boxes": 0,
      "road_premium": 9700.0,
-     "yard_km": 5892.88,
+     "yard_km": 5892.168,
      "rehandles": 0,
-     "kwh": 16756.178,
-     "operating_cost": 82033.7421,
+     "kwh": 16755.0956,
+     "operating_cost": 82025.7563,
      "boxes": 948,
      "violations": 0,
-     "rehandles_by_loading_time": 16.0,
-     "replay_level": 19,
-     "replay_careful": 6
+     "rehandles_by_loading_time": 22.56,
+     "replay_level": 24.6,
+     "replay_careful": 7.4
     },
     "exact": {
      "cost": 157331.0426,
@@ -1535,6 +2301,17 @@
      "replay_careful": 10
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 199021.0,
+    "arrival/first_cheap": 191483.18,
+    "arrival/cheapest": 191483.18,
+    "due/first_near": 180149.94,
+    "due/first_cheap": 172561.77,
+    "due/cheapest": 172434.13,
+    "due_in_ship/first_near": 180149.94,
+    "due_in_ship/first_cheap": 172561.77,
+    "due_in_ship/cheapest": 172434.13
+   },
    "search_costs": [
     151593.7421,
     151532.727,
@@ -1544,7 +2321,23 @@
    ],
    "two_step_bound": 140446.8326,
    "search_from_greedy_cost": 151543.943,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 151593.7421,
+    "late_box_h": 1739.0,
+    "late_boxes": 290,
+    "road_boxes": 8,
+    "hold_boxes": 0,
+    "road_premium": 9700.0,
+    "yard_km": 5892.88,
+    "rehandles": 0,
+    "kwh": 16756.178,
+    "operating_cost": 82033.7421,
+    "boxes": 948,
+    "violations": 0,
+    "rehandles_by_loading_time": 16.0,
+    "replay_level": 19,
+    "replay_careful": 6
+   },
    "exact": {
     "status": "node_limit",
     "nodes": 279,
@@ -1560,7 +2353,7 @@
    "boxes": 959,
    "teu": 1535,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 331426.1443,
      "late_box_h": 2603.0,
      "late_boxes": 271,
@@ -1594,6 +2387,40 @@
      "replay_level": 17,
      "replay_careful": 4
     },
+    "urgent_near": {
+     "cost": 241267.0525,
+     "late_box_h": 1347.0,
+     "late_boxes": 193,
+     "road_boxes": 92,
+     "hold_boxes": 0,
+     "road_premium": 106910.0,
+     "yard_km": 6132.28,
+     "rehandles": 132.0,
+     "kwh": 17342.816,
+     "operating_cost": 187387.0525,
+     "boxes": 959,
+     "violations": 0,
+     "rehandles_by_loading_time": 100.8,
+     "replay_level": 20,
+     "replay_careful": 0
+    },
+    "urgent_cheap": {
+     "cost": 244228.0365,
+     "late_box_h": 1367.0,
+     "late_boxes": 198,
+     "road_boxes": 103,
+     "hold_boxes": 0,
+     "road_premium": 116920.0,
+     "yard_km": 5931.28,
+     "rehandles": 0,
+     "kwh": 16644.046,
+     "operating_cost": 189548.0365,
+     "boxes": 959,
+     "violations": 0,
+     "rehandles_by_loading_time": 34.4,
+     "replay_level": 0,
+     "replay_careful": 2
+    },
     "two_step": {
      "cost": 251912.2368,
      "late_box_h": 1046.0,
@@ -1612,21 +2439,21 @@
      "replay_careful": 4
     },
     "search": {
-     "cost": 185481.1546,
-     "late_box_h": 734.0,
-     "late_boxes": 140,
-     "road_boxes": 66,
+     "cost": 186113.6228,
+     "late_box_h": 751.2,
+     "late_boxes": 139.2,
+     "road_boxes": 66.4,
      "hold_boxes": 0,
-     "road_premium": 84630.0,
-     "yard_km": 5822.66,
+     "road_premium": 85030.0,
+     "yard_km": 5782.124,
      "rehandles": 0,
-     "kwh": 16580.693,
-     "operating_cost": 156121.1546,
+     "kwh": 16517.9784,
+     "operating_cost": 156065.6228,
      "boxes": 959,
      "violations": 0,
-     "rehandles_by_loading_time": 5.6,
-     "replay_level": 0,
-     "replay_careful": 0
+     "rehandles_by_loading_time": 17.6,
+     "replay_level": 13,
+     "replay_careful": 1
     },
     "exact": {
      "cost": 197289.0448,
@@ -1646,6 +2473,17 @@
      "replay_careful": 4
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 331426.14,
+    "arrival/first_cheap": 324802.89,
+    "arrival/cheapest": 324456.99,
+    "due/first_near": 241267.05,
+    "due/first_cheap": 244228.04,
+    "due/cheapest": 269153.95,
+    "due_in_ship/first_near": 235645.43,
+    "due_in_ship/first_cheap": 230470.91,
+    "due_in_ship/cheapest": 257344.85
+   },
    "search_costs": [
     185481.1546,
     190538.7754,
@@ -1655,7 +2493,23 @@
    ],
    "two_step_bound": 176513.9626,
    "search_from_greedy_cost": 187252.0736,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 185481.1546,
+    "late_box_h": 734.0,
+    "late_boxes": 140,
+    "road_boxes": 66,
+    "hold_boxes": 0,
+    "road_premium": 84630.0,
+    "yard_km": 5822.66,
+    "rehandles": 0,
+    "kwh": 16580.693,
+    "operating_cost": 156121.1546,
+    "boxes": 959,
+    "violations": 0,
+    "rehandles_by_loading_time": 5.6,
+    "replay_level": 0,
+    "replay_careful": 0
+   },
    "exact": {
     "status": "node_limit",
     "nodes": 279,
@@ -1671,7 +2525,7 @@
    "boxes": 985,
    "teu": 1600,
    "methods": {
-    "field": {
+    "first_come": {
      "cost": 512816.615,
      "late_box_h": 3689.0,
      "late_boxes": 377,
@@ -1705,6 +2559,40 @@
      "replay_level": 24,
      "replay_careful": 5
     },
+    "urgent_near": {
+     "cost": 469334.1014,
+     "late_box_h": 2460.0,
+     "late_boxes": 337,
+     "road_boxes": 130,
+     "hold_boxes": 0,
+     "road_premium": 294000.0,
+     "yard_km": 5895.84,
+     "rehandles": 108.8,
+     "kwh": 17029.627,
+     "operating_cost": 370934.1014,
+     "boxes": 985,
+     "violations": 0,
+     "rehandles_by_loading_time": 105.6,
+     "replay_level": 80,
+     "replay_careful": 3
+    },
+    "urgent_cheap": {
+     "cost": 454559.735,
+     "late_box_h": 2460.0,
+     "late_boxes": 337,
+     "road_boxes": 130,
+     "hold_boxes": 0,
+     "road_premium": 294000.0,
+     "yard_km": 4987.94,
+     "rehandles": 0,
+     "kwh": 15350.419,
+     "operating_cost": 356159.735,
+     "boxes": 985,
+     "violations": 0,
+     "rehandles_by_loading_time": 19.2,
+     "replay_level": 5,
+     "replay_careful": 0
+    },
     "two_step": {
      "cost": 409044.1613,
      "late_box_h": 2047.0,
@@ -1723,21 +2611,21 @@
      "replay_careful": 1
     },
     "search": {
-     "cost": 408373.504,
-     "late_box_h": 2035.0,
-     "late_boxes": 274,
-     "road_boxes": 111,
+     "cost": 407172.7163,
+     "late_box_h": 2044.6,
+     "late_boxes": 277.2,
+     "road_boxes": 109.4,
      "hold_boxes": 0,
-     "road_premium": 265405.0,
-     "yard_km": 4931.5,
+     "road_premium": 263669.0,
+     "yard_km": 4944.668,
      "rehandles": 0,
-     "kwh": 15316.88,
-     "operating_cost": 326973.504,
+     "kwh": 15341.2954,
+     "operating_cost": 325388.7163,
      "boxes": 985,
      "violations": 0,
-     "rehandles_by_loading_time": 0,
-     "replay_level": 14,
-     "replay_careful": 3
+     "rehandles_by_loading_time": 25.12,
+     "replay_level": 29,
+     "replay_careful": 6.8
     },
     "exact": {
      "cost": 427110.3018,
@@ -1757,6 +2645,17 @@
      "replay_careful": 13
     }
    },
+   "rule_grid": {
+    "arrival/first_near": 512816.61,
+    "arrival/first_cheap": 498176.51,
+    "arrival/cheapest": 497928.54,
+    "due/first_near": 469334.1,
+    "due/first_cheap": 454559.73,
+    "due/cheapest": 454366.37,
+    "due_in_ship/first_near": 460530.34,
+    "due_in_ship/first_cheap": 446398.2,
+    "due_in_ship/cheapest": 446143.82
+   },
    "search_costs": [
     408373.504,
     406815.0934,
@@ -1766,7 +2665,23 @@
    ],
    "two_step_bound": 400863.6595,
    "search_from_greedy_cost": 410826.8675,
-   "search_violations": 0,
+   "search_first_seed": {
+    "cost": 408373.504,
+    "late_box_h": 2035.0,
+    "late_boxes": 274,
+    "road_boxes": 111,
+    "hold_boxes": 0,
+    "road_premium": 265405.0,
+    "yard_km": 4931.5,
+    "rehandles": 0,
+    "kwh": 15316.88,
+    "operating_cost": 326973.504,
+    "boxes": 985,
+    "violations": 0,
+    "rehandles_by_loading_time": 0,
+    "replay_level": 14,
+    "replay_careful": 3
+   },
    "exact": {
     "status": "node_limit",
     "nodes": 279,
@@ -1783,28 +2698,66 @@
    "boxes": 501,
    "proven_optimal": 5,
    "total_cost": {
-    "field": 166159,
+    "first_come": 166159,
     "greedy": 165380,
+    "urgent_near": 152450,
+    "urgent_cheap": 150996,
     "two_step": 129639,
     "exact": 129135,
     "search": 129183
    },
    "total_bound": 129135,
-   "saving_vs_field_pct": {
-    "greedy": 0.5,
+   "saving_vs_first_come_pct": {
     "two_step": 22.0,
     "search": 22.3,
-    "exact": 22.3
+    "exact": 22.3,
+    "greedy": 0.5,
+    "urgent_near": 8.3,
+    "urgent_cheap": 9.1
    },
    "saving_vs_greedy_pct": {
     "two_step": 21.6,
     "search": 21.9,
-    "exact": 21.9
+    "exact": 21.9,
+    "first_come": -0.5,
+    "urgent_near": 7.8,
+    "urgent_cheap": 8.7
    },
-   "search_saving_range_pct": [
-    0.0,
-    34.7
-   ],
+   "saving_vs_urgent_near_pct": {
+    "two_step": 15.0,
+    "search": 15.3,
+    "exact": 15.3,
+    "first_come": -9.0,
+    "greedy": -8.5,
+    "urgent_cheap": 1.0
+   },
+   "saving_vs_urgent_cheap_pct": {
+    "two_step": 14.1,
+    "search": 14.4,
+    "exact": 14.5,
+    "first_come": -10.0,
+    "greedy": -9.5,
+    "urgent_near": -1.0
+   },
+   "strongest_rule": "urgent_cheap",
+   "search_saving_range_pct": {
+    "first_come": [
+     0.0,
+     34.7
+    ],
+    "greedy": [
+     0.0,
+     34.7
+    ],
+    "urgent_near": [
+     0.0,
+     30.0
+    ],
+    "urgent_cheap": [
+     0.0,
+     30.0
+    ]
+   },
    "search_from_greedy_total": 129192,
    "two_step_start_better": 1,
    "two_step_start_worse": 0,
@@ -1816,7 +2769,23 @@
    "exact_gap_to_bound_worst_pct": 0.0,
    "search_beats_exact_plan": 0,
    "violations": 0,
-   "field": {
+   "rule_grid": {
+    "rules": 9,
+    "best": "due/first_cheap",
+    "total_cost": 150996,
+    "search_saving_pct": 14.4
+   },
+   "worst_instance": {
+    "instance": "small_s4",
+    "seeds_above_bound_pct": [
+     0.0,
+     0.0,
+     0.3,
+     0.3,
+     0.3
+    ]
+   },
+   "first_come": {
     "late_box_h": 1356.0,
     "late_boxes": 164,
     "road_boxes": 38,
@@ -1840,17 +2809,41 @@
     "replay_level": 0,
     "replay_careful": 0
    },
+   "urgent_near": {
+    "late_box_h": 1202.0,
+    "late_boxes": 164,
+    "road_boxes": 37,
+    "hold_boxes": 0,
+    "road_premium": 74785.0,
+    "yard_km": 2271.9,
+    "rehandles": 20.8,
+    "kwh": 7542.0,
+    "replay_level": 14,
+    "replay_careful": 0
+   },
+   "urgent_cheap": {
+    "late_box_h": 1202.0,
+    "late_boxes": 164,
+    "road_boxes": 37,
+    "hold_boxes": 0,
+    "road_premium": 74785.0,
+    "yard_km": 2220.6,
+    "rehandles": 0,
+    "kwh": 7406.8,
+    "replay_level": 0,
+    "replay_careful": 0
+   },
    "search": {
     "late_box_h": 1010.0,
     "late_boxes": 140,
     "road_boxes": 31,
     "hold_boxes": 0,
     "road_premium": 60940.0,
-    "yard_km": 2189.7,
+    "yard_km": 2193.7,
     "rehandles": 0,
-    "kwh": 7376.3,
-    "replay_level": 1,
-    "replay_careful": 0
+    "kwh": 7382.5,
+    "replay_level": 6.2,
+    "replay_careful": 0.4
    },
    "exact": {
     "late_box_h": 1010.0,
@@ -1870,28 +2863,66 @@
    "boxes": 1667,
    "proven_optimal": 4,
    "total_cost": {
-    "field": 422821,
+    "first_come": 422821,
     "greedy": 413840,
+    "urgent_near": 323650,
+    "urgent_cheap": 311111,
     "two_step": 273278,
     "exact": 263799,
     "search": 264766
    },
    "total_bound": 263450,
-   "saving_vs_field_pct": {
-    "greedy": 2.1,
+   "saving_vs_first_come_pct": {
     "two_step": 35.4,
     "search": 37.4,
-    "exact": 37.6
+    "exact": 37.6,
+    "greedy": 2.1,
+    "urgent_near": 23.5,
+    "urgent_cheap": 26.4
    },
    "saving_vs_greedy_pct": {
     "two_step": 34.0,
     "search": 36.0,
-    "exact": 36.3
+    "exact": 36.3,
+    "first_come": -2.2,
+    "urgent_near": 21.8,
+    "urgent_cheap": 24.8
    },
-   "search_saving_range_pct": [
-    22.2,
-    50.2
-   ],
+   "saving_vs_urgent_near_pct": {
+    "two_step": 15.6,
+    "search": 18.2,
+    "exact": 18.5,
+    "first_come": -30.6,
+    "greedy": -27.9,
+    "urgent_cheap": 3.9
+   },
+   "saving_vs_urgent_cheap_pct": {
+    "two_step": 12.2,
+    "search": 14.9,
+    "exact": 15.2,
+    "first_come": -35.9,
+    "greedy": -33.0,
+    "urgent_near": -4.0
+   },
+   "strongest_rule": "urgent_cheap",
+   "search_saving_range_pct": {
+    "first_come": [
+     22.2,
+     50.2
+    ],
+    "greedy": [
+     20.4,
+     49.4
+    ],
+    "urgent_near": [
+     7.0,
+     31.3
+    ],
+    "urgent_cheap": [
+     1.2,
+     28.8
+    ]
+   },
    "search_from_greedy_total": 264785,
    "two_step_start_better": 3,
    "two_step_start_worse": 2,
@@ -1903,7 +2934,23 @@
    "exact_gap_to_bound_worst_pct": 0.43,
    "search_beats_exact_plan": 0,
    "violations": 0,
-   "field": {
+   "rule_grid": {
+    "rules": 9,
+    "best": "due/first_cheap",
+    "total_cost": 311111,
+    "search_saving_pct": 14.9
+   },
+   "worst_instance": {
+    "instance": "medium_s1",
+    "seeds_above_bound_pct": [
+     0.5,
+     0.7,
+     0.7,
+     0.7,
+     0.7
+    ]
+   },
+   "first_come": {
     "late_box_h": 3547.0,
     "late_boxes": 501,
     "road_boxes": 85,
@@ -1927,6 +2974,30 @@
     "replay_level": 22,
     "replay_careful": 0
    },
+   "urgent_near": {
+    "late_box_h": 2218.0,
+    "late_boxes": 444,
+    "road_boxes": 58,
+    "hold_boxes": 0,
+    "road_premium": 106020.0,
+    "yard_km": 9843.6,
+    "rehandles": 180.8,
+    "kwh": 29052.7,
+    "replay_level": 28,
+    "replay_careful": 0
+   },
+   "urgent_cheap": {
+    "late_box_h": 2218.0,
+    "late_boxes": 444,
+    "road_boxes": 58,
+    "hold_boxes": 0,
+    "road_premium": 106020.0,
+    "yard_km": 9375.8,
+    "rehandles": 8.0,
+    "kwh": 27866.4,
+    "replay_level": 1,
+    "replay_careful": 0
+   },
    "search": {
     "late_box_h": 1916.0,
     "late_boxes": 417,
@@ -1936,8 +3007,8 @@
     "yard_km": 9026.5,
     "rehandles": 0,
     "kwh": 27352.0,
-    "replay_level": 19,
-    "replay_careful": 2
+    "replay_level": 20.6,
+    "replay_careful": 5.0
    },
    "exact": {
     "late_box_h": 1916.0,
@@ -1957,28 +3028,66 @@
    "boxes": 4781,
    "proven_optimal": 0,
    "total_cost": {
-    "field": 1555248,
+    "first_come": 1555248,
     "greedy": 1504069,
+    "urgent_near": 1360092,
+    "urgent_cheap": 1318706,
     "two_step": 1228234,
     "exact": 1242478,
     "search": 1156061
    },
    "total_bound": 1136406,
-   "saving_vs_field_pct": {
-    "greedy": 3.3,
+   "saving_vs_first_come_pct": {
     "two_step": 21.0,
     "search": 25.7,
-    "exact": 20.1
+    "exact": 20.1,
+    "greedy": 3.3,
+    "urgent_near": 12.5,
+    "urgent_cheap": 15.2
    },
    "saving_vs_greedy_pct": {
     "two_step": 18.3,
     "search": 23.1,
-    "exact": 17.4
+    "exact": 17.4,
+    "first_come": -3.4,
+    "urgent_near": 9.6,
+    "urgent_cheap": 12.3
    },
-   "search_saving_range_pct": [
-    16.3,
-    43.8
-   ],
+   "saving_vs_urgent_near_pct": {
+    "two_step": 9.7,
+    "search": 15.0,
+    "exact": 8.6,
+    "first_come": -14.3,
+    "greedy": -10.6,
+    "urgent_cheap": 3.0
+   },
+   "saving_vs_urgent_cheap_pct": {
+    "two_step": 6.9,
+    "search": 12.3,
+    "exact": 5.8,
+    "first_come": -17.9,
+    "greedy": -14.1,
+    "urgent_near": -3.1
+   },
+   "strongest_rule": "urgent_cheap",
+   "search_saving_range_pct": {
+    "first_come": [
+     16.3,
+     43.8
+    ],
+    "greedy": [
+     9.1,
+     42.6
+    ],
+    "urgent_near": [
+     9.4,
+     22.9
+    ],
+    "urgent_cheap": [
+     1.2,
+     23.8
+    ]
+   },
    "search_from_greedy_total": 1160488,
    "two_step_start_better": 2,
    "two_step_start_worse": 3,
@@ -1990,7 +3099,23 @@
    "exact_gap_to_bound_worst_pct": 18.07,
    "search_beats_exact_plan": 5,
    "violations": 0,
-   "field": {
+   "rule_grid": {
+    "rules": 9,
+    "best": "due_in_ship/first_cheap",
+    "total_cost": 1311671,
+    "search_saving_pct": 11.9
+   },
+   "worst_instance": {
+    "instance": "large_s4",
+    "seeds_above_bound_pct": [
+     3.5,
+     3.5,
+     3.6,
+     3.9,
+     6.7
+    ]
+   },
+   "first_come": {
     "late_box_h": 12894.0,
     "late_boxes": 1584,
     "road_boxes": 334,
@@ -2014,17 +3139,41 @@
     "replay_level": 60,
     "replay_careful": 9
    },
-   "search": {
-    "late_box_h": 7806.0,
-    "late_boxes": 1278,
-    "road_boxes": 244,
+   "urgent_near": {
+    "late_box_h": 9227.0,
+    "late_boxes": 1451,
+    "road_boxes": 303,
     "hold_boxes": 0,
-    "road_premium": 504670.0,
-    "yard_km": 27521.0,
+    "road_premium": 594050.0,
+    "yard_km": 30585.8,
+    "rehandles": 545.6,
+    "kwh": 86600.8,
+    "replay_level": 198,
+    "replay_careful": 5
+   },
+   "urgent_cheap": {
+    "late_box_h": 9247.0,
+    "late_boxes": 1456,
+    "road_boxes": 314,
+    "hold_boxes": 0,
+    "road_premium": 604060.0,
+    "yard_km": 27987.0,
     "rehandles": 0,
-    "kwh": 80604.1,
-    "replay_level": 64,
-    "replay_careful": 17
+    "kwh": 81120.0,
+    "replay_level": 30,
+    "replay_careful": 9
+   },
+   "search": {
+    "late_box_h": 7832.8,
+    "late_boxes": 1280.4,
+    "road_boxes": 242.8,
+    "hold_boxes": 0,
+    "road_premium": 503334.0,
+    "yard_km": 27495.9,
+    "rehandles": 0,
+    "kwh": 80569.4,
+    "replay_level": 106.6,
+    "replay_careful": 23.6
    },
    "exact": {
     "late_box_h": 7585.0,
@@ -2042,9 +3191,11 @@
   "rehandle_rank_correlation": {
    "plans": 60,
    "model_vs_level_replay": 0.61,
+   "plans_with_estimate_zero": 42,
    "small_and_medium_plans": 40,
    "small_and_medium_only": 0.36,
-   "with_loading_times": 0.83
+   "with_loading_times": 0.83,
+   "small_and_medium_before_the_changes": 0.15
   },
   "cross_check": {
    "cpsat_equal": 5,

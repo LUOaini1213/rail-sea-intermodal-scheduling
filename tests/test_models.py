@@ -13,7 +13,7 @@ from railsea.cpsat import solve_cpsat
 from railsea.enumerate import best_by_enumeration
 from railsea.generator import generate
 from railsea.mip import build, solve_copt, solve_highs, to_plan
-from railsea.rules import field_rule, greedy_rule, order_of_arrival, place_field
+from railsea.rules import RULES, order_of_arrival, place_first_train, run_rule
 from railsea.state import State
 
 
@@ -105,12 +105,12 @@ def test_rules_and_search_obey_every_limit(size, seed):
     inst = generate(size, seed)
     d = as_dict(inst)
     costs = []
-    for plan in (field_rule(inst), greedy_rule(inst), search(inst, 1, 40 if size != "small" else 300)["state"].plan()):
+    for plan in (*(run_rule(inst, m) for m in RULES), search(inst, 1, 40 if size != "small" else 300)["state"].plan()):
         r = check(d, plan)
         assert r["errors"] == []
         assert r["cost"] == pytest.approx(kpis(inst, plan)["cost"], abs=1e-2)
         costs.append(r["cost"])
-    assert costs[2] <= costs[1] + 1e-6
+    assert costs[-1] <= costs[list(RULES).index("greedy")] + 1e-6      # that is where this search starts
 
 
 def test_search_total_equals_checker():
@@ -132,8 +132,8 @@ def test_search_is_repeatable():
     assert search(inst, 7, 150)["state"].plan() == search(inst, 7, 150)["state"].plan()
 
 
-def test_field_rule_takes_first_train_and_nearest_bay():
-    plan = field_rule(tiny())
+def test_first_come_takes_first_train_and_nearest_bay():
+    plan = run_rule(tiny(), "first_come")
     assert plan[0]["option"] == "train:0" and plan[0]["bay"] == 0
     assert plan[1]["option"] == "train:1"          # 4 TEU already on, 6 more do not fit on 4 wagons
     assert plan[2]["option"] == "train:0"
@@ -166,7 +166,7 @@ def test_running_total_counts_rehandling(seed):
     inst = generate("medium", seed)
     st = State(inst)
     for g in order_of_arrival(inst):
-        place_field(st, g)
+        place_first_train(st, g, cheap_bay=False)
     plan = st.plan()
     assert kpis(inst, plan)["rehandles"] > 0
     assert st.total() == pytest.approx(check(as_dict(inst), plan)["cost"], abs=1e-2)

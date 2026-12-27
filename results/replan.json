@@ -20,6 +20,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 0
     },
+    "repair_urgent": {
+     "extra_cost": 2640.0,
+     "late_box_h": 454.0,
+     "extra_late_box_h": 66.0,
+     "road_boxes": 12,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
     "search_0": {
      "extra_cost": 2640.0,
      "late_box_h": 454.0,
@@ -69,6 +79,16 @@
    "base_cost": 43733.2032,
    "answers": {
     "repair": {
+     "extra_cost": 1680.0,
+     "late_box_h": 430.0,
+     "extra_late_box_h": 42.0,
+     "road_boxes": 12,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
      "extra_cost": 1680.0,
      "late_box_h": 430.0,
      "extra_late_box_h": 42.0,
@@ -136,6 +156,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 0
     },
+    "repair_urgent": {
+     "extra_cost": 2240.0,
+     "late_box_h": 444.0,
+     "extra_late_box_h": 56.0,
+     "road_boxes": 12,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
     "search_0": {
      "extra_cost": 2240.0,
      "late_box_h": 444.0,
@@ -185,6 +215,16 @@
    "base_cost": 43733.2032,
    "answers": {
     "repair": {
+     "extra_cost": 5360.0,
+     "late_box_h": 522.0,
+     "extra_late_box_h": 134.0,
+     "road_boxes": 12,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
      "extra_cost": 5360.0,
      "late_box_h": 522.0,
      "extra_late_box_h": 134.0,
@@ -252,6 +292,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 35
     },
+    "repair_urgent": {
+     "extra_cost": 1156.15,
+     "late_box_h": 388.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 12,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 35
+    },
     "search_0": {
      "extra_cost": 1156.15,
      "late_box_h": 388.0,
@@ -309,6 +359,16 @@
      "violations": 0,
      "boxes_changed_way": 40,
      "boxes_changed_bay": 9
+    },
+    "repair_urgent": {
+     "extra_cost": 27228.51,
+     "late_box_h": 388.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 27,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 33,
+     "boxes_changed_bay": 24
     },
     "search_0": {
      "extra_cost": 18723.02,
@@ -368,6 +428,16 @@
      "boxes_changed_way": 9,
      "boxes_changed_bay": 0
     },
+    "repair_urgent": {
+     "extra_cost": 22314.97,
+     "late_box_h": 281.0,
+     "extra_late_box_h": 72.0,
+     "road_boxes": 21,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 9,
+     "boxes_changed_bay": 0
+    },
     "search_0": {
      "extra_cost": 911.12,
      "late_box_h": 329.0,
@@ -426,6 +496,16 @@
      "boxes_changed_way": 9,
      "boxes_changed_bay": 0
     },
+    "repair_urgent": {
+     "extra_cost": 22314.97,
+     "late_box_h": 281.0,
+     "extra_late_box_h": 72.0,
+     "road_boxes": 21,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 9,
+     "boxes_changed_bay": 0
+    },
     "search_0": {
      "extra_cost": 911.12,
      "late_box_h": 329.0,
@@ -475,6 +555,16 @@
    "base_cost": 38682.3197,
    "answers": {
     "repair": {
+     "extra_cost": 4000.0,
+     "late_box_h": 309.0,
+     "extra_late_box_h": 100.0,
+     "road_boxes": 12,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
      "extra_cost": 4000.0,
      "late_box_h": 309.0,
      "extra_late_box_h": 100.0,
@@ -542,6 +632,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 9
     },
+    "repair_urgent": {
+     "extra_cost": 1935.75,
+     "late_box_h": 234.0,
+     "extra_late_box_h": 25.0,
+     "road_boxes": 12,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 9
+    },
     "search_0": {
      "extra_cost": -21279.46,
      "late_box_h": 259.0,
@@ -600,6 +700,16 @@
      "boxes_changed_way": 76,
      "boxes_changed_bay": 48
     },
+    "repair_urgent": {
+     "extra_cost": 129105.91,
+     "late_box_h": 515.0,
+     "extra_late_box_h": 306.0,
+     "road_boxes": 59,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 76,
+     "boxes_changed_bay": 48
+    },
     "search_0": {
      "extra_cost": 91442.63,
      "late_box_h": 367.0,
@@ -649,6 +759,16 @@
    "base_cost": 38682.3197,
    "answers": {
     "repair": {
+     "extra_cost": 599.38,
+     "late_box_h": 209.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 12,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 8
+    },
+    "repair_urgent": {
      "extra_cost": 599.38,
      "late_box_h": 209.0,
      "extra_late_box_h": 0.0,
@@ -716,6 +836,16 @@
      "boxes_changed_way": 5,
      "boxes_changed_bay": 0
     },
+    "repair_urgent": {
+     "extra_cost": 6290.48,
+     "late_box_h": 155.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 5,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 5,
+     "boxes_changed_bay": 5
+    },
     "search_0": {
      "extra_cost": 6290.48,
      "late_box_h": 155.0,
@@ -765,6 +895,16 @@
    "base_cost": 13259.5306,
    "answers": {
     "repair": {
+     "extra_cost": 0.0,
+     "late_box_h": 155.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
      "extra_cost": 0.0,
      "late_box_h": 155.0,
      "extra_late_box_h": 0.0,
@@ -832,6 +972,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 0
     },
+    "repair_urgent": {
+     "extra_cost": 2360.0,
+     "late_box_h": 214.0,
+     "extra_late_box_h": 59.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
     "search_0": {
      "extra_cost": 2360.0,
      "late_box_h": 214.0,
@@ -881,6 +1031,16 @@
    "base_cost": 13259.5306,
    "answers": {
     "repair": {
+     "extra_cost": 4600.0,
+     "late_box_h": 270.0,
+     "extra_late_box_h": 115.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
      "extra_cost": 4600.0,
      "late_box_h": 270.0,
      "extra_late_box_h": 115.0,
@@ -948,6 +1108,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 38
     },
+    "repair_urgent": {
+     "extra_cost": 738.91,
+     "late_box_h": 155.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 38
+    },
     "search_0": {
      "extra_cost": 584.58,
      "late_box_h": 155.0,
@@ -997,6 +1167,16 @@
    "base_cost": 13259.5306,
    "answers": {
     "repair": {
+     "extra_cost": 942.14,
+     "late_box_h": 155.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 12
+    },
+    "repair_urgent": {
      "extra_cost": 942.14,
      "late_box_h": 155.0,
      "extra_late_box_h": 0.0,
@@ -1064,6 +1244,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 0
     },
+    "repair_urgent": {
+     "extra_cost": 0.0,
+     "late_box_h": 18.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
     "search_0": {
      "extra_cost": 0.0,
      "late_box_h": 18.0,
@@ -1113,6 +1303,16 @@
    "base_cost": 6225.8205,
    "answers": {
     "repair": {
+     "extra_cost": 25357.99,
+     "late_box_h": 18.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 29,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 29,
+     "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
      "extra_cost": 25357.99,
      "late_box_h": 18.0,
      "extra_late_box_h": 0.0,
@@ -1180,6 +1380,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 42
     },
+    "repair_urgent": {
+     "extra_cost": 2703.31,
+     "late_box_h": 50.0,
+     "extra_late_box_h": 32.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 42
+    },
     "search_0": {
      "extra_cost": 1627.43,
      "late_box_h": 40.0,
@@ -1229,6 +1439,16 @@
    "base_cost": 6225.8205,
    "answers": {
     "repair": {
+     "extra_cost": 0.0,
+     "late_box_h": 18.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
      "extra_cost": 0.0,
      "late_box_h": 18.0,
      "extra_late_box_h": 0.0,
@@ -1296,6 +1516,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 9
     },
+    "repair_urgent": {
+     "extra_cost": 702.57,
+     "late_box_h": 18.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 9
+    },
     "search_0": {
      "extra_cost": 702.57,
      "late_box_h": 18.0,
@@ -1354,6 +1584,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 9
     },
+    "repair_urgent": {
+     "extra_cost": 702.57,
+     "late_box_h": 18.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 9
+    },
     "search_0": {
      "extra_cost": 702.57,
      "late_box_h": 18.0,
@@ -1411,6 +1651,16 @@
      "violations": 0,
      "boxes_changed_way": 26,
      "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
+     "extra_cost": 67916.56,
+     "late_box_h": 240.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 33,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 26,
+     "boxes_changed_bay": 7
     },
     "search_0": {
      "extra_cost": 67759.98,
@@ -1470,6 +1720,16 @@
      "boxes_changed_way": 26,
      "boxes_changed_bay": 0
     },
+    "repair_urgent": {
+     "extra_cost": 67916.56,
+     "late_box_h": 240.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 33,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 26,
+     "boxes_changed_bay": 7
+    },
     "search_0": {
      "extra_cost": 67759.98,
      "late_box_h": 240.0,
@@ -1519,6 +1779,16 @@
    "base_cost": 27237.2013,
    "answers": {
     "repair": {
+     "extra_cost": 0.0,
+     "late_box_h": 240.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 7,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
      "extra_cost": 0.0,
      "late_box_h": 240.0,
      "extra_late_box_h": 0.0,
@@ -1586,6 +1856,16 @@
      "boxes_changed_way": 7,
      "boxes_changed_bay": 35
     },
+    "repair_urgent": {
+     "extra_cost": 3511.75,
+     "late_box_h": 294.0,
+     "extra_late_box_h": 54.0,
+     "road_boxes": 7,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 7,
+     "boxes_changed_bay": 35
+    },
     "search_0": {
      "extra_cost": -10486.79,
      "late_box_h": 276.0,
@@ -1644,6 +1924,16 @@
      "boxes_changed_way": 20,
      "boxes_changed_bay": 45
     },
+    "repair_urgent": {
+     "extra_cost": 24188.81,
+     "late_box_h": 292.0,
+     "extra_late_box_h": 52.0,
+     "road_boxes": 17,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 20,
+     "boxes_changed_bay": 45
+    },
     "search_0": {
      "extra_cost": 23281.91,
      "late_box_h": 264.0,
@@ -1675,6 +1965,7 @@
      "boxes_changed_bay": 45
     }
    },
+   "urgent_failed": true,
    "exact_at_1": {
     "status": "optimal",
     "objective": 51569.1117,
@@ -1693,6 +1984,16 @@
    "base_cost": 27237.2013,
    "answers": {
     "repair": {
+     "extra_cost": 84576.06,
+     "late_box_h": 274.0,
+     "extra_late_box_h": 34.0,
+     "road_boxes": 43,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 36,
+     "boxes_changed_bay": 9
+    },
+    "repair_urgent": {
      "extra_cost": 84576.06,
      "late_box_h": 274.0,
      "extra_late_box_h": 34.0,
@@ -1760,6 +2061,16 @@
      "boxes_changed_way": 63,
      "boxes_changed_bay": 87
     },
+    "repair_urgent": {
+     "extra_cost": 106549.04,
+     "late_box_h": 567.0,
+     "extra_late_box_h": 231.0,
+     "road_boxes": 56,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 78,
+     "boxes_changed_bay": 93
+    },
     "search_0": {
      "extra_cost": 27615.48,
      "late_box_h": 755.0,
@@ -1811,6 +2122,16 @@
      "violations": 0,
      "boxes_changed_way": 0,
      "boxes_changed_bay": 36
+    },
+    "repair_urgent": {
+     "extra_cost": 4713.56,
+     "late_box_h": 376.0,
+     "extra_late_box_h": 40.0,
+     "road_boxes": 19,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 42
     },
     "search_0": {
      "extra_cost": 1551.77,
@@ -1864,6 +2185,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 0
     },
+    "repair_urgent": {
+     "extra_cost": 9756.32,
+     "late_box_h": 574.0,
+     "extra_late_box_h": 238.0,
+     "road_boxes": 19,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
     "search_0": {
      "extra_cost": 9756.32,
      "late_box_h": 574.0,
@@ -1907,6 +2238,16 @@
    "base_cost": 69937.8218,
    "answers": {
     "repair": {
+     "extra_cost": 5520.0,
+     "late_box_h": 474.0,
+     "extra_late_box_h": 138.0,
+     "road_boxes": 19,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
      "extra_cost": 5520.0,
      "late_box_h": 474.0,
      "extra_late_box_h": 138.0,
@@ -1968,6 +2309,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 32
     },
+    "repair_urgent": {
+     "extra_cost": 1683.3,
+     "late_box_h": 336.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 19,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 32
+    },
     "search_0": {
      "extra_cost": 1327.53,
      "late_box_h": 336.0,
@@ -2011,6 +2362,16 @@
    "base_cost": 69937.8218,
    "answers": {
     "repair": {
+     "extra_cost": 70577.8,
+     "late_box_h": 368.0,
+     "extra_late_box_h": 32.0,
+     "road_boxes": 44,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 25,
+     "boxes_changed_bay": 23
+    },
+    "repair_urgent": {
      "extra_cost": 70577.8,
      "late_box_h": 368.0,
      "extra_late_box_h": 32.0,
@@ -2072,6 +2433,16 @@
      "boxes_changed_way": 40,
      "boxes_changed_bay": 0
     },
+    "repair_urgent": {
+     "extra_cost": 81577.38,
+     "late_box_h": 446.0,
+     "extra_late_box_h": 72.0,
+     "road_boxes": 24,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 44,
+     "boxes_changed_bay": 24
+    },
     "search_0": {
      "extra_cost": 32402.2,
      "late_box_h": 410.0,
@@ -2123,6 +2494,16 @@
      "violations": 0,
      "boxes_changed_way": 78,
      "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
+     "extra_cost": 218303.59,
+     "late_box_h": 526.0,
+     "extra_late_box_h": 152.0,
+     "road_boxes": 78,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 78,
+     "boxes_changed_bay": 43
     },
     "search_0": {
      "extra_cost": 218251.77,
@@ -2176,6 +2557,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 40
     },
+    "repair_urgent": {
+     "extra_cost": 1046.34,
+     "late_box_h": 374.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 40
+    },
     "search_0": {
      "extra_cost": -3193.27,
      "late_box_h": 283.0,
@@ -2219,6 +2610,16 @@
    "base_cost": 35532.5242,
    "answers": {
     "repair": {
+     "extra_cost": 3840.0,
+     "late_box_h": 470.0,
+     "extra_late_box_h": 96.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
      "extra_cost": 3840.0,
      "late_box_h": 470.0,
      "extra_late_box_h": 96.0,
@@ -2280,6 +2681,16 @@
      "boxes_changed_way": 111,
      "boxes_changed_bay": 72
     },
+    "repair_urgent": {
+     "extra_cost": 167868.84,
+     "late_box_h": 710.0,
+     "extra_late_box_h": 336.0,
+     "road_boxes": 56,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 107,
+     "boxes_changed_bay": 79
+    },
     "search_0": {
      "extra_cost": 87742.06,
      "late_box_h": 731.0,
@@ -2323,6 +2734,16 @@
    "base_cost": 35532.5242,
    "answers": {
     "repair": {
+     "extra_cost": 50334.68,
+     "late_box_h": 363.0,
+     "extra_late_box_h": -11.0,
+     "road_boxes": 23,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 35,
+     "boxes_changed_bay": 15
+    },
+    "repair_urgent": {
      "extra_cost": 50334.68,
      "late_box_h": 363.0,
      "extra_late_box_h": -11.0,
@@ -2384,6 +2805,16 @@
      "boxes_changed_way": 82,
      "boxes_changed_bay": 81
     },
+    "repair_urgent": {
+     "extra_cost": 90540.34,
+     "late_box_h": 641.0,
+     "extra_late_box_h": 148.0,
+     "road_boxes": 61,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 78,
+     "boxes_changed_bay": 90
+    },
     "search_0": {
      "extra_cost": 63847.1,
      "late_box_h": 582.0,
@@ -2427,6 +2858,16 @@
    "base_cost": 73614.6202,
    "answers": {
     "repair": {
+     "extra_cost": 0.0,
+     "late_box_h": 493.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 16,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
      "extra_cost": 0.0,
      "late_box_h": 493.0,
      "extra_late_box_h": 0.0,
@@ -2488,6 +2929,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 21
     },
+    "repair_urgent": {
+     "extra_cost": 9992.93,
+     "late_box_h": 713.0,
+     "extra_late_box_h": 220.0,
+     "road_boxes": 16,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 21
+    },
     "search_0": {
      "extra_cost": 8642.8,
      "late_box_h": 701.0,
@@ -2532,6 +2983,16 @@
    "answers": {
     "repair": {
      "extra_cost": 13648.07,
+     "late_box_h": 703.0,
+     "extra_late_box_h": 210.0,
+     "road_boxes": 16,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 48
+    },
+    "repair_urgent": {
+     "extra_cost": 13388.76,
      "late_box_h": 703.0,
      "extra_late_box_h": 210.0,
      "road_boxes": 16,
@@ -2592,6 +3053,16 @@
      "boxes_changed_way": 29,
      "boxes_changed_bay": 30
     },
+    "repair_urgent": {
+     "extra_cost": 26060.26,
+     "late_box_h": 617.0,
+     "extra_late_box_h": 124.0,
+     "road_boxes": 22,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 29,
+     "boxes_changed_bay": 30
+    },
     "search_0": {
      "extra_cost": 5737.79,
      "late_box_h": 618.0,
@@ -2639,6 +3110,16 @@
      "late_box_h": 601.0,
      "extra_late_box_h": 108.0,
      "road_boxes": 41,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 58,
+     "boxes_changed_bay": 30
+    },
+    "repair_urgent": {
+     "extra_cost": 64859.41,
+     "late_box_h": 593.0,
+     "extra_late_box_h": 100.0,
+     "road_boxes": 42,
      "hold_boxes": 0,
      "violations": 0,
      "boxes_changed_way": 58,
@@ -2696,6 +3177,16 @@
      "boxes_changed_way": 33,
      "boxes_changed_bay": 31
     },
+    "repair_urgent": {
+     "extra_cost": 35315.72,
+     "late_box_h": 457.0,
+     "extra_late_box_h": 118.0,
+     "road_boxes": 21,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 43,
+     "boxes_changed_bay": 53
+    },
     "search_0": {
      "extra_cost": 14267.64,
      "late_box_h": 473.0,
@@ -2748,6 +3239,16 @@
      "boxes_changed_way": 56,
      "boxes_changed_bay": 56
     },
+    "repair_urgent": {
+     "extra_cost": 29164.61,
+     "late_box_h": 339.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 21,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 45,
+     "boxes_changed_bay": 56
+    },
     "search_0": {
      "extra_cost": 2143.56,
      "late_box_h": 389.0,
@@ -2791,6 +3292,16 @@
    "base_cost": 39465.857,
    "answers": {
     "repair": {
+     "extra_cost": 6340.16,
+     "late_box_h": 484.0,
+     "extra_late_box_h": 145.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
      "extra_cost": 6340.16,
      "late_box_h": 484.0,
      "extra_late_box_h": 145.0,
@@ -2852,6 +3363,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 0
     },
+    "repair_urgent": {
+     "extra_cost": 4110.08,
+     "late_box_h": 435.0,
+     "extra_late_box_h": 96.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
     "search_0": {
      "extra_cost": 4110.08,
      "late_box_h": 435.0,
@@ -2904,6 +3425,16 @@
      "boxes_changed_way": 43,
      "boxes_changed_bay": 25
     },
+    "repair_urgent": {
+     "extra_cost": 4552.27,
+     "late_box_h": 439.0,
+     "extra_late_box_h": 100.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 36,
+     "boxes_changed_bay": 25
+    },
     "search_0": {
      "extra_cost": 203.01,
      "late_box_h": 339.0,
@@ -2947,6 +3478,16 @@
    "base_cost": 39465.857,
    "answers": {
     "repair": {
+     "extra_cost": 124046.2,
+     "late_box_h": 426.0,
+     "extra_late_box_h": 87.0,
+     "road_boxes": 35,
+     "hold_boxes": 9,
+     "violations": 0,
+     "boxes_changed_way": 49,
+     "boxes_changed_bay": 20
+    },
+    "repair_urgent": {
      "extra_cost": 124046.2,
      "late_box_h": 426.0,
      "extra_late_box_h": 87.0,
@@ -3008,6 +3549,16 @@
      "boxes_changed_way": 81,
      "boxes_changed_bay": 24
     },
+    "repair_urgent": {
+     "extra_cost": 149796.28,
+     "late_box_h": 706.0,
+     "extra_late_box_h": 332.0,
+     "road_boxes": 68,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 81,
+     "boxes_changed_bay": 59
+    },
     "search_0": {
      "extra_cost": 28933.48,
      "late_box_h": 835.0,
@@ -3060,6 +3611,16 @@
      "boxes_changed_way": 81,
      "boxes_changed_bay": 22
     },
+    "repair_urgent": {
+     "extra_cost": 99346.33,
+     "late_box_h": 706.0,
+     "extra_late_box_h": 332.0,
+     "road_boxes": 49,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 81,
+     "boxes_changed_bay": 64
+    },
     "search_0": {
      "extra_cost": 28473.81,
      "late_box_h": 825.0,
@@ -3110,6 +3671,16 @@
      "hold_boxes": 0,
      "violations": 0,
      "boxes_changed_way": 24,
+     "boxes_changed_bay": 48
+    },
+    "repair_urgent": {
+     "extra_cost": 15835.97,
+     "late_box_h": 707.0,
+     "extra_late_box_h": 333.0,
+     "road_boxes": 9,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
      "boxes_changed_bay": 48
     },
     "search_0": {
@@ -3164,6 +3735,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 0
     },
+    "repair_urgent": {
+     "extra_cost": 640.0,
+     "late_box_h": 390.0,
+     "extra_late_box_h": 16.0,
+     "road_boxes": 9,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
     "search_0": {
      "extra_cost": 640.0,
      "late_box_h": 390.0,
@@ -3207,6 +3788,16 @@
    "base_cost": 46215.801,
    "answers": {
     "repair": {
+     "extra_cost": 5573.31,
+     "late_box_h": 454.0,
+     "extra_late_box_h": 80.0,
+     "road_boxes": 9,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 8,
+     "boxes_changed_bay": 34
+    },
+    "repair_urgent": {
      "extra_cost": 5573.31,
      "late_box_h": 454.0,
      "extra_late_box_h": 80.0,
@@ -3268,6 +3859,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 51
     },
+    "repair_urgent": {
+     "extra_cost": 2406.62,
+     "late_box_h": 374.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 9,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 51
+    },
     "search_0": {
      "extra_cost": 753.27,
      "late_box_h": 374.0,
@@ -3320,6 +3921,16 @@
      "boxes_changed_way": 160,
      "boxes_changed_bay": 202
     },
+    "repair_urgent": {
+     "extra_cost": 227331.9,
+     "late_box_h": 1520.0,
+     "extra_late_box_h": 268.0,
+     "road_boxes": 160,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 143,
+     "boxes_changed_bay": 200
+    },
     "search_0": {
      "extra_cost": 176777.08,
      "late_box_h": 1267.0,
@@ -3364,6 +3975,16 @@
    "answers": {
     "repair": {
      "extra_cost": 7050.53,
+     "late_box_h": 1420.0,
+     "extra_late_box_h": 168.0,
+     "road_boxes": 59,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 7
+    },
+    "repair_urgent": {
+     "extra_cost": 6804.79,
      "late_box_h": 1420.0,
      "extra_late_box_h": 168.0,
      "road_boxes": 59,
@@ -3424,6 +4045,16 @@
      "boxes_changed_way": 12,
      "boxes_changed_bay": 85
     },
+    "repair_urgent": {
+     "extra_cost": 17647.01,
+     "late_box_h": 1306.0,
+     "extra_late_box_h": 54.0,
+     "road_boxes": 73,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 36,
+     "boxes_changed_bay": 85
+    },
     "search_0": {
      "extra_cost": 7944.7,
      "late_box_h": 1309.0,
@@ -3476,6 +4107,16 @@
      "boxes_changed_way": 0,
      "boxes_changed_bay": 15
     },
+    "repair_urgent": {
+     "extra_cost": 28.26,
+     "late_box_h": 2046.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 7
+    },
     "search_0": {
      "extra_cost": -14.81,
      "late_box_h": 2046.0,
@@ -3520,6 +4161,16 @@
    "answers": {
     "repair": {
      "extra_cost": 7230.61,
+     "late_box_h": 2166.0,
+     "extra_late_box_h": 120.0,
+     "road_boxes": 0,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 34
+    },
+    "repair_urgent": {
+     "extra_cost": 7059.12,
      "late_box_h": 2166.0,
      "extra_late_box_h": 120.0,
      "road_boxes": 0,
@@ -3580,6 +4231,16 @@
      "boxes_changed_way": 83,
      "boxes_changed_bay": 73
     },
+    "repair_urgent": {
+     "extra_cost": 124594.49,
+     "late_box_h": 2546.0,
+     "extra_late_box_h": 500.0,
+     "road_boxes": 44,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 83,
+     "boxes_changed_bay": 84
+    },
     "search_0": {
      "extra_cost": 52635.26,
      "late_box_h": 2440.0,
@@ -3632,6 +4293,16 @@
      "boxes_changed_way": 37,
      "boxes_changed_bay": 35
     },
+    "repair_urgent": {
+     "extra_cost": 66976.26,
+     "late_box_h": 2243.0,
+     "extra_late_box_h": 504.0,
+     "road_boxes": 38,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 47,
+     "boxes_changed_bay": 81
+    },
     "search_0": {
      "extra_cost": 14061.32,
      "late_box_h": 1903.0,
@@ -3676,6 +4347,16 @@
    "answers": {
     "repair": {
      "extra_cost": 6928.95,
+     "late_box_h": 1866.0,
+     "extra_late_box_h": 127.0,
+     "road_boxes": 8,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 54
+    },
+    "repair_urgent": {
+     "extra_cost": 6561.07,
      "late_box_h": 1866.0,
      "extra_late_box_h": 127.0,
      "road_boxes": 8,
@@ -3736,6 +4417,16 @@
      "boxes_changed_way": 50,
      "boxes_changed_bay": 71
     },
+    "repair_urgent": {
+     "extra_cost": 39346.96,
+     "late_box_h": 2222.0,
+     "extra_late_box_h": 483.0,
+     "road_boxes": 25,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 67,
+     "boxes_changed_bay": 52
+    },
     "search_0": {
      "extra_cost": 14656.02,
      "late_box_h": 1977.0,
@@ -3788,6 +4479,16 @@
      "boxes_changed_way": 170,
      "boxes_changed_bay": 77
     },
+    "repair_urgent": {
+     "extra_cost": 194690.57,
+     "late_box_h": 1049.0,
+     "extra_late_box_h": 315.0,
+     "road_boxes": 228,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 162,
+     "boxes_changed_bay": 169
+    },
     "search_0": {
      "extra_cost": 175966.42,
      "late_box_h": 1245.0,
@@ -3832,6 +4533,16 @@
    "answers": {
     "repair": {
      "extra_cost": 3351.51,
+     "late_box_h": 798.0,
+     "extra_late_box_h": 64.0,
+     "road_boxes": 66,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 23
+    },
+    "repair_urgent": {
+     "extra_cost": 2883.69,
      "late_box_h": 798.0,
      "extra_late_box_h": 64.0,
      "road_boxes": 66,
@@ -3892,6 +4603,16 @@
      "boxes_changed_way": 71,
      "boxes_changed_bay": 91
     },
+    "repair_urgent": {
+     "extra_cost": 47501.66,
+     "late_box_h": 914.0,
+     "extra_late_box_h": 180.0,
+     "road_boxes": 100,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 71,
+     "boxes_changed_bay": 85
+    },
     "search_0": {
      "extra_cost": 23012.56,
      "late_box_h": 877.0,
@@ -3943,6 +4664,16 @@
      "violations": 0,
      "boxes_changed_way": 172,
      "boxes_changed_bay": 138
+    },
+    "repair_urgent": {
+     "extra_cost": 330578.74,
+     "late_box_h": 2935.0,
+     "extra_late_box_h": 900.0,
+     "road_boxes": 253,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 172,
+     "boxes_changed_bay": 172
     },
     "search_0": {
      "extra_cost": 283362.37,
@@ -3996,6 +4727,16 @@
      "boxes_changed_way": 17,
      "boxes_changed_bay": 23
     },
+    "repair_urgent": {
+     "extra_cost": 3227.53,
+     "late_box_h": 2089.0,
+     "extra_late_box_h": 54.0,
+     "road_boxes": 111,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 17,
+     "boxes_changed_bay": 23
+    },
     "search_0": {
      "extra_cost": -38097.33,
      "late_box_h": 2131.0,
@@ -4039,6 +4780,16 @@
    "base_cost": 408373.504,
    "answers": {
     "repair": {
+     "extra_cost": 0.0,
+     "late_box_h": 2035.0,
+     "extra_late_box_h": 0.0,
+     "road_boxes": 111,
+     "hold_boxes": 0,
+     "violations": 0,
+     "boxes_changed_way": 0,
+     "boxes_changed_bay": 0
+    },
+    "repair_urgent": {
      "extra_cost": 0.0,
      "late_box_h": 2035.0,
      "extra_late_box_h": 0.0,
@@ -4184,6 +4935,14 @@
     "hold_boxes": 0,
     "violations": 0
    },
+   "repair_urgent": {
+    "extra_cost": 21643.2,
+    "extra_late_box_h": 25.2,
+    "boxes_changed_way": 10.4,
+    "boxes_changed_bay": 1.9,
+    "hold_boxes": 0,
+    "violations": 0
+   },
    "search_0": {
     "extra_cost": 17330.5,
     "extra_late_box_h": 34.8,
@@ -4220,6 +4979,7 @@
     "dearer": 0,
     "median_saving": -0.0
    },
+   "urgent_failed": 0,
    "search_equals_exact": 10,
    "exact_proven": 10,
    "search_minus_exact_worst": 0.0
@@ -4228,6 +4988,14 @@
    "events": 10,
    "repair": {
     "extra_cost": 2638.5,
+    "extra_late_box_h": 57.5,
+    "boxes_changed_way": 0.7,
+    "boxes_changed_bay": 8.6,
+    "hold_boxes": 0,
+    "violations": 0
+   },
+   "repair_urgent": {
+    "extra_cost": 2671.1,
     "extra_late_box_h": 57.5,
     "boxes_changed_way": 0.7,
     "boxes_changed_bay": 8.6,
@@ -4270,6 +5038,7 @@
     "dearer": 0,
     "median_saving": -0.0
    },
+   "urgent_failed": 0,
    "search_equals_exact": 9,
    "exact_proven": 10,
    "search_minus_exact_worst": 158.6
@@ -4281,6 +5050,14 @@
     "extra_late_box_h": 32.6,
     "boxes_changed_way": 17.2,
     "boxes_changed_bay": 22.2,
+    "hold_boxes": 0,
+    "violations": 0
+   },
+   "repair_urgent": {
+    "extra_cost": 26994.1,
+    "extra_late_box_h": 39.2,
+    "boxes_changed_way": 16.5,
+    "boxes_changed_bay": 23.7,
     "hold_boxes": 0,
     "violations": 0
    },
@@ -4320,6 +5097,7 @@
     "dearer": 0,
     "median_saving": 75.8
    },
+   "urgent_failed": 1,
    "search_equals_exact": 7,
    "exact_proven": 10,
    "search_minus_exact_worst": 290.0
@@ -4331,6 +5109,14 @@
     "extra_late_box_h": 38.4,
     "boxes_changed_way": 9.4,
     "boxes_changed_bay": 10.3,
+    "hold_boxes": 0,
+    "violations": 0
+   },
+   "repair_urgent": {
+    "extra_cost": 17102.8,
+    "extra_late_box_h": 40.6,
+    "boxes_changed_way": 9.2,
+    "boxes_changed_bay": 11.4,
     "hold_boxes": 0,
     "violations": 0
    },
@@ -4370,6 +5156,7 @@
     "dearer": 0,
     "median_saving": -0.0
    },
+   "urgent_failed": 1,
    "search_equals_exact": 26,
    "exact_proven": 30,
    "search_minus_exact_worst": 290.0
@@ -4382,6 +5169,14 @@
     "extra_late_box_h": 131.6,
     "boxes_changed_way": 51.4,
     "boxes_changed_bay": 33.7,
+    "hold_boxes": 0,
+    "violations": 0
+   },
+   "repair_urgent": {
+    "extra_cost": 81530.7,
+    "extra_late_box_h": 142.5,
+    "boxes_changed_way": 52.8,
+    "boxes_changed_bay": 52.4,
     "hold_boxes": 0,
     "violations": 0
    },
@@ -4420,7 +5215,8 @@
     "equal": 1,
     "dearer": 0,
     "median_saving": 21392.5
-   }
+   },
+   "urgent_failed": 0
   },
   "medium_train": {
    "events": 10,
@@ -4428,6 +5224,14 @@
     "extra_cost": 7545.3,
     "extra_late_box_h": 158.0,
     "boxes_changed_way": 2.4,
+    "boxes_changed_bay": 15.7,
+    "hold_boxes": 0,
+    "violations": 0
+   },
+   "repair_urgent": {
+    "extra_cost": 7047.1,
+    "extra_late_box_h": 149.2,
+    "boxes_changed_way": 0,
     "boxes_changed_bay": 15.7,
     "hold_boxes": 0,
     "violations": 0
@@ -4467,7 +5271,8 @@
     "equal": 6,
     "dearer": 0,
     "median_saving": -0.0
-   }
+   },
+   "urgent_failed": 0
   },
   "medium_block": {
    "events": 10,
@@ -4476,6 +5281,14 @@
     "extra_late_box_h": 83.3,
     "boxes_changed_way": 35.8,
     "boxes_changed_bay": 33.2,
+    "hold_boxes": 0.9,
+    "violations": 0
+   },
+   "repair_urgent": {
+    "extra_cost": 51796.3,
+    "extra_late_box_h": 84.8,
+    "boxes_changed_way": 34.7,
+    "boxes_changed_bay": 33.9,
     "hold_boxes": 0.9,
     "violations": 0
    },
@@ -4514,7 +5327,8 @@
     "equal": 1,
     "dearer": 1,
     "median_saving": 11561.9
-   }
+   },
+   "urgent_failed": 0
   },
   "medium_all": {
    "events": 30,
@@ -4523,6 +5337,14 @@
     "extra_late_box_h": 124.3,
     "boxes_changed_way": 29.9,
     "boxes_changed_bay": 27.5,
+    "hold_boxes": 0.3,
+    "violations": 0
+   },
+   "repair_urgent": {
+    "extra_cost": 46791.3,
+    "extra_late_box_h": 125.5,
+    "boxes_changed_way": 29.2,
+    "boxes_changed_bay": 34,
     "hold_boxes": 0.3,
     "violations": 0
    },
@@ -4561,7 +5383,8 @@
     "equal": 8,
     "dearer": 1,
     "median_saving": 3206.8
-   }
+   },
+   "urgent_failed": 0
   },
   "medium_nothing_happened": 0.0,
   "large_ship": {
@@ -4571,6 +5394,14 @@
     "extra_late_box_h": 338.0,
     "boxes_changed_way": 107.8,
     "boxes_changed_bay": 93.4,
+    "hold_boxes": 0,
+    "violations": 0
+   },
+   "repair_urgent": {
+    "extra_cost": 163921.1,
+    "extra_late_box_h": 397.4,
+    "boxes_changed_way": 104.8,
+    "boxes_changed_bay": 125.8,
     "hold_boxes": 0,
     "violations": 0
    },
@@ -4609,12 +5440,21 @@
     "equal": 0,
     "dearer": 0,
     "median_saving": 22496.1
-   }
+   },
+   "urgent_failed": 0
   },
   "large_train": {
    "events": 5,
    "repair": {
     "extra_cost": 5653.7,
+    "extra_late_box_h": 106.6,
+    "boxes_changed_way": 3.4,
+    "boxes_changed_bay": 28.2,
+    "hold_boxes": 0,
+    "violations": 0
+   },
+   "repair_urgent": {
+    "extra_cost": 5307.2,
     "extra_late_box_h": 106.6,
     "boxes_changed_way": 3.4,
     "boxes_changed_bay": 28.2,
@@ -4656,7 +5496,8 @@
     "equal": 0,
     "dearer": 0,
     "median_saving": 710.6
-   }
+   },
+   "urgent_failed": 0
   },
   "large_block": {
    "events": 5,
@@ -4665,6 +5506,14 @@
     "extra_late_box_h": 185.0,
     "boxes_changed_way": 43.2,
     "boxes_changed_bay": 64,
+    "hold_boxes": 0,
+    "violations": 0
+   },
+   "repair_urgent": {
+    "extra_cost": 45818.0,
+    "extra_late_box_h": 243.4,
+    "boxes_changed_way": 51.4,
+    "boxes_changed_bay": 61.2,
     "hold_boxes": 0,
     "violations": 0
    },
@@ -4703,7 +5552,8 @@
     "equal": 1,
     "dearer": 0,
     "median_saving": 7422.6
-   }
+   },
+   "urgent_failed": 0
   },
   "large_all": {
    "events": 15,
@@ -4712,6 +5562,14 @@
     "extra_late_box_h": 209.9,
     "boxes_changed_way": 51.5,
     "boxes_changed_bay": 61.9,
+    "hold_boxes": 0,
+    "violations": 0
+   },
+   "repair_urgent": {
+    "extra_cost": 71682.1,
+    "extra_late_box_h": 249.1,
+    "boxes_changed_way": 53.2,
+    "boxes_changed_bay": 71.7,
     "hold_boxes": 0,
     "violations": 0
    },
@@ -4750,7 +5608,8 @@
     "equal": 1,
     "dearer": 0,
     "median_saving": 7422.6
-   }
+   },
+   "urgent_failed": 0
   },
   "large_nothing_happened": 0.0
  }

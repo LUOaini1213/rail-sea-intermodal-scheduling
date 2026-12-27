@@ -13,6 +13,8 @@ import json
 import random
 from pathlib import Path
 
+import _path  # noqa: F401  (must come before railsea)
+
 from railsea.core import PARAMS
 from railsea.replay import ROWS, TIERS, replay_bay
 

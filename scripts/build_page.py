@@ -12,7 +12,7 @@ def html() -> str:
     page = json.loads((ROOT / "results" / "page.json").read_text(encoding="utf-8"))
     summary = json.loads((ROOT / "results" / "static.json").read_text(encoding="utf-8"))["summary"]
     wan = lambda v: f"{v / 1e4:.1f}"
-    page["totals"] = [[SIZE_CN[s], *(wan(summary[s]["total_cost"][m]) for m in ("field", "greedy", "search", "exact")),
+    page["totals"] = [[SIZE_CN[s], *(wan(summary[s]["total_cost"][m]) for m in ("first_come", "greedy", "urgent_near", "urgent_cheap", "search", "exact")),
                        wan(summary[s]["total_bound"]), f"{summary[s]['proven_optimal']} 个"] for s in SIZE_CN]
     text = (ROOT / "scripts" / "page_template.html").read_text(encoding="utf-8")
     data = json.dumps(page, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
