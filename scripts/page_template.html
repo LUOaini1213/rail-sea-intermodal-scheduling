@@ -133,7 +133,11 @@ const yuan=v=>v===0?"0":(v>0?"多 ":"少 ")+Math.abs(v).toLocaleString("zh-CN");
 function drawText(){const c=current(),b=D.base,cols=[["base",b]];if(c)cols.push(["repair",c.repair],["search",c.search]);
 const row=(n,f)=>`<tr><td>${n}</td>${cols.map(([k,v])=>`<td class="${k===S.view?"on":""}">${f(v)}</td>`).join("")}</tr>`;
 $("cmp").innerHTML=`<tr><th></th>${cols.map(([k])=>`<th class="${k===S.view?"on":""}">${VN[k]}</th>`).join("")}</tr>`+row("比原计划多花（元）",v=>yuan(v.extra_cost))+row("迟到箱时",v=>v.late_box_h.toLocaleString("zh-CN"))+row("走公路（箱）",v=>v.road_boxes)+row("换了走法（箱）",v=>v.boxes_changed_way)+row("换了贝位（箱）",v=>v.boxes_changed_bay);
-$("say").textContent=!c?`没有船晚到，按原计划走。计划的可控成本是 ${(b.cost/1e4).toFixed(2)} 万元。`:c.repair.extra_cost-c.search.extra_cost>1?`${D.ships[S.ship]}晚到 ${S.late} 小时：只往后推要多花 ${c.repair.extra_cost.toLocaleString("zh-CN")} 元，重新优化${c.search.extra_cost>=0?"多花":"反而少花"} ${Math.abs(c.search.extra_cost).toLocaleString("zh-CN")} 元，为此有 ${c.search.boxes_changed_way} 箱换了走法。`:`${D.ships[S.ship]}晚到 ${S.late} 小时：两种改法花的钱一样，都多花 ${c.repair.extra_cost.toLocaleString("zh-CN")} 元，不值得大动。`;
+const late=c?`${D.ships[S.ship]}晚到 ${S.late} 小时：`:"",money=v=>v.toLocaleString("zh-CN");
+$("say").textContent=!c?`没有船晚到，按原计划走。计划的可控成本是 ${(b.cost/1e4).toFixed(2)} 万元。`
+:c.repair.extra_cost<500?`${late}影响很小，照原计划往后推就行${c.repair.extra_cost>0?`，多花 ${money(c.repair.extra_cost)} 元`:"，不多花钱"}。`
+:c.repair.extra_cost-c.search.extra_cost>1?`${late}只往后推要多花 ${money(c.repair.extra_cost)} 元，重新优化多花 ${money(c.search.extra_cost)} 元，为此有 ${c.search.boxes_changed_way} 箱换了走法、${c.search.boxes_changed_bay} 箱换了贝位。`
+:`${late}两种改法花的钱一样，都多花 ${money(c.repair.extra_cost)} 元，不值得大动。`;
 const{p}=shown();const mv=p.plan.map((r,g)=>[g,r,D.base.plan[g]]).filter(([,r,o])=>r[0]!==o[0]||wayId(r[1])!==wayId(o[1]));
 $("moved").innerHTML=mv.length?`<tr><th>票</th><th>箱</th><th>原来</th><th>现在</th></tr>`+mv.map(([g,r,o])=>`<tr><td>第${g+1}票</td><td>${D.shipments[g][3]} 个 ${D.shipments[g][2]*20} 英尺</td><td>${bn(o[0])}；${way(o[1])}</td><td>${r[0]!==o[0]?`<b>${bn(r[0])}</b>`:bn(r[0])}；${wayId(r[1])!==wayId(o[1])?`<b>${way(r[1])}</b>`:way(r[1])}</td></tr>`).join(""):`<tr><td>没有变化。</td></tr>`}
 function draw(){group("ships",D.ships.map((n,i)=>[i,n]).slice(1),"ship");group("hours",[0,2,4,6,8,10,12].map(h=>[h,h?String(h):"准点"]),"late");group("views",S.late?[["base","原计划"],["repair","只往后推"],["search","重新优化"]]:[["base","原计划"]],"view");drawText();drawTrains();drawYard()}

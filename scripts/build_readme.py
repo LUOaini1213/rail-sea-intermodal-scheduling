@@ -218,7 +218,7 @@ def render() -> str:
 {t_f}
 
 - 小档 {sm['events']} 次异常同时用精确模型重排：{sm['exact_proven']} 次证明最优，搜索法有 {sm['search_equals_exact']} 次和它一样，最差一次多 {n0(sm['search_minus_exact_worst'])} 元。
-- 对照：什么都没发生，只是再搜索一遍，平均多花 {n0(r['small_nothing_happened'])}（小档）、{n0(r['medium_nothing_happened'])}（中档）、{n0(r['large_nothing_happened'])}（大档）元，负数是省钱。这部分是因为公布的计划本来就不是最优，不能算成重排的功劳。
+- 对照：什么都没发生，只是把公布的计划再搜索一遍，成本平均变化 {n0(r['small_nothing_happened'])}（小档）、{n0(r['medium_nothing_happened'])}（中档）、{n0(r['large_nothing_happened'])}（大档）元。公布的计划本来就不是最优，多搜索一遍也会省一点，这部分不能算成重排的功劳，要从上表的差距里扣掉。
 - “多花”可以是负数：最低的一次是 {n0(neg['answers']['search_1']['extra_cost'])} 元（{neg['instance']}，{KIND[neg['kind']]}）。列车晚开时，后到的货有时反而赶得上。
 {worst_text}
 
