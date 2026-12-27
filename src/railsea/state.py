@@ -39,6 +39,8 @@ class State:
             if g.id in fixed_bay:
                 c[:, [p.id != fixed_bay[g.id] for p in inst.bays]] = np.inf
             self.cost.append(c)
+        self.outs = [np.array([o.out for o in os]) for os in self.opts]
+        self.train = [np.array([o.train for o in os]) for os in self.opts]
         self.occ = np.zeros((P, T + 1), dtype=np.int64)
         self.wag = np.array([2 * k.wagons for k in inst.trains], dtype=np.int64)
         self.pay = np.array([k.payload_t for k in inst.trains], dtype=float)
@@ -90,33 +92,32 @@ class State:
         return None
 
     def delta(self, g: int) -> np.ndarray:
-        """Cost of adding shipment g for every (option, bay); inf where it cannot go."""
+        """Cost of adding shipment g for every (option, bay); inf where it cannot go.
+        One row per option, one column per bay, all computed at once."""
         r, n, teu = int(self.rel[g]), int(self.n[g]), int(self.teu[g])
-        opts = self.opts[g]
+        outs, train = self.outs[g], self.train[g]
         c = self.cost[g].copy()
-        inbound_ok = np.ones(self.P, dtype=bool)
+        peak = np.maximum.accumulate(self.occ[:, r:], axis=1)
+        ok = peak[:, outs - r - 1].T + teu <= self.cap
+        ok[(train >= 0) & ((self.wag[train] < teu)
+                           | (self.pay[train] + EPS < self.inst.shipments[g].gross_t * n))] = False
         if r >= self.now:
             blk = (self.lifts[:, r] >= n) & (self.truck[r] + self.keep[g] + EPS >= n * self.min_in)
-            inbound_ok = blk[self.block]
+            ok &= blk[self.block]
         placed = self.bay >= 0
-        below = placed & (self.rel < r) & (self.out > r)
-        above = placed & (self.rel > r) & (self.under == 0)
-        peak = np.maximum.accumulate(self.occ[:, r:], axis=1)
-        for i, o in enumerate(opts):
-            if o.kind == "train" and (self.wag[o.train] < teu
-                                      or self.pay[o.train] + EPS < self.inst.shipments[g].gross_t * n):
-                c[i] = np.inf
-                continue
-            ok = inbound_ok & (peak[:, o.out - r - 1] + teu <= self.cap)
-            m1 = below & (self.out < o.out)
-            if m1.any():
-                hit = np.zeros(self.P, dtype=bool)
-                hit[self.bay[m1]] = True
-                c[i] += self.reh[g] * hit
-            m2 = above & (self.rel < o.out) & (self.out > o.out)
-            if m2.any():
-                c[i] += np.bincount(self.bay[m2], weights=self.reh[m2], minlength=self.P)
-            c[i][~ok] = np.inf
+        below = np.nonzero(placed & (self.rel < r) & (self.out > r))[0]
+        if below.size:                                  # g would be on top of these
+            i, j = np.nonzero(self.out[below] < outs[:, None])
+            hit = np.zeros(c.shape, dtype=bool)
+            hit[i, self.bay[below[j]]] = True
+            c += self.reh[g] * hit
+        above = np.nonzero(placed & (self.rel > r) & (self.under == 0))[0]
+        if above.size:                                  # these would be on top of g
+            i, j = np.nonzero((self.rel[above] < outs[:, None]) & (self.out[above] > outs[:, None]))
+            if i.size:
+                h = above[j]
+                c += np.bincount(i * self.P + self.bay[h], weights=self.reh[h], minlength=c.size).reshape(c.shape)
+        c[~ok] = np.inf
         return c
 
     # ---- moves -------------------------------------------------------------------
