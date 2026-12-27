@@ -1,0 +1,390 @@
+{
+ "name": "small_s5",
+ "periods": 15,
+ "period_h": 2,
+ "ships": [
+  {
+   "id": 0,
+   "name": "船1",
+   "eta": 0
+  },
+  {
+   "id": 1,
+   "name": "船2",
+   "eta": 6
+  }
+ ],
+ "dests": [
+  {
+   "id": 0,
+   "name": "甲站",
+   "km": 700,
+   "road_h": 14
+  },
+  {
+   "id": 1,
+   "name": "乙站",
+   "km": 750,
+   "road_h": 15
+  }
+ ],
+ "shipments": [
+  {
+   "id": 0,
+   "ship": 0,
+   "dest": 1,
+   "size": 1,
+   "n": 6,
+   "gross_t": 20.1,
+   "release": 0,
+   "due_h": 41.0
+  },
+  {
+   "id": 1,
+   "ship": 0,
+   "dest": 1,
+   "size": 2,
+   "n": 9,
+   "gross_t": 26.1,
+   "release": 0,
+   "due_h": 41.0
+  },
+  {
+   "id": 2,
+   "ship": 0,
+   "dest": 0,
+   "size": 2,
+   "n": 12,
+   "gross_t": 24.8,
+   "release": 0,
+   "due_h": 19.0
+  },
+  {
+   "id": 3,
+   "ship": 0,
+   "dest": 0,
+   "size": 1,
+   "n": 9,
+   "gross_t": 16.4,
+   "release": 0,
+   "due_h": 37.0
+  },
+  {
+   "id": 4,
+   "ship": 0,
+   "dest": 1,
+   "size": 1,
+   "n": 4,
+   "gross_t": 25.4,
+   "release": 0,
+   "due_h": 23.0
+  },
+  {
+   "id": 5,
+   "ship": 0,
+   "dest": 0,
+   "size": 2,
+   "n": 4,
+   "gross_t": 27.0,
+   "release": 1,
+   "due_h": 54.0
+  },
+  {
+   "id": 6,
+   "ship": 1,
+   "dest": 0,
+   "size": 2,
+   "n": 10,
+   "gross_t": 27.1,
+   "release": 6,
+   "due_h": 34.0
+  },
+  {
+   "id": 7,
+   "ship": 1,
+   "dest": 1,
+   "size": 1,
+   "n": 10,
+   "gross_t": 22.3,
+   "release": 6,
+   "due_h": 56.0
+  },
+  {
+   "id": 8,
+   "ship": 1,
+   "dest": 1,
+   "size": 1,
+   "n": 9,
+   "gross_t": 20.3,
+   "release": 6,
+   "due_h": 65.0
+  },
+  {
+   "id": 9,
+   "ship": 1,
+   "dest": 0,
+   "size": 2,
+   "n": 7,
+   "gross_t": 24.8,
+   "release": 6,
+   "due_h": 32.0
+  },
+  {
+   "id": 10,
+   "ship": 1,
+   "dest": 0,
+   "size": 1,
+   "n": 7,
+   "gross_t": 21.2,
+   "release": 6,
+   "due_h": 53.0
+  },
+  {
+   "id": 11,
+   "ship": 1,
+   "dest": 0,
+   "size": 2,
+   "n": 9,
+   "gross_t": 18.1,
+   "release": 7,
+   "due_h": 46.0
+  }
+ ],
+ "trains": [
+  {
+   "id": 0,
+   "dest": 0,
+   "open": 1,
+   "close": 4,
+   "wagons": 28,
+   "payload_t": 911.3,
+   "travel_h": 18,
+   "track": 0
+  },
+  {
+   "id": 1,
+   "dest": 1,
+   "open": 4,
+   "close": 7,
+   "wagons": 16,
+   "payload_t": 520.7,
+   "travel_h": 19,
+   "track": 0
+  },
+  {
+   "id": 2,
+   "dest": 0,
+   "open": 8,
+   "close": 11,
+   "wagons": 27,
+   "payload_t": 878.7,
+   "travel_h": 18,
+   "track": 0
+  },
+  {
+   "id": 3,
+   "dest": 1,
+   "open": 9,
+   "close": 12,
+   "wagons": 13,
+   "payload_t": 423.1,
+   "travel_h": 19,
+   "track": 1
+  }
+ ],
+ "blocks": [
+  {
+   "id": 0,
+   "name": "A区",
+   "d_quay": 0.6,
+   "d_rail": 1.4,
+   "lifts": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "remote": false
+  },
+  {
+   "id": 1,
+   "name": "B区",
+   "d_quay": 1.28,
+   "d_rail": 0.48,
+   "lifts": [
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40,
+    40
+   ],
+   "remote": false
+  },
+  {
+   "id": 2,
+   "name": "备用场",
+   "d_quay": 3.0,
+   "d_rail": 3.5,
+   "lifts": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+   ],
+   "remote": true
+  }
+ ],
+ "bays": [
+  {
+   "id": 0,
+   "block": 0,
+   "teu": 20,
+   "d_quay": 0.6,
+   "d_rail": 1.4
+  },
+  {
+   "id": 1,
+   "block": 0,
+   "teu": 16,
+   "d_quay": 0.63,
+   "d_rail": 1.43
+  },
+  {
+   "id": 2,
+   "block": 0,
+   "teu": 16,
+   "d_quay": 0.66,
+   "d_rail": 1.46
+  },
+  {
+   "id": 3,
+   "block": 1,
+   "teu": 34,
+   "d_quay": 1.28,
+   "d_rail": 0.48
+  },
+  {
+   "id": 4,
+   "block": 1,
+   "teu": 18,
+   "d_quay": 1.31,
+   "d_rail": 0.51
+  },
+  {
+   "id": 5,
+   "block": 1,
+   "teu": 26,
+   "d_quay": 1.34,
+   "d_rail": 0.54
+  },
+  {
+   "id": 6,
+   "block": 2,
+   "teu": 100000,
+   "d_quay": 3.0,
+   "d_rail": 3.5
+  }
+ ],
+ "rail_lifts": [
+  40,
+  40,
+  40,
+  40,
+  40,
+  40,
+  40,
+  40,
+  40,
+  40,
+  40,
+  40,
+  40,
+  40,
+  40
+ ],
+ "truck_min": [
+  816,
+  816,
+  816,
+  816,
+  816,
+  816,
+  816,
+  816,
+  816,
+  816,
+  816,
+  816,
+  816,
+  816,
+  816
+ ],
+ "params": {
+  "late_per_box_h": 40.0,
+  "truck_per_km": 10.0,
+  "rehandle_each": 40.0,
+  "hold_per_box": 8000.0,
+  "kwh_price": 0.8,
+  "rail_tariff": {
+   "1": [
+    500.0,
+    2.0
+   ],
+   "2": [
+    680.0,
+    2.7
+   ]
+  },
+  "road_tariff": {
+   "1": [
+    300.0,
+    5.0
+   ],
+   "2": [
+    300.0,
+    7.0
+   ]
+  },
+  "rehandle_share": 0.8,
+  "kwh_per_lift": 2.75,
+  "kwh_per_km": 1.52,
+  "truck_kmh": 15.0,
+  "truck_handover_min": 3.0,
+  "road_offsets": [
+   2,
+   6
+  ]
+ }
+}

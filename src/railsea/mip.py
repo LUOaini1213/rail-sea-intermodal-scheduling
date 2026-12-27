@@ -201,7 +201,7 @@ def add_rehandle_rows(b: Built, h, p) -> None:
 # ---- solving -------------------------------------------------------------------------
 
 def solve_highs(b: Built, node_limit: int = 0, time_limit: float = 600.0, threads: int = 1,
-                gap: float = 1e-4, seed: int = 0) -> dict:
+                gap: float = 1e-4, seed: int = 0, log: str = "") -> dict:
     import highspy
     m = b.model
     n, r = len(m.cost), len(m.rows)
@@ -219,8 +219,12 @@ def solve_highs(b: Built, node_limit: int = 0, time_limit: float = 600.0, thread
     lp.a_matrix_.index_ = np.fromiter((j for i, _, _, _ in m.rows for j in i), dtype=np.int32)
     lp.a_matrix_.value_ = np.fromiter((v for _, vs, _, _ in m.rows for v in vs), dtype=float)
     lp.integrality_ = [highspy.HighsVarType.kInteger if f else highspy.HighsVarType.kContinuous for f in m.is_int]
+    highspy.Highs.resetGlobalScheduler(True)       # otherwise a change of `threads` is refused
     h = highspy.Highs()
-    h.setOptionValue("output_flag", False)
+    h.setOptionValue("output_flag", bool(log))
+    if log:
+        h.setOptionValue("log_to_console", False)
+        h.setOptionValue("log_file", log)
     h.setOptionValue("threads", threads)
     h.setOptionValue("random_seed", seed)
     h.setOptionValue("time_limit", float(time_limit))
@@ -233,7 +237,9 @@ def solve_highs(b: Built, node_limit: int = 0, time_limit: float = 600.0, thread
     status, info = h.getModelStatus(), h.getInfo()
     name = {highspy.HighsModelStatus.kOptimal: "optimal", highspy.HighsModelStatus.kTimeLimit: "time_limit",
             highspy.HighsModelStatus.kSolutionLimit: "node_limit",
-            highspy.HighsModelStatus.kInfeasible: "infeasible"}.get(status, str(status))
+            highspy.HighsModelStatus.kInfeasible: "infeasible"}.get(status)
+    if name is None:
+        raise RuntimeError(f"HiGHS stopped with {status}")
     has = info.primal_solution_status == 2
     return {"status": name, "objective": float(info.objective_function_value) if has else None,
             "bound": float(info.mip_dual_bound), "nodes": int(info.mip_node_count),

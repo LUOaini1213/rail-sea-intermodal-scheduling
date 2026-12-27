@@ -124,3 +124,14 @@ def test_random_events_are_in_range_and_repeatable():
                 assert ev.now == max(0, inst.ships[ev.target]["eta"] - 2) and ev.target >= 1
             if kind == "train":
                 assert ev.now == inst.trains[ev.target].open
+
+
+def test_no_event_changes_nothing_but_the_horizon():
+    inst = generate("small", 1)
+    base = search(inst, 0, 100)["state"].plan()
+    ev = Event("none", -1, 0, 0)
+    new = apply_event(inst, base, ev)
+    assert (new.shipments, new.trains, new.truck_min[:inst.periods]) == (inst.shipments, inst.trains, inst.truck_min)
+    after = repair_state(new, base, ev).plan()
+    assert all((after[g]["bay"], after[g]["option"]) == (base[g]["bay"], base[g]["option"]) for g in base)
+    assert kpis(new, base)["cost"] == kpis(inst, base)["cost"]

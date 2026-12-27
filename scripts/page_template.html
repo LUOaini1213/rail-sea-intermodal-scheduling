@@ -27,6 +27,8 @@ table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:ta
 th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
 th:first-child,td:first-child{text-align:left}
 #moved th,#moved td{text-align:left}
+#cmp th,#cmp td:not(:first-child),#all th,#all td,#moved td:nth-child(-n+2){white-space:nowrap}
+#moved td:nth-child(n+3){min-width:190px}
 th{font-weight:600;font-size:14px;color:var(--soft)}
 td.on,th.on{background:var(--pale);color:var(--ink)}
 .wide{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -37,6 +39,7 @@ svg .s{fill:var(--soft)}
 .key i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--sel);color:var(--selink);font-size:14px;line-height:1.5;padding:7px 10px;border-radius:7px;max-width:270px;display:none}
 #say{font-size:17px;margin:12px 0 0}
+@media (max-width:480px){th,td{padding:7px 6px;font-size:14px}.card{padding:14px 12px}}
 </style>
 </head>
 <body>
@@ -69,7 +72,7 @@ svg .s{fill:var(--soft)}
 
 <section class="card">
 <h2>堆场里放在哪</h2>
-<p class="soft">一行是一个贝位，一条是一票货，从卸船一直占到离开。黑框是和原计划不一样的。</p>
+<p class="soft">一行是一个贝位，一条是一票货，从卸船一直占到离开。有深色边框（公路的带一个圆点）的，和原计划不一样。</p>
 <div class="wide" id="yard"></div>
 </section>
 
@@ -87,7 +90,7 @@ svg .s{fill:var(--soft)}
 <div id="tip"></div>
 <script>
 const D=/*DATA*/;
-const H=D.period_h,T=D.periods,$=i=>document.getElementById(i);
+const H=D.period_h,$=i=>document.getElementById(i);
 const S={ship:1,late:6,view:"search"};
 const VN={base:"原计划",repair:"只往后推",search:"重新优化"};
 const clock=t=>{const h=t*H;return`第${Math.floor(h/24)+1}天${h%24}时`};
@@ -102,6 +105,8 @@ const current=()=>D.cases.find(c=>c.ship===S.ship&&c.late_h===S.late);
 function shown(){const c=current();if(!c||S.view==="base")return{p:D.base,rel:c&&S.view!=="base"?c.release:rel0};return{p:c[S.view],rel:c.release}}
 function group(id,items,key){const box=$(id);box.innerHTML="";items.forEach(([v,t])=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",S[key]===v);b.onclick=()=>{S[key]=v;if(key==="late"&&v===0)S.view="base";else if(key==="late"&&S.view==="base")S.view="search";draw()};box.append(b)})}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const outOf=r=>{const[a,b]=r[1].split(":");return a==="train"?D.trains[+b][2]:a==="road"?+b+1:0};
+const T=1+Math.max(...[D.base,...D.cases.flatMap(c=>[c.repair,c.search])].flatMap(p=>p.plan.map(outOf)));
 const X0=132,XW=640,W=880,x=t=>X0+XW*t/T;
 function axis(h){let s="";for(let t=0;t<=T;t+=3){s+=`<line x1="${x(t)}" y1="20" x2="${x(t)}" y2="${h}" stroke="var(--grid)"/>`;if(t%6===0&&t<T)s+=`<text class="s" x="${x(t)}" y="13">${clock(t)}</text>`}return s}
 function known(h){const c=current();if(!c||S.view==="base")return"";return`<line x1="${x(c.known_at)}" y1="20" x2="${x(c.known_at)}" y2="${h}" stroke="var(--mark)" stroke-dasharray="4 3"/><text x="${x(c.known_at)+4}" y="${h+13}">此时知道船要晚到</text>`}
@@ -117,11 +122,11 @@ s+=`<text x="${X0+XW+10}" y="${y+16}">${teu}/${2*k[3]}${teu!==teu0?`（原${teu0
 const road={};p.plan.forEach((r,g)=>{if(r[1].startsWith("road"))for(const t in r[2])road[t]=(road[t]||0)+r[2][t]});
 s+=`<text x="0" y="${y+16}">公路提货</text>`;for(const t in road)s+=cell(+t,road[t],"var(--ink)",`${clock(+t)}起公路提走 ${road[t]} 箱`,"var(--card)");y+=rh;
 $("trains").innerHTML=`<svg viewBox="0 0 ${W} ${y+18}" role="img" aria-label="卸船和装车时间图">${axis(y)}${s}${known(y)}</svg>`}
-function drawYard(){const{p,rel}=shown(),lh=12;let y=26,s="";const out=r=>{const[a,b]=r[1].split(":");return a==="train"?D.trains[+b][2]:a==="road"?+b+1:T};
+function drawYard(){const{p,rel}=shown(),lh=12;let y=26,s="";const out=r=>outOf(r)||T;
 D.bays.forEach((b,bi)=>{const items=p.plan.map((r,g)=>({g,r})).filter(o=>o.r[0]===bi).sort((a,c)=>rel[a.g]-rel[c.g]||a.g-c.g);if(b[0]==="备用场"&&!items.length)return;
 const lanes=[];let bars="";items.forEach(({g,r})=>{let l=lanes.findIndex(e=>e<=rel[g]);if(l<0){l=lanes.length;lanes.push(0)}lanes[l]=out(r);
 const q=D.shipments[g],o=D.base.plan[g],ch=o[0]!==r[0]||wayId(o[1])!==wayId(r[1]);const col=r[1].startsWith("road")?"var(--ink)":`var(--d${q[1]})`;
-bars+=`<rect data-tip="${esc(`第${g+1}票，${q[3]} 个 ${q[2]*20} 英尺箱，去${D.dests[q[1]][0]}。${clock(rel[g])}进场，${way(r[1])}`)}" x="${x(rel[g])+.75}" y="${y+3+l*lh}" width="${x(out(r))-x(rel[g])-1.5}" height="${lh-3}" rx="3" fill="${col}" ${ch?'stroke="var(--mark)" stroke-width="2"':""}/>`});
+bars+=`<rect data-tip="${esc(`第${g+1}票，${q[3]} 个 ${q[2]*20} 英尺箱，去${D.dests[q[1]][0]}。${clock(rel[g])}进场，${way(r[1])}`)}" x="${x(rel[g])+.75}" y="${y+3+l*lh}" width="${x(out(r))-x(rel[g])-1.5}" height="${lh-3}" rx="3" fill="${col}" ${ch?'stroke="var(--mark)" stroke-width="2"':""}/>${ch&&r[1].startsWith("road")?`<circle cx="${x(rel[g])+7}" cy="${y+3+l*lh+(lh-3)/2}" r="2.6" fill="var(--card)" pointer-events="none"/>`:""}`});
 const h=Math.max(1,lanes.length)*lh+7;s+=`<text x="0" y="${y+14}">${bn(bi)}<tspan class="s">${b[1]<1000?`　容 ${b[1]}`:""}</tspan></text><line x1="0" y1="${y+h-1}" x2="${X0+XW}" y2="${y+h-1}" stroke="var(--grid)"/>${bars}`;y+=h});
 $("yard").innerHTML=`<svg viewBox="0 0 ${W} ${y+18}" role="img" aria-label="堆场占用图">${axis(y)}${s}${known(y)}</svg>`}
 const yuan=v=>v===0?"0":(v>0?"多 ":"少 ")+Math.abs(v).toLocaleString("zh-CN");

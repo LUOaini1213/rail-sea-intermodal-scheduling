@@ -1,7 +1,7 @@
 """Recompute every result: python scripts/run_experiments.py [--fresh] [static] [tradeoff] [replan] [page]
 
 Each finished task is stored in results/_cache, so an interrupted run carries on where it stopped;
---fresh ignores the cache. Solvers stop after a fixed number of nodes or iterations, not after a
+--fresh empties the cache first. Solvers stop after a fixed number of nodes or iterations, not after a
 fixed time, so another run should give the same numbers. A wide time limit is there as a safety net;
 if it is hit, the row says so. Run times go to results/timing.json, away from the other results.
 """
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import platform
+import shutil
 import statistics as stat
 import sys
 import time
@@ -36,16 +37,15 @@ CONFIG = {
     "search_iterations": {"small": 500, "medium": 1500, "large": 3000},
     "highs_threads": 2,
     "rehandle_rows": {"small": True, "medium": True, "large": False},
-    "highs_gap": {"small": 1e-6, "medium": 1e-4, "large": 1e-4},
-    "highs_node_limit": {"small": 0, "medium": 20000, "large": 200},
-    "highs_time_limit_s": {"small": 60, "medium": 900, "large": 900},
+    "highs_gap": {"small": 1e-6, "medium": 1e-3, "large": 1e-3},
+    "highs_node_limit": {"small": 0, "medium": 3000, "large": 200},
+    "highs_time_limit_s": {"small": 600, "medium": 1800, "large": 1800},
     "late_weights": [0, 10, 20, 40, 80, 160, 320],
     "energy_multipliers": [1, 5, 20, 50],
     "replan_factors": [0, 1, 4],
     "replan_events_per_kind": {"small": 2, "medium": 2, "large": 1},
     "replan_iterations": {"small": 500, "medium": 1500, "large": 2000},
 }
-FRESH = False
 TIMES = {}
 
 
@@ -57,7 +57,7 @@ def dump(path: Path, obj) -> None:
 def task(name: str, fn):
     """Run fn once and remember the answer."""
     f = CACHE / f"{name}.json"
-    if f.exists() and not FRESH:
+    if f.exists():
         d = json.loads(f.read_text(encoding="utf-8"))
     else:
         t = time.time()
@@ -185,6 +185,8 @@ def summarise(rows: list) -> dict:
             "total_bound": round(sum(r["exact"]["bound"] for r in rs)),
             "saving_vs_field_pct": {m: round(100 * (1 - total[m] / total["field"]), 1) for m in ("greedy", "two_step", "search", "exact")},
             "saving_vs_greedy_pct": {m: round(100 * (1 - total[m] / total["greedy"]), 1) for m in ("two_step", "search", "exact")},
+            "search_saving_range_pct": [round(f(100 * (1 - stat.mean(r["search_costs"]) / r["methods"]["field"]["cost"])
+                                                for r in rs), 1) for f in (min, max)],
             "search_from_greedy_total": round(sum(r["search_from_greedy_cost"] for r in rs)),
             "search_seed0_total": round(sum(r["search_costs"][0] for r in rs)),
             "search_gap_to_proven_pct": round(stat.mean(
@@ -271,13 +273,21 @@ def tradeoff() -> None:
 # ---- disruptions ----------------------------------------------------------------------
 
 def replan() -> None:
-    rows = []
+    rows, controls = [], []
     for size in SIZES:
         it = CONFIG["replan_iterations"][size]
         for name in names(size):
             inst = load(INST / f"{name}.json")
             base = {int(k): v for k, v in task(f"search_{name}_0", lambda: run_search(name, size, 0)).items()}
             c0 = kpis(inst, base)
+            # Control: search once more although nothing happened. What this saves is not thanks to
+            # re-planning, it only shows that the published plan was not yet optimal.
+            ev = Event("none", -1, 0, 0)
+            new = apply_event(inst, base, ev)
+            p = {int(k): v for k, v in task(f"re_{name}_none", lambda: reoptimise(new, base, ev, 1, 0, it)).items()}
+            k = judged(new, p, 0, base)
+            controls.append({"instance": name, "size": size, "extra_cost": round(k["cost"] - c0["cost"], 2),
+                             "violations": k["violations"]})
             for kind in ("ship", "train", "block"):
                 for q in range(1, CONFIG["replan_events_per_kind"][size] + 1):
                     ev = random_event(inst, base, kind, q)
@@ -301,7 +311,8 @@ def replan() -> None:
                         row["search_at_1_minus_exact"] = round(
                             priced(new, base, plans["search_1"], ev.now, 1) - x["objective"], 2)
                     rows.append(row)
-    dump(RES / "replan.json", {"rows": rows, "summary": summarise_replan(rows)})
+    dump(RES / "replan.json", {"rows": rows, "controls": controls,
+                                "summary": summarise_replan(rows, controls)})
 
 
 PAGE_INSTANCE = "medium_s1"
@@ -340,12 +351,12 @@ def page() -> None:
 
 
 def exact_replan(new, base, ev) -> dict:
-    r = reoptimise_exact(new, base, ev, 1, 60, CONFIG["highs_threads"])
+    r = reoptimise_exact(new, base, ev, 1, CONFIG["highs_time_limit_s"]["small"], CONFIG["highs_threads"])
     return {"status": r["status"], "objective": round(r["objective"], 4),
             "violations": len(check(json.loads(new.to_json()), r["plan"], ev.now, base)["errors"])}
 
 
-def summarise_replan(rows: list) -> dict:
+def summarise_replan(rows: list, controls: list) -> dict:
     out = {}
     for size in SIZES:
         for kind in ("ship", "train", "block", "all"):
@@ -368,12 +379,19 @@ def summarise_replan(rows: list) -> dict:
                 s["exact_proven"] = sum(r["exact_at_1"]["status"] == "optimal" for r in rs)
                 s["search_minus_exact_worst"] = round(max(g), 1)
             out[f"{size}_{kind}"] = s
+        out[f"{size}_nothing_happened"] = round(stat.mean(c["extra_cost"] for c in controls if c["size"] == size), 1)
     return out
 
 
 def main(argv: list) -> int:
-    global FRESH
-    FRESH = "--fresh" in argv
+    global RES, CACHE
+    if "--out" in argv:                 # used by rerun_check.py: same work, other folder
+        i = argv.index("--out")
+        RES = Path(argv[i + 1]).resolve()
+        CACHE = RES / "_cache"
+        argv = argv[:i] + argv[i + 2:]
+    if "--fresh" in argv and CACHE.exists():
+        shutil.rmtree(CACHE)
     parts = [a for a in argv if not a.startswith("-")] or ["static", "tradeoff", "replan", "page"]
     write_instances()
     for p in parts:

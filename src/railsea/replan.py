@@ -26,7 +26,7 @@ CHANGE_WAY_PER_BOX, CHANGE_BAY_PER_BOX = 60.0, 10.0
 
 @dataclass(frozen=True)
 class Event:
-    kind: str       # "ship", "train" or "block"
+    kind: str       # "ship", "train", "block", or "none" (nothing happens; used as a control)
     target: int
     now: int        # period in which it becomes known
     length: int     # periods
@@ -62,7 +62,7 @@ def apply_event(inst, plan: dict, ev: Event):
     elif ev.kind == "train":
         new = replace(new, trains=tuple(replace(k, open=k.open + ev.length, close=k.close + ev.length)
                                         if k.id == ev.target else k for k in inst.trains))
-    else:
+    elif ev.kind == "block":
         lifts = list(blocks[ev.target].lifts)
         partly = [g.id for g in inst.shipments if inst.bays[plan[g.id]["bay"]].block == ev.target
                   and any(int(t) < ev.now for t in plan[g.id]["moves"])]
