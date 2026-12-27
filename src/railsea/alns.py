@@ -137,7 +137,7 @@ def search(inst, seed: int = 0, iters: int = 2000, start=None, log=None) -> dict
     if len(free) < 2:
         return {"cost": cur, "state": st, "start_cost": first, "iterations": 0}
     w_out, w_back = [1.0] * len(OUT), [1.0] * len(BACK)
-    temp0 = 1.0 * cur / st.G + 1e-9
+    temp0 = 0.5 * cur / st.G + 1e-9
     cool = (1e-3) ** (1.0 / max(1, iters))
     temp = temp0
     qmax = max(2, min(30, int(0.35 * len(free))))

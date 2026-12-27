@@ -1,4 +1,4 @@
-"""Recompute every result: python scripts/run_experiments.py [--fresh] [static] [tradeoff] [replan]
+"""Recompute every result: python scripts/run_experiments.py [--fresh] [static] [tradeoff] [replan] [page]
 
 Each finished task is stored in results/_cache, so an interrupted run carries on where it stopped;
 --fresh ignores the cache. Solvers stop after a fixed number of nodes or iterations, not after a
@@ -18,9 +18,10 @@ from railsea.alns import search
 from railsea.check import check
 from railsea.core import kpis, load
 from railsea.cpsat import solve_cpsat
+from railsea.decompose import choose_trains, two_step_start
 from railsea.generator import SIZES, generate, sha256_text
 from railsea.mip import build, solve_copt, solve_highs, to_plan
-from railsea.replan import (apply_event, changes, priced, random_event, reoptimise, reoptimise_exact,
+from railsea.replan import (Event, apply_event, changes, priced, random_event, reoptimise, reoptimise_exact,
                             repair_state)
 from railsea.replay import replay
 from railsea.rules import field_rule, greedy_rule
@@ -32,8 +33,9 @@ CACHE = RES / "_cache"
 CONFIG = {
     "instances_per_size": 5,
     "search_seeds": [0, 1, 2, 3, 4],
-    "search_iterations": {"small": 500, "medium": 1500, "large": 4000},
+    "search_iterations": {"small": 500, "medium": 1500, "large": 3000},
     "highs_threads": 2,
+    "rehandle_rows": {"small": True, "medium": True, "large": False},
     "highs_gap": {"small": 1e-6, "medium": 1e-4, "large": 1e-4},
     "highs_node_limit": {"small": 0, "medium": 20000, "large": 200},
     "highs_time_limit_s": {"small": 60, "medium": 900, "large": 900},
@@ -95,14 +97,21 @@ def judged(inst, plan, now: int = 0, before=None) -> dict:
 
 # ---- plans for the undisturbed case ---------------------------------------------------
 
-def run_search(name: str, size: str, seed: int, iters: int | None = None, **params) -> dict:
+def first_step(name: str, **params) -> dict:
+    r = choose_trains(load(INST / f"{name}.json").with_params(**params))
+    return {"option": [r["option"][g] for g in sorted(r["option"])], "bound": r["bound"], "status": r["status"]}
+
+
+def run_search(name: str, size: str, seed: int, start: str = "two_step", **params) -> dict:
+    """The heuristic: trains first, then bays, then search. start="greedy" leaves the first step out."""
     inst = load(INST / f"{name}.json").with_params(**params)
-    return search(inst, seed, iters or CONFIG["search_iterations"][size])["state"].plan()
+    st = two_step_start(inst, first_step(name, **params)["option"]) if start == "two_step" else None
+    return search(inst, seed, CONFIG["search_iterations"][size], start=st)["state"].plan()
 
 
 def run_highs(name: str, size: str, **params) -> dict:
     inst = load(INST / f"{name}.json").with_params(**params)
-    b = build(inst)
+    b = build(inst, rehandle_rows=CONFIG["rehandle_rows"][size])
     r = solve_highs(b, CONFIG["highs_node_limit"][size], CONFIG["highs_time_limit_s"][size],
                     CONFIG["highs_threads"], CONFIG["highs_gap"][size])
     plan = to_plan(b, r["x"]) if r["x"] is not None else None
@@ -124,14 +133,21 @@ def static() -> None:
                 plan = task(f"search_{name}_{seed}", lambda: run_search(name, size, seed))
                 plan = {int(k): v for k, v in plan.items()}
                 runs.append(judged(inst, plan))
-            costs = [r["cost"] for r in runs]
-            row["search_costs"] = costs
+            row["search_costs"] = [r["cost"] for r in runs]
+            one = task(f"step1_{name}", lambda: first_step(name))
+            row["methods"]["two_step"] = judged(inst, two_step_start(inst, one["option"]).plan())
+            row["two_step_bound"] = round(one["bound"], 4)
+            plan = task(f"search_greedy_{name}", lambda: run_search(name, size, 0, "greedy"))
+            row["search_from_greedy_cost"] = judged(inst, {int(k): v for k, v in plan.items()})["cost"]
             row["methods"]["search"] = runs[0]
             row["search_violations"] = sum(r["violations"] for r in runs)
             ex = task(f"highs_{name}", lambda: run_highs(name, size))
-            row["exact"] = {k: ex[k] for k in ("status", "bound", "nodes", "columns", "rows")}
-            row["exact"]["bound"] = round(ex["bound"], 4)
+            row["exact"] = {k: ex[k] for k in ("status", "nodes", "columns", "rows")}
+            row["exact"]["own_bound"] = round(ex["bound"], 4)
+            row["exact"]["bound"] = round(max(ex["bound"], one["bound"]), 4)
             row["methods"]["exact"] = judged(inst, {int(k): v for k, v in ex["plan"].items()})
+            if row["exact"]["status"] == "optimal" and row["methods"]["exact"]["cost"] > ex["objective"] + 1e-2:
+                row["exact"]["status"] = "optimal_without_rehandling"      # cheaper model, not a proof
             if size == "small":
                 cs = task(f"cpsat_{name}", lambda: {k: v for k, v in solve_cpsat(inst, 60).items() if k != "bound"})
                 row["cpsat"] = {"status": cs["status"], "objective": round(cs["objective"], 2),
@@ -158,7 +174,7 @@ def summarise(rows: list) -> dict:
     out = {}
     for size in SIZES:
         rs = [r for r in rows if r["size"] == size]
-        total = {m: sum(r["methods"][m]["cost"] for r in rs) for m in ("field", "greedy", "exact")}
+        total = {m: sum(r["methods"][m]["cost"] for r in rs) for m in ("field", "greedy", "two_step", "exact")}
         mean_search = [stat.mean(r["search_costs"]) for r in rs]
         total["search"] = sum(mean_search)
         proven = [r for r in rs if r["exact"]["status"] == "optimal"]
@@ -167,8 +183,10 @@ def summarise(rows: list) -> dict:
             "proven_optimal": len(proven),
             "total_cost": {m: round(v) for m, v in total.items()},
             "total_bound": round(sum(r["exact"]["bound"] for r in rs)),
-            "saving_vs_field_pct": {m: round(100 * (1 - total[m] / total["field"]), 1) for m in ("greedy", "search", "exact")},
-            "saving_vs_greedy_pct": {m: round(100 * (1 - total[m] / total["greedy"]), 1) for m in ("search", "exact")},
+            "saving_vs_field_pct": {m: round(100 * (1 - total[m] / total["field"]), 1) for m in ("greedy", "two_step", "search", "exact")},
+            "saving_vs_greedy_pct": {m: round(100 * (1 - total[m] / total["greedy"]), 1) for m in ("two_step", "search", "exact")},
+            "search_from_greedy_total": round(sum(r["search_from_greedy_cost"] for r in rs)),
+            "search_seed0_total": round(sum(r["search_costs"][0] for r in rs)),
             "search_gap_to_proven_pct": round(stat.mean(
                 pct(stat.mean(r["search_costs"]), r["methods"]["exact"]["cost"]) for r in proven), 2) if proven else None,
             "search_gap_to_proven_worst_run_pct": round(max(
@@ -286,6 +304,41 @@ def replan() -> None:
     dump(RES / "replan.json", {"rows": rows, "summary": summarise_replan(rows)})
 
 
+PAGE_INSTANCE = "medium_s1"
+
+
+def page() -> None:
+    """Plans for the web page: one instance, ship 2 or 3 late by 0 to 12 hours."""
+    inst = load(INST / f"{PAGE_INSTANCE}.json")
+    base = {int(k): v for k, v in task(f"search_{PAGE_INSTANCE}_0", lambda: run_search(PAGE_INSTANCE, "medium", 0)).items()}
+    c0 = kpis(inst, base)
+
+    def pack(new, plan, now) -> dict:
+        k = judged(new, plan, now, base) if now is not None else judged(new, plan)
+        ch = changes(new, base, plan, now) if now is not None else {"boxes_changed_way": 0, "boxes_changed_bay": 0}
+        return {"plan": [[plan[g.id]["bay"], plan[g.id]["option"], plan[g.id]["moves"]] for g in new.shipments],
+                "extra_cost": round(k["cost"] - c0["cost"]), "late_box_h": k["late_box_h"],
+                "road_boxes": k["road_boxes"], "violations": k["violations"], **ch}
+
+    cases = []
+    for v in range(1, len(inst.ships)):
+        for d in range(1, 7):
+            ev = Event("ship", v, max(0, inst.ships[v]["eta"] - 2), d)
+            new = apply_event(inst, base, ev)
+            p = task(f"page_{v}_{d}", lambda: reoptimise(new, base, ev, 1, 0, CONFIG["replan_iterations"]["medium"]))
+            cases.append({"ship": v, "late_h": d * inst.period_h, "known_at": ev.now,
+                          "release": [g.release for g in new.shipments],
+                          "repair": pack(new, repair_state(new, base, ev).plan(), ev.now),
+                          "search": pack(new, {int(a): b for a, b in p.items()}, ev.now)})
+    dump(RES / "page.json", {
+        "instance": PAGE_INSTANCE, "periods": inst.periods + 8, "period_h": inst.period_h,
+        "ships": [s["name"] for s in inst.ships], "dests": [[d.name, d.km] for d in inst.dests],
+        "shipments": [[g.ship, g.dest, g.size, g.n, g.release, g.due_h] for g in inst.shipments],
+        "trains": [[k.dest, k.open, k.close, k.wagons, k.travel_h] for k in inst.trains],
+        "bays": [[inst.blocks[b.block].name, b.teu] for b in inst.bays],
+        "base": {**pack(inst, base, None), "cost": round(c0["cost"])}, "cases": cases})
+
+
 def exact_replan(new, base, ev) -> dict:
     r = reoptimise_exact(new, base, ev, 1, 60, CONFIG["highs_threads"])
     return {"status": r["status"], "objective": round(r["objective"], 4),
@@ -321,10 +374,10 @@ def summarise_replan(rows: list) -> dict:
 def main(argv: list) -> int:
     global FRESH
     FRESH = "--fresh" in argv
-    parts = [a for a in argv if not a.startswith("-")] or ["static", "tradeoff", "replan"]
+    parts = [a for a in argv if not a.startswith("-")] or ["static", "tradeoff", "replan", "page"]
     write_instances()
     for p in parts:
-        {"static": static, "tradeoff": tradeoff, "replan": replan}[p]()
+        {"static": static, "tradeoff": tradeoff, "replan": replan, "page": page}[p]()
     old = json.loads((RES / "timing.json").read_text(encoding="utf-8"))["seconds"] if (RES / "timing.json").exists() else {}
     import highspy
     dump(RES / "timing.json", {"note": "depends on the machine and on what else was running",

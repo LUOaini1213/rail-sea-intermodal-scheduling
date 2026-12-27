@@ -47,8 +47,14 @@ class Built:
     done: dict      # shipment -> {period: boxes} already moved
 
 
-def build(inst, now: int = 0, extra=None, fixed_bay=None, fixed_opt=None, done=None) -> Built:
-    """now, extra, fixed_*, done are only used for re-planning (see replan.py)."""
+def build(inst, now: int = 0, extra=None, fixed_bay=None, fixed_opt=None, done=None,
+          rehandle_rows: bool = True) -> Built:
+    """now, extra, fixed_*, done are only used for re-planning (see replan.py).
+
+    rehandle_rows=False leaves the rehandling rule out. The optimum can then only get lower, so the
+    bound stays valid; plans must be priced again with the full cost. Used for the large instances,
+    where these rows make the model too heavy.
+    """
     fixed_bay, fixed_opt, done = fixed_bay or {}, fixed_opt or {}, done or {}
     m = Model()
     G, B, T = inst.shipments, inst.blocks, inst.periods
@@ -152,7 +158,7 @@ def build(inst, now: int = 0, extra=None, fixed_bay=None, fixed_opt=None, done=N
             m.row(tr_i, tr_v, hi=float(inst.truck_min[t]))
     built = Built(inst, m, x, y, z, opts, now, done)
     # 6. rehandling
-    for h in G:
+    for h in G if rehandle_rows else ():
         for p in inst.bays:
             add_rehandle_rows(built, h, p)
     return built
