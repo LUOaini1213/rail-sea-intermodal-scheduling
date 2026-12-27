@@ -297,19 +297,17 @@ def to_plan(b: Built, sol: np.ndarray) -> dict:
             if o.kind == "road" and left:
                 plan[g]["moves"][o.pickup] = left
             elif o.kind == "train" and left:
-                groups.setdefault((o.train, inst.bays[p].block), []).append((inst.shipments[g].release, g, left))
+                groups.setdefault((o.train, inst.bays[p].block), []).append([g, left])
+    # Hand the boxes of every period to the shipments in any order; top_first then sorts out who
+    # goes when, so that nothing is loaded before it has arrived.
     for (k, blk), items in groups.items():
-        items.sort()
-        need = {g: left for _, g, left in items}
         for t in range(max(inst.trains[k].open, b.now), inst.trains[k].close):
             q = int(round(sol[b.y[k, blk, t]]))
-            for rel, g, _ in items:
-                if q == 0:
-                    break
-                take = min(q, need[g]) if rel < t else 0
+            for item in items:
+                take = min(q, item[1])
                 if take:
-                    plan[g]["moves"][t] = plan[g]["moves"].get(t, 0) + take
-                    need[g] -= take
+                    plan[item[0]]["moves"][t] = take
+                    item[1] -= take
                     q -= take
     return top_first(inst, {g: {**plan[g], "moves": {str(t): q for t, q in sorted(plan[g]["moves"].items())}}
                             for g in sorted(plan)}, b.now)

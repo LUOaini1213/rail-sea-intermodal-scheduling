@@ -234,7 +234,7 @@ def render() -> str:
 
 ### 测试
 
-`python -m pytest`，不联网。故意改坏 {M['planted']} 处关键代码，测试抓住 {M['caught']} 处（`results/mutation.json`）。重算核对：{E['text_cn']}
+`python -m pytest`，不联网。故意改坏 {M['planted']} 处关键代码，测试抓住 {M['caught']} 处；第一轮抓住 {M['first_round']['caught']} 处，{M['first_round']['note_cn']}（`results/mutation.json`）。重算核对：{E['text_cn']}
 
 ## 假设和没做到的
 

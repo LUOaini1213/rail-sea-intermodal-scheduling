@@ -1,5 +1,38 @@
 {
- "text_cn": "（待补）",
- "values": 0,
- "different": 0
+ "instances": [
+  "large_s1",
+  "medium_s1",
+  "medium_s2",
+  "medium_s3",
+  "medium_s4",
+  "medium_s5",
+  "small_s1",
+  "small_s2",
+  "small_s3",
+  "small_s4",
+  "small_s5"
+ ],
+ "instance_count": 11,
+ "values": 8109,
+ "different": 0,
+ "files": {
+  "static.json": {
+   "values": 1048,
+   "different": 0
+  },
+  "tradeoff.json": {
+   "values": 264,
+   "different": 0
+  },
+  "replan.json": {
+   "values": 2684,
+   "different": 0
+  },
+  "page.json": {
+   "values": 4113,
+   "different": 0
+  }
+ },
+ "examples": [],
+ "text_cn": "11 个算例从头重算一遍，对照 8109 个值，全部相同。"
 }

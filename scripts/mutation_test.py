@@ -1,6 +1,8 @@
 """Break the code on purpose, one place at a time, and see whether the tests notice.
 
-python scripts/mutation_test.py        writes results/mutation.json
+python scripts/mutation_test.py [--resume | --missed]        writes results/mutation.json
+Two bugs of the first round were replaced because they could not change any result: one only made the
+bound weaker, the other changed a split that is overwritten a line later (that code is now simpler).
 Works in a scratch copy; the repository itself is not touched. Before scoring, a crude control bug is
 planted; if the tests do not fail on it, the script stops.
 """
@@ -40,8 +42,8 @@ MUTANTS = [
     (M, "if load:\n            m.row([c for _, _, c in load], [1.0] * len(load), hi=float(inst.rail_lifts[t]))", "if False:\n            pass", "精确模型不看装车线能力"),
     (M, "m.row(tr_i, tr_v, hi=float(inst.truck_min[t]))", "pass", "精确模型不看集卡"),
     (M, "m.row(idx, val, hi=float(b.lifts[t]))", "pass", "精确模型不看箱区装卸能力"),
-    (M, "[-(room - h.teu)], hi=room)", "[-room * 2], hi=room)", "翻箱限制放得太松"),
-    (M, "take = min(q, need[g]) if rel < t else 0", "take = min(q, need[g])", "拆分装车数时不看到场先后"),
+    (M, "for h in G if rehandle_rows else ():", "for h in ():", "精确模型不管翻箱"),
+    (C, "if g.release < t else 0", "if True else 0", "定装车先后时不看箱子到没到"),
     (A, "if new < best - 1e-6:", "if new > best + 1e-6:", "搜索把更差的当成最好"),
     (A, "back_to(st, best_snap, free)\n", "pass\n", "搜索结束时不回到最好的计划"),
     (R, 'rank = {"train": 0, "road": 1, "hold": 2}', 'rank = {"train": 1, "road": 0, "hold": 2}', "现场做法变成先走公路"),
@@ -90,6 +92,8 @@ def main() -> int:
     out = ROOT / "results" / "mutation.json"
     part = ROOT / "results" / "_cache" / "mutation_part.json"
     done = json.loads(part.read_text(encoding="utf-8")) if part.exists() and "--resume" in sys.argv else {}
+    if "--missed" in sys.argv:          # after adding tests: try only the ones that got away
+        done = {k: v for k, v in json.loads(part.read_text(encoding="utf-8")).items() if v}
     tmp = Path(tempfile.mkdtemp(prefix="railsea_mut_"))
     try:
         work = tmp / "repo"
@@ -120,7 +124,11 @@ def main() -> int:
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     rows = [{"file": rel, "bug": what, "caught": done[what]} for rel, _, _, what in MUTANTS]
+    old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+    first = old.get("first_round") or {"caught": sum(r["caught"] for r in rows),
+                                       "missed": [r["bug"] for r in rows if not r["caught"]]}
     out.write_text(json.dumps({"planted": len(rows), "caught": sum(r["caught"] for r in rows), "control_caught": control,
+                               "first_round": first,
                                "missed": [r["bug"] for r in rows if not r["caught"]], "rows": rows},
                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"caught {sum(r['caught'] for r in rows)} of {len(rows)}")

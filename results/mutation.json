@@ -1,7 +1,249 @@
 {
- "planted": 43,
- "caught": 0,
- "control_caught": false,
+ "planted": 46,
+ "caught": 46,
+ "control_caught": true,
+ "first_round": {
+  "planted": 46,
+  "caught": 42,
+  "missed": [
+   "箱子还没到就能装车",
+   "搜索时漏算自己压箱",
+   "翻箱限制放得太松",
+   "拆分装车数时不看到场先后"
+  ],
+  "note_cn": "漏掉的 4 处里，2 处补了测试后抓住；另外 2 处本来就不会改变任何结果，换成了别的改法"
+ },
  "missed": [],
- "rows": []
+ "rows": [
+  {
+   "file": "src/railsea/core.py",
+   "bug": "两小时以内的迟到不算",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/core.py",
+   "bug": "公路运费没有减去铁路运费",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/core.py",
+   "bug": "场内拖运只算单程",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/core.py",
+   "bug": "少算装上火车的那一次",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/core.py",
+   "bug": "箱子还没到就能装车",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/core.py",
+   "bug": "同一班车的也算压箱",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/state.py",
+   "bug": "放箱时不占用卸船能力",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/state.py",
+   "bug": "放进贝位时不看自己有多大",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/state.py",
+   "bug": "不看列车载重",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/state.py",
+   "bug": "不看列车长度",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/state.py",
+   "bug": "装车时不看装车线能力",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/state.py",
+   "bug": "搜索时漏算自己压箱",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/mip.py",
+   "bug": "可以不安排某些货",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/mip.py",
+   "bug": "精确模型不看载重",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/mip.py",
+   "bug": "列车多出一节",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/mip.py",
+   "bug": "翻箱变量可以取小数",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/mip.py",
+   "bug": "贝位多出两个标准箱",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/mip.py",
+   "bug": "刚卸下的箱子马上能装",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/mip.py",
+   "bug": "精确模型不看装车线能力",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/mip.py",
+   "bug": "精确模型不看集卡",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/mip.py",
+   "bug": "精确模型不看箱区装卸能力",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/mip.py",
+   "bug": "精确模型不管翻箱",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/core.py",
+   "bug": "定装车先后时不看箱子到没到",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/alns.py",
+   "bug": "搜索把更差的当成最好",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/alns.py",
+   "bug": "搜索结束时不回到最好的计划",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/rules.py",
+   "bug": "现场做法变成先走公路",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/rules.py",
+   "bug": "现场做法放到最远的贝位",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/check.py",
+   "bug": "检查程序允许开车后还装",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/check.py",
+   "bug": "检查程序放宽贝位",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/check.py",
+   "bug": "检查程序不看装车线",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/check.py",
+   "bug": "检查程序放宽列车长度",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/check.py",
+   "bug": "检查程序允许已到场的箱子换贝位",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/check.py",
+   "bug": "检查程序把已经走掉的也算压箱",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/replan.py",
+   "bug": "船晚到的时间少算一段",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/replan.py",
+   "bug": "已到场的箱子没有冻结",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/replan.py",
+   "bug": "改动计划不要代价",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/replan.py",
+   "bug": "场内走不了的货留得更久时，后来的货不让位",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/replan.py",
+   "bug": "列车晚点，装车时间没有跟着往后移",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/replan.py",
+   "bug": "原定的公路提货时间没有保留",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/core.py",
+   "bug": "同一列车先装压在下面的",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/replan.py",
+   "bug": "停用时已经在装的货装不完",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/generator.py",
+   "bug": "生成器的贝位变大",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/generator.py",
+   "bug": "生成器的要求时间变松",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/decompose.py",
+   "bug": "第一步不再是下界",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/replay.py",
+   "bug": "逐箱模拟不数翻箱",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/replay.py",
+   "bug": "逐箱模拟少搬一个",
+   "caught": true
+  }
+ ]
 }

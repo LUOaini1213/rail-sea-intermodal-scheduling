@@ -13,7 +13,8 @@ from railsea.cpsat import solve_cpsat
 from railsea.enumerate import best_by_enumeration
 from railsea.generator import generate
 from railsea.mip import build, solve_copt, solve_highs, to_plan
-from railsea.rules import field_rule, greedy_rule
+from railsea.rules import field_rule, greedy_rule, order_of_arrival, place_field
+from railsea.state import State
 
 
 def exact(inst):
@@ -150,3 +151,29 @@ def test_json_round_trip():
     from railsea.core import from_dict
     inst = generate("small", 1)
     assert from_dict(json.loads(inst.to_json())) == inst
+
+
+def test_a_train_that_leaves_too_soon_is_not_offered():
+    """Boxes that arrive in period 4 can be moved from period 5 on; train 0 leaves at the start of 5."""
+    g = replace(tiny().shipments[0], release=4)
+    assert [o.key for o in tiny().options(g) if o.kind == "train"] == ["train:1"]
+    assert [o.key for o in tiny().options(replace(g, release=3)) if o.kind == "train"] == ["train:0", "train:1"]
+
+
+@pytest.mark.parametrize("seed", [1, 2, 4])
+def test_running_total_counts_rehandling(seed):
+    """The rule's plans do bury boxes; the running total must agree with the checker after every step."""
+    inst = generate("medium", seed)
+    st = State(inst)
+    for g in order_of_arrival(inst):
+        place_field(st, g)
+    plan = st.plan()
+    assert kpis(inst, plan)["rehandles"] > 0
+    assert st.total() == pytest.approx(check(as_dict(inst), plan)["cost"], abs=1e-2)
+    for g in (3, 17, 30, 9):                    # take out and put back somewhere else
+        st.remove(g)
+        best = st.cheapest(g, st.delta(g))
+        before = st.total()
+        st.place(g, best[1], best[2])
+        assert st.total() - before == pytest.approx(best[0], abs=1e-6)
+    assert st.total() == pytest.approx(check(as_dict(inst), st.plan())["cost"], abs=1e-2)
