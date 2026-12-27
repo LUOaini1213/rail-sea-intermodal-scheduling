@@ -1,6 +1,6 @@
 {
- "planted": 46,
- "caught": 46,
+ "planted": 53,
+ "caught": 53,
  "control_caught": true,
  "first_round": {
   "planted": 46,
@@ -12,6 +12,10 @@
    "拆分装车数时不看到场先后"
   ],
   "note_cn": "漏掉的 4 处里，2 处补了测试后抓住；另外 2 处本来就不会改变任何结果，换成了别的改法"
+ },
+ "last_run": {
+  "tried": 9,
+  "kept_from_earlier_runs": 44
  },
  "missed": [],
  "rows": [
@@ -142,12 +146,47 @@
   },
   {
    "file": "src/railsea/rules.py",
-   "bug": "现场做法变成先走公路",
+   "bug": "先到先走变成先走公路",
    "caught": true
   },
   {
    "file": "src/railsea/rules.py",
-   "bug": "现场做法放到最远的贝位",
+   "bug": "先到先走放到最远的贝位",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/rules.py",
+   "bug": "急的先排，其实还是先到先排",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/rules.py",
+   "bug": "同一条船里不看谁更急",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/rules.py",
+   "bug": "最强的规则没有挑便宜的贝位",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/rules.py",
+   "bug": "便宜贝位挑成了最贵的",
+   "caught": true
+  },
+  {
+   "file": "src/railsea/replan.py",
+   "bug": "聪明版往后推没有让急的先挑",
+   "caught": true
+  },
+  {
+   "file": "scripts/run_experiments.py",
+   "bug": "搜索法只报第一个种子",
+   "caught": true
+  },
+  {
+   "file": "scripts/run_experiments.py",
+   "bug": "只算一部分也能盖掉完整结果",
    "caught": true
   },
   {

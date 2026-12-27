@@ -102,6 +102,7 @@ def main() -> int:
     done = json.loads(part.read_text(encoding="utf-8")) if part.exists() and "--resume" in sys.argv else {}
     if "--missed" in sys.argv:          # after adding tests: try only the ones that got away
         done = {k: v for k, v in json.loads(part.read_text(encoding="utf-8")).items() if v}
+    kept = {what for _, _, _, what in MUTANTS if what in done}
     tmp = Path(tempfile.mkdtemp(prefix="railsea_mut_"))
     try:
         work = tmp / "repo"
@@ -137,6 +138,7 @@ def main() -> int:
                                        "missed": [r["bug"] for r in rows if not r["caught"]]}
     out.write_text(json.dumps({"planted": len(rows), "caught": sum(r["caught"] for r in rows), "control_caught": control,
                                "first_round": first,
+                               "last_run": {"tried": len(rows) - len(kept), "kept_from_earlier_runs": len(kept)},
                                "missed": [r["bug"] for r in rows if not r["caught"]], "rows": rows},
                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"caught {sum(r['caught'] for r in rows)} of {len(rows)}")
