@@ -130,37 +130,37 @@
 
 | 档 | 异常 | 次数 | 只往后推多花 | 重新优化多花 | 更便宜 / 一样 / 更贵 | 省钱的中位数 | 换走法的箱数（前者，后者） | 换贝位的箱数（前者，后者） | 没排上的箱（前者，后者） |
 |---|---|---|---|---|---|---|---|---|---|
-| 小 | 船晚到 | 10 | 17,794 | 17,333 | 5 / 5 / 0 | 83 | 9，13 | 0，4 | 0，0 |
+| 小 | 船晚到 | 10 | 21,681 | 17,333 | 5 / 5 / 0 | 83 | 10，13 | 0，4 | 0，0 |
 | 小 | 列车晚点 | 10 | 2,638 | -1,054 | 3 / 7 / 0 | 0 | 1，4 | 9，11 | 0，0 |
-| 小 | 箱区停用 | 10 | 24,841 | 21,551 | 5 / 5 / 0 | 64 | 13，14 | 22，26 | 0，0 |
-| 小 | 合计 | 30 | 15,091 | 12,610 | 13 / 17 / 0 | 0 | 7，10 | 10，14 | 0，0 |
-| 中 | 船晚到 | 10 | 77,998 | 42,143 | 9 / 1 / 0 | 22,124 | 46，64 | 37，47 | 0，0 |
-| 中 | 列车晚点 | 10 | 7,762 | 2,328 | 5 / 5 / 0 | 246 | 3，9 | 22，36 | 0，0 |
-| 中 | 箱区停用 | 10 | 73,189 | 29,750 | 10 / 0 / 0 | 16,857 | 33，39 | 42，60 | 3.9，0.6 |
-| 中 | 合计 | 30 | 52,983 | 24,740 | 24 / 6 / 0 | 7,788 | 27，38 | 34，48 | 1.3，0.2 |
-| 大 | 船晚到 | 5 | 166,873 | 131,322 | 5 / 0 / 0 | 26,757 | 112，137 | 95，224 | 0，0 |
-| 大 | 列车晚点 | 5 | 12,273 | -4,641 | 5 / 0 / 0 | 3,875 | 12，23 | 69，107 | 0，0 |
-| 大 | 箱区停用 | 5 | 55,233 | 20,546 | 5 / 0 / 0 | 11,602 | 41，39 | 94，145 | 1.4，0 |
-| 大 | 合计 | 15 | 78,126 | 49,076 | 15 / 0 / 0 | 19,789 | 55，66 | 86，158 | 0.5，0 |
+| 小 | 箱区停用 | 10 | 27,766 | 20,952 | 6 / 4 / 0 | 140 | 17，15 | 22，26 | 0，0 |
+| 小 | 合计 | 30 | 17,362 | 12,410 | 14 / 16 / 0 | 0 | 9，11 | 10，14 | 0，0 |
+| 中 | 船晚到 | 10 | 79,440 | 42,119 | 9 / 1 / 0 | 24,907 | 51，63 | 34，48 | 0，0 |
+| 中 | 列车晚点 | 10 | 7,545 | 2,357 | 5 / 5 / 0 | 101 | 2，9 | 16，33 | 0，0 |
+| 中 | 箱区停用 | 10 | 51,186 | 28,657 | 10 / 0 / 0 | 11,717 | 36，40 | 33，63 | 0.9，0.6 |
+| 中 | 合计 | 30 | 46,057 | 24,378 | 24 / 6 / 0 | 5,110 | 30，38 | 28，48 | 0.3，0.2 |
+| 大 | 船晚到 | 5 | 152,125 | 132,014 | 5 / 0 / 0 | 21,581 | 108，138 | 93，219 | 0，0 |
+| 大 | 列车晚点 | 5 | 5,654 | -3,478 | 5 / 0 / 0 | 3,012 | 3，27 | 28，119 | 0，0 |
+| 大 | 箱区停用 | 5 | 40,919 | 20,195 | 4 / 1 / 0 | 9,725 | 43，44 | 64，161 | 0，0 |
+| 大 | 合计 | 15 | 66,232 | 49,577 | 14 / 1 / 0 | 9,725 | 52，70 | 62，166 | 0，0 |
 
 改动费高低的影响（三种异常合在一起）：
 
 | 档 | 改动费 | 平均多花 | 换走法的箱数 | 换贝位的箱数 |
 |---|---|---|---|---|
-| 小 | 不收 | 12,390 | 12 | 18 |
-| 小 | 1 倍 | 12,610 | 10 | 14 |
-| 小 | 4 倍 | 12,881 | 8 | 10 |
-| 中 | 不收 | 24,328 | 54 | 98 |
-| 中 | 1 倍 | 24,740 | 38 | 48 |
-| 中 | 4 倍 | 26,139 | 32 | 29 |
-| 大 | 不收 | 48,516 | 97 | 449 |
-| 大 | 1 倍 | 49,076 | 66 | 158 |
-| 大 | 4 倍 | 50,895 | 51 | 63 |
+| 小 | 不收 | 12,375 | 12 | 18 |
+| 小 | 1 倍 | 12,410 | 11 | 14 |
+| 小 | 4 倍 | 12,620 | 9 | 10 |
+| 中 | 不收 | 24,891 | 56 | 103 |
+| 中 | 1 倍 | 24,378 | 38 | 48 |
+| 中 | 4 倍 | 25,934 | 32 | 26 |
+| 大 | 不收 | 48,239 | 97 | 435 |
+| 大 | 1 倍 | 49,577 | 70 | 166 |
+| 大 | 4 倍 | 51,134 | 51 | 65 |
 
-- 小档 30 次异常同时用精确模型重排：30 次证明最优，搜索法有 25 次和它一样，最差一次多 5,714 元。
-- 对照：什么都没发生，只是再搜索一遍，平均多花 0（小档）、38（中档）、86（大档）元，负数是省钱。这部分是因为公布的计划本来就不是最优，不能算成重排的功劳。
-- “多花”可以是负数：最低的一次是 -39,654 元（large_s5，列车晚点）。列车晚开时，后到的货有时反而赶得上。
-- 75 次异常里，重新优化没有一次比只往后推更贵；但平均值受少数几次大的影响，看中位数更稳。
+- 小档 30 次异常同时用精确模型重排：30 次证明最优，搜索法有 26 次和它一样，最差一次多 290 元。
+- 对照：什么都没发生，只把公布的计划再搜索一遍，15 个算例的成本都没有变。所以上表省下的钱来自重排本身，不是因为多搜索了一遍。
+- “多花”可以是负数：最低的一次是 -33,918 元（large_s5，列车晚点）。列车晚开时，后到的货有时反而赶得上。
+- 75 次异常里，重新优化（改动费 1 倍）没有一次比只往后推更贵；但平均值受少数几次大的影响，看中位数更稳。
 
 ### 事先定的失败标准
 
@@ -204,7 +204,7 @@ python -m venv .venv
 
 A study project on rail-sea intermodal planning after unloading: which train (or road) each shipment takes, which yard bay it is stored in, and how many boxes are loaded per two-hour period, with limits on wagons, train weight, bay space, yard machines and trucks. An integer program (HiGHS) is compared with a two-step heuristic with adaptive large neighbourhood search and with two simple rules; an independent checker, a second model (CP-SAT) and full enumeration on tiny cases verify the results.
 
-On 15 synthetic instances (5 per size) the heuristic lowers controllable cost against a first-come-first-served rule by 22.3% (12 shipments), 37.4% (40) and 25.7% (120). It is on average 0.07% and 0.38% above the proven optima of the small and medium sizes, and 1.7% above the lower bound at the large size, where optimality is not proven. After a late ship, a late train or a closed yard block, re-optimising with a price on every change costs 24,740 yuan extra on average at the medium size, against 52,983 for simply pushing shipments back.
+On 15 synthetic instances (5 per size) the heuristic lowers controllable cost against a first-come-first-served rule by 22.3% (12 shipments), 37.4% (40) and 25.7% (120). It is on average 0.07% and 0.38% above the proven optima of the small and medium sizes, and 1.7% above the lower bound at the large size, where optimality is not proven. After a late ship, a late train or a closed yard block, re-optimising with a price on every change costs 24,378 yuan extra on average at the medium size, against 46,057 for simply pushing shipments back.
 
 All instances are generated, most prices are assumptions, and no port's real data is used.
 

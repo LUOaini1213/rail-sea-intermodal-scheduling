@@ -26,9 +26,9 @@ MUTANTS = [
     (C, "first = max(g.release + 1, now)", "first = max(g.release, now)", "箱子还没到就能装车"),
     (C, "if any(rg < rh < og < oh for", "if any(rg < rh < og <= oh for", "同一班车的也算压箱"),
     (S, "self._inbound(g, b, 1)                  # inbound", "self._inbound(g, b, 0)                  # inbound", "放箱时不占用卸船能力"),
-    (S, "peak[:, o.out - r - 1] + teu <= self.cap", "peak[:, o.out - r - 1] <= self.cap", "放进贝位时不看自己有多大"),
-    (S, "self.pay[o.train] + EPS < self.inst.shipments[g].gross_t * n", "False", "不看列车载重"),
-    (S, "if o.kind == \"train\" and (self.wag[o.train] < teu", "if o.kind == \"train\" and (self.wag[o.train] < 0", "不看列车长度"),
+    (S, "ok = peak[:, outs - r - 1].T + teu <= self.cap", "ok = peak[:, outs - r - 1].T <= self.cap", "放进贝位时不看自己有多大"),
+    (S, "| (self.pay[train] + EPS < self.inst.shipments[g].gross_t * n)", "| False", "不看列车载重"),
+    (S, "((self.wag[train] < teu)", "((self.wag[train] < 0)", "不看列车长度"),
     (S, "int(self.lifts[b, t]), int(self.rail[t]), int(", "int(self.lifts[b, t]), int(", "装车时不看装车线能力"),
     (S, "self.under[g] = int((same & (self.rel < r) & (self.out > r) & (self.out < o.out)).sum())", "self.under[g] = 0", "搜索时漏算自己压箱"),
     (M, "m.row(by_g[g.id], [1.0] * len(by_g[g.id]), 1.0, 1.0)", "m.row(by_g[g.id], [1.0] * len(by_g[g.id]), 0.0, 1.0)", "可以不安排某些货"),
@@ -55,7 +55,10 @@ MUTANTS = [
     (P, "replace(g, release=g.release + ev.length)", "replace(g, release=g.release + ev.length - 1)", "船晚到的时间少算一段"),
     (P, "        if g.release < now:\n            bay[g.id]", "        if g.release < now - 2:\n            bay[g.id]", "已到场的箱子没有冻结"),
     (P, "return factor * c", "return 0.0", "改动计划不要代价"),
-    (P, "st.wag[k] += sign * st.teu[g]", "st.wag[k] += 0", "往后推时不给后来的货留位置"),
+    (P, "if st.bay[h] == plan[g][\"bay\"]:", "if False:", "场内走不了的货留得更久时，后来的货不让位"),
+    (P, "moves = {int(t) + late: q for", "moves = {int(t): q for", "列车晚点，装车时间没有跟着往后移"),
+    (P, "also[g.id] = rec[\"option\"] ", "pass ", "原定的公路提货时间没有保留"),
+    (C, "key=lambda g: (-g.release, -g.id)", "key=lambda g: (g.release, g.id)", "同一列车先装压在下面的"),
     (P, "lifts[t] = sum(plan[i][\"moves\"].get(str(t), 0) for i in partly)", "lifts[t] = 0", "停用时已经在装的货装不完"),
     (G, "2 * ri(BAY_TEU // 6, BAY_TEU * 5 // 12)", "2 * ri(BAY_TEU // 6, BAY_TEU // 2)", "生成器的贝位变大"),
     (G, "due = release * H + travel[dest] + ri(0, 36)", "due = release * H + travel[dest] + ri(0, 48)", "生成器的要求时间变松"),
@@ -63,6 +66,8 @@ MUTANTS = [
     (Y, "self.moves += 1", "self.moves += 0", "逐箱模拟不数翻箱"),
     (Y, "blockers = [self.stacks[i].pop() for _ in range(depth)]", "blockers = [self.stacks[i].pop() for _ in range(max(0, depth - 1))]", "逐箱模拟少搬一个"),
 ]
+# quick files first, so that a noticed bug costs seconds rather than a full run
+ORDER = [f"tests/test_{n}.py" for n in ("check", "replay_decompose", "repo", "replan", "models")]
 CONTROL = (C, '"cost": round(cost, 4),', '"cost": -1.0,', "对照：成本永远是 -1")
 
 
@@ -76,7 +81,7 @@ def plant(work: Path, rel: str, old: str, new: str) -> str:
 
 def passes(work: Path) -> bool:
     env = {**os.environ, "OMP_NUM_THREADS": "2", "PYTHONDONTWRITEBYTECODE": "1"}
-    r = subprocess.run([sys.executable, "-m", "pytest", "-x", "-q"], cwd=work, capture_output=True, text=True,
+    r = subprocess.run([sys.executable, "-m", "pytest", "-x", "-q", *ORDER], cwd=work, capture_output=True, text=True,
                        timeout=900, env=env, encoding="utf-8", errors="replace")
     return r.returncode == 0
 

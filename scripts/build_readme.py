@@ -113,8 +113,12 @@ def render() -> str:
     worst = max(R["rows"], key=lambda x: x["answers"]["search_1"]["extra_cost"] - x["answers"]["repair"]["extra_cost"])
     worst_d = worst["answers"]["search_1"]["extra_cost"] - worst["answers"]["repair"]["extra_cost"]
 
+    calm = [r[f"{z}_nothing_happened"] for z in SIZES]
+    control_text = ("- 对照：什么都没发生，只把公布的计划再搜索一遍，"
+                    + ("15 个算例的成本都没有变。所以上表省下的钱来自重排本身，不是因为多搜索了一遍。" if not any(calm) else
+                       f"成本平均变化 {n0(calm[0])}（小档）、{n0(calm[1])}（中档）、{n0(calm[2])}（大档）元。这部分不能算成重排的功劳，要从上表的差距里扣掉。"))
     worst_text = (f"- 重新优化也有不如只往后推的时候：最差一次贵 {n0(worst_d)} 元（不含改动费）。它优化的是“成本加改动费”，会为了少改动而多花一点。"
-                  if worst_d > 1 else f"- {len(R['rows'])} 次异常里，重新优化没有一次比只往后推更贵；但平均值受少数几次大的影响，看中位数更稳。")
+                  if worst_d > 1 else f"- {len(R['rows'])} 次异常里，重新优化（改动费 1 倍）没有一次比只往后推更贵；但平均值受少数几次大的影响，看中位数更稳。")
 
     return f"""# 铁水联运调度：船到堆场到班列
 
@@ -218,7 +222,7 @@ def render() -> str:
 {t_f}
 
 - 小档 {sm['events']} 次异常同时用精确模型重排：{sm['exact_proven']} 次证明最优，搜索法有 {sm['search_equals_exact']} 次和它一样，最差一次多 {n0(sm['search_minus_exact_worst'])} 元。
-- 对照：什么都没发生，只是把公布的计划再搜索一遍，成本平均变化 {n0(r['small_nothing_happened'])}（小档）、{n0(r['medium_nothing_happened'])}（中档）、{n0(r['large_nothing_happened'])}（大档）元。公布的计划本来就不是最优，多搜索一遍也会省一点，这部分不能算成重排的功劳，要从上表的差距里扣掉。
+{control_text}
 - “多花”可以是负数：最低的一次是 {n0(neg['answers']['search_1']['extra_cost'])} 元（{neg['instance']}，{KIND[neg['kind']]}）。列车晚开时，后到的货有时反而赶得上。
 {worst_text}
 
