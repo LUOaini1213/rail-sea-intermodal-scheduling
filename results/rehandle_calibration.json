@@ -1,0 +1,33 @@
+{
+ "fit": {
+  "rule": "level",
+  "seed": 1,
+  "bays": 4000,
+  "buried_slots": 35091,
+  "rehandled_slots": 29548,
+  "slots_without_room": 0,
+  "share": 0.842,
+  "correlation": 0.6931
+ },
+ "check": {
+  "rule": "level",
+  "seed": 2,
+  "bays": 4000,
+  "buried_slots": 35384,
+  "rehandled_slots": 29485,
+  "slots_without_room": 0,
+  "share": 0.8333,
+  "correlation": 0.7014
+ },
+ "careful_stacking": {
+  "rule": "careful",
+  "seed": 2,
+  "bays": 4000,
+  "buried_slots": 35384,
+  "rehandled_slots": 848,
+  "slots_without_room": 0,
+  "share": 0.024,
+  "correlation": 0.0786
+ },
+ "chosen_share": 0.8
+}
