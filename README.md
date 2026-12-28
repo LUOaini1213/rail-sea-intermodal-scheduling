@@ -6,7 +6,7 @@
 
 个人学习项目，用 AI 编程工具完成。泊位和岸桥怎么排不在这里，当作已知输入。
 
-**[打开网页看重排前后](index.html)**（下载后双击也能开，不用联网）
+**[打开网页看重排前后](https://luoaini1213.github.io/rail-sea-intermodal-scheduling/)**（下载后双击 `index.html` 也能开，不用联网）
 
 ![网页截图](docs/img/page.png)
 
